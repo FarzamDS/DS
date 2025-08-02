@@ -1,0 +1,20 @@
+<!--
+ * customer_account_login.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+    <head>
+        <title>Customer Login</title>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Framework\View\Element\Template" name="customer.login.faq.info" template="DS_CustomerManagement::account/login/faq_info.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

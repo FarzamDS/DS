@@ -1,0 +1,47 @@
+<!--
+ * di.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <preference for="Magento\Company\Controller\Account\CreatePost" type="DS\CustomerManagement\Controller\Account\CreatePost" /> <!-- Configuration section -->
+    <preference for="Magento\Company\Controller\Team\Manage" type="DS\CustomerManagement\Controller\Team\Manage" />
+    <preference for="Magento\Customer\Block\Address\Edit" type="DS\CustomerManagement\Block\Address\Edit" />
+    <preference for="Magento\Company\Controller\Users\Index" type="DS\CustomerManagement\Controller\Users\Index" />
+    <preference for="Magento\Company\Block\Company\Management\Add" type="DS\CustomerManagement\Block\Company\Management\Add" />
+    <preference for="Magento\Company\Model\Action\SaveCustomer" type="DS\CustomerManagement\Model\Action\SaveCustomer" />
+    <preference for="Magento\Company\Block\Account\Dashboard\Info" type="DS\CustomerManagement\Block\Account\Dashboard\Info" />
+    <preference for="Magento\Company\Model\Company\Save" type="DS\CustomerManagement\Model\Company\Save" />
+    <type name="Magento\Framework\Console\CommandList">
+       <arguments>
+           <argument name="commands" xsi:type="array">
+                <item name="getAccountResponse" xsi:type="object">DS\CustomerManagement\Console\GetAccountResponse</item>
+                <item name="update_customer_from_shims" xsi:type="object">DS\CustomerManagement\Console\ShimsCustomerSync</item>
+           </argument>
+       </arguments>
+   </type>
+   <type name="\Magento\Framework\View\Element\Html\Links">
+        <plugin name="kensium_customer_element_link" type="\DS\CustomerManagement\Plugin\LinksPlugin" sortOrder="1" />
+    </type>
+    <preference for="Magento\Company\Controller\Customer\Delete" type="DS\CustomerManagement\Controller\Customer\Delete" />
+    <preference for="Magento\Company\Controller\Customer\PermanentDelete" type="DS\CustomerManagement\Controller\Customer\PermanentDelete" />
+    <preference for="Magento\Company\Model\Company\Structure" type="DS\CustomerManagement\Model\Company\Structure" />
+    <preference for="Magento\Company\Model\ResourceModel\Users\Grid\Collection" type="DS\CustomerManagement\Model\ResourceModel\Users\Grid\Collection" />
+    <preference for="Magento\Company\Model\Team\Create" type="DS\CustomerManagement\Model\Team\Create" />
+    <preference for="Magento\Company\Model\Email\Sender" type="DS\CustomerManagement\Model\Email\Sender" />
+     <preference for="DS\CustomerManagement\Api\UpdateCustomers" type="DS\CustomerManagement\Model\UpdateCustomer"/>
+    <preference for="Magento\Company\Controller\Customer\Create" type="DS\CustomerManagement\Controller\Customer\Create"/>
+    <preference for="Magento\Customer\Controller\Account\ResetPasswordPost" type="DS\CustomerManagement\Controller\Account\ResetPasswordPost"/>
+    <preference for="Magento\Customer\Model\ResourceModel\Grid\Collection" type="DS\CustomerManagement\Model\ResourceModel\Grid\Collection"/>
+    <preference for="Magento\Customer\Block\Adminhtml\Edit\Tab\View\PersonalInfo" type="DS\CustomerManagement\Block\Adminhtml\Edit\Tab\View\PersonalInfo"/>
+    <type name="Magento\Company\Api\TeamRepositoryInterface">
+        <plugin name="DS_CustomerManagement_Team_Autoheal" type="DS\CustomerManagement\Plugin\AutoHealTeam" />
+    </type>
+    <type name="Magento\Company\Api\CompanyRepositoryInterface">
+        <plugin name="DS_CustomerManagement_Company_Autoheal" type="DS\CustomerManagement\Plugin\AutoHealCompany" />
+    </type>
+</config>

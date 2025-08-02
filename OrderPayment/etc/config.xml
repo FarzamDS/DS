@@ -1,0 +1,53 @@
+<!--
+ * config.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <default> <!-- Configuration section -->
+        <email_section>
+            <capture>
+                <enabled>1</enabled>
+                <sender>general</sender>
+                <email_template>email_section_capture_email_template</email_template>
+                <admin_notify>1</admin_notify>
+                <admin_add_cc>rsadadiya@kensium.com</admin_add_cc>
+                <admin_email_template>email_section_capture_admin_email_template</admin_email_template>
+            </capture>
+            <overage>
+                <enabled>1</enabled>
+                <sender>general</sender>
+                <email_template>email_section_overage_email_template</email_template>
+                <admin_notify>1</admin_notify>
+                <admin_add_cc>rsadadiya@kensium.com</admin_add_cc>
+                <admin_email_template>email_section_overage_admin_email_template</admin_email_template>
+            </overage>
+            <capturefail>
+                <enabled>1</enabled>
+                <sender>general</sender>
+                <email_template>email_section_capturefail_email_template</email_template>
+                <admin_notify>1</admin_notify>
+                <admin_add_cc>rsadadiya@kensium.com</admin_add_cc>
+                <admin_email_template>email_section_capturefail_admin_email_template</admin_email_template>
+            </capturefail>
+            <cancelorder>
+                <enabled>1</enabled>
+                <sender>general</sender>
+                <email_template>email_section_cancelorder_email_template</email_template>
+            </cancelorder>
+            <product_updated>
+                <enabled>1</enabled>
+                <sender>general</sender>
+                <email_template>email_section_product_updated_email_template</email_template>
+                <admin_notify>1</admin_notify>
+                <admin_add_cc>rsadadiya@kensium.com</admin_add_cc>
+                <custom_admin_template>email_section_product_updated_custom_admin_template</custom_admin_template>
+            </product_updated>
+        </email_section>
+    </default>
+</config>

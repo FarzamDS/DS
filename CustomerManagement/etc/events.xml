@@ -1,0 +1,22 @@
+<!--
+ * events.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <event name="customer_login"> <!-- Configuration section -->
+        <observer name="customer_login_observer" instance="DS\CustomerManagement\Observer\AddDefaultAddress" />
+        <observer name="autoheal_customer_on_customer_login" instance="DS\CustomerManagement\Observer\AutoHealCustomer" />
+    </event>
+    <event name="customer_save_after_data_object">
+    <observer name="customer_save_after_observer" instance="DS\CustomerManagement\Observer\UpdateInformation" />
+    </event>
+    <event name="adminhtml_customer_save_after">
+        <observer name="autoheal_customer" instance="DS\CustomerManagement\Observer\AutoHealCustomer" />
+    </event>
+</config>

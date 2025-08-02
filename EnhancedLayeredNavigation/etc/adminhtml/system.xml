@@ -1,0 +1,36 @@
+<!--
+ * system.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd"> <!-- Configuration section -->
+    <system>
+        <tab id="kensium" translate="label" sortOrder="1000">
+            <label>Kensium</label>
+        </tab>
+        <section id="kensiumlayerednavigation" translate="label" type="text" sortOrder="01" showInDefault="1">
+            <class>separator-top</class>
+            <label>Layered Navigation</label>
+            <tab>kensium</tab>
+            <resource>DS_EnhancedLayeredNavigation::kensium_layerednavigation</resource>
+            <group id="genegal" translate="label" type="text" sortOrder="1" showInDefault="1">
+                <label>General</label>
+                <field id="enabledisable" translate="label enabledisable" type="select" sortOrder="1" showInDefault="1">
+                    <label>Enable Module</label>
+                    <source_model>Magento\Config\Model\Config\Source\Enabledisable</source_model>
+                </field>
+            </group>
+            <group id="filter" translate="label" type="text" sortOrder="3" showInDefault="1">
+                <label>Filter Configuration</label>
+                <field id="filtercount" translate="label filtercount" type="text" sortOrder="1" showInDefault="1">
+                    <label>Maximum Filter To Show</label>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

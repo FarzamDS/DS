@@ -1,0 +1,16 @@
+<!--
+ * di.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <preference for="Magento\CompanyPayment\Block\Company\Profile\PaymentMethod" 
+        type="DS\CompanyProfile\Block\Company\Profile\PaymentMethod" /> <!-- Configuration section -->
+    <preference for="Magento\Company\Controller\Index\Index" type="DS\CompanyProfile\Controller\Index\Index"/>
+    <preference for="Magento\Company\Block\Company\CompanyProfile" type="DS\CompanyProfile\Block\Company\CompanyProfile"/>
+</config>

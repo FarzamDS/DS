@@ -1,0 +1,15 @@
+<!--
+ * events.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd"> <!-- Configuration section -->
+    <event name="payment_method_is_active">
+        <observer name="kensium_payment_start" instance="DS\PaymentTerms\Observer\PaymentTerm" />
+    </event>
+</config>

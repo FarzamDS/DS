@@ -1,0 +1,292 @@
+<!--
+ * system.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd"> <!-- Configuration section -->
+    <system>
+        <section id="customer_integration" translate="label" sortOrder="130" showInDefault="1" showInWebsite="1"
+                 showInStore="1">
+            <class>separator-top</class>
+            <label>Customer Registration And Login</label>
+            <tab>kensium</tab>
+            <resource>DS_CustomerManagement::config</resource>
+            <group id="email_section" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>Customer Email Options</label>
+                <field id="registration_email_recipient" translate="label" type="text" sortOrder="20" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Send Email To</label>
+                    <comment><![CDATA[Add Multiple email by comma (,) separated]]></comment>
+                </field>
+                <field id="sender_email_identity" translate="label" type="select" sortOrder="20" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                </field>
+                <field id="email_template" translate="label comment" type="select" sortOrder="30" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Template</label>
+                    <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+                <field id="buyer_email_template" translate="label comment" type="select" sortOrder="30" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Buyer Registration Email Template</label>
+                    <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+            </group>
+            <group id="registration_message" translate="label" type="text" sortOrder="11" showInDefault="1"
+                   showInWebsite="1" showInStore="1">
+                <label>Customer Notification Message</label>
+                <attribute type="expanded">1</attribute>
+                <field id="registration_message_text" translate="label" type="textarea" sortOrder="20" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Notification Message</label>
+                </field>
+            </group>
+            <group id="password_dictionary" translate="label" type="text" sortOrder="12" showInDefault="1"
+                   showInWebsite="0" showInStore="0">
+                <label>Customer Login Password</label>
+                <field id="enable" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="0"
+                       showInStore="0">
+                    <label>Enable Dictionary Words</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="dictionary_word" translate="label" type="textarea" sortOrder="1" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Dictionary Word</label>
+                    <backend_model>DS\CustomerManagement\Model\Config\Backend\DictionaryPassword</backend_model>
+                    <comment>Input word to validation password. Use commas (,) to input more than one word</comment>
+                </field>
+            </group>
+            <group id="subaccount_registration" translate="label" type="text" sortOrder="13" showInDefault="1"
+                   showInWebsite="1" showInStore="1">
+                <label>Subaccount Email Options</label>
+                <field id="subaccount_email_recipient" translate="label" type="text" sortOrder="20" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Send Email To</label>
+                    <comment><![CDATA[Add Multiple email by comma (,) separated]]></comment>
+                </field>
+                <field id="subaccount_sender_email_identity" translate="label" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                </field>
+                <field id="subaccount_email_template" translate="label comment" type="select" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Template</label>
+                    <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+            </group>
+            <group id="customer_approved" translate="label" type="text" sortOrder="13" showInDefault="1"
+                   showInWebsite="1" showInStore="1">
+                <label>Customer Approved Email Options</label>
+                <field id="customer_approved_email_recipient" translate="label" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Send Email To</label>
+                    <comment><![CDATA[Add Multiple email by comma (,) separated]]></comment>
+                </field>
+                <field id="customer_approved_sender_email_identity" translate="label" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                </field>
+                <field id="customer_approved_email_template" translate="label comment" type="select" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Template</label>
+                    <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+                <field id="customer_approved_email_template_to_master" translate="label comment" type="select" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Sub-Account Create Template</label>
+                    <comment>Email template for sending to Master when Sub-Account is created.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+            </group>
+            <group id="customer_status" translate="label" type="text" sortOrder="13" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>Customer Status Email Options</label>
+                <field id="customer_status_email_recipient" translate="label" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Send Email To</label>
+                    <comment><![CDATA[Add Multiple email by comma (,) separated]]></comment>
+                </field>
+                <field id="customer_status_sender_email_identity" translate="label" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                </field>
+                <field id="customer_status_email_template" translate="label comment" type="select" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Template</label>
+                    <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+                <field id="customer_parmanentdelete_email_template" translate="label comment" type="select" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Template For Customer Parmanent Delete</label>
+                    <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+            </group>
+            <group id="update_customer" translate="label" type="text" sortOrder="13" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>Update Customer Information</label>
+                <field id="request_page_size" translate="label" type="text" sortOrder="20" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Page Size</label>
+                </field>
+            </group>
+            <group id="customer_cron" translate="label" type="text" sortOrder="13" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>Customer Cron Settings</label>
+                <field id="startdate" translate="label" type="text" sortOrder="13" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Start Date</label>
+                    <comment><![CDATA[Date Format (Date/Month/Year)]]></comment>
+                    <frontend_model>DS\CustomerManagement\Block\Calendar</frontend_model>
+                </field>
+                <field id="enddate" translate="label" type="text" sortOrder="13" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Start Date</label>
+                    <comment><![CDATA[Date Format (Date/Month/Year)]]></comment>
+                    <frontend_model>DS\CustomerManagement\Block\Calendar</frontend_model>
+                </field>
+            </group>
+            <group id="docusign" translate="label" type="text" sortOrder="14" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>Tax E-envelope(Docusign)</label>
+                <field id="enabledisable" translate="label" type="select" sortOrder="1" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Enable Option</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="environment" translate="label environment" type="select" sortOrder="2" showInDefault="1">
+                    <label>Environment</label>
+                    <source_model>DS\CustomerManagement\Model\Source\Environment</source_model>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="demohosturl" translate="label productionusername" type="text" sortOrder="3"
+                       showInDefault="1">
+                    <label>Demo Host URL</label>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                        <field id="environment">demo</field>
+                    </depends>
+                </field>
+                <field id="staginghosturl" translate="label staginghosturl" type="text" sortOrder="4" showInDefault="1">
+                    <label>Staging Host URL</label>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                        <field id="environment">stage</field>
+                    </depends>
+                </field>
+                <field id="productionhosturl" translate="label productionhosturl" type="text" sortOrder="5"
+                       showInDefault="1">
+                    <label>Production Host URL</label>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                        <field id="environment">production</field>
+                    </depends>
+                </field>
+                <field id="integratorkey" translate="label integratorkey" type="text" sortOrder="6" showInDefault="1">
+                    <label>Integrator Key</label>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="clientsecret" translate="label clientsecret" type="text" sortOrder="7" showInDefault="1">
+                    <label>Client Secret</label>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="privatekey" translate="label privatekey" type="text" sortOrder="8" showInDefault="1">
+                    <label>Private Key</label>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="templaterolename" translate="label templaterolename" type="text" sortOrder="9"
+                       showInDefault="1">
+                    <label>Template Role Name</label>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="templateid" translate="label templateid" type="text" sortOrder="10" showInDefault="1">
+                    <label>Template Id</label>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="userid" translate="label userid" type="text" sortOrder="11" showInDefault="1">
+                    <label>User Id</label>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="clientuserid" translate="label clientuserid" type="text" sortOrder="12" showInDefault="1">
+                    <label>Client User Id</label>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="emailsubject" translate="label emailsubject" type="text" sortOrder="13" showInDefault="1">
+                    <label>Email Subject</label>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="emailblurb" translate="label emailblurb" type="text" sortOrder="14" showInDefault="1">
+                    <label>Email Blurb</label>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                    </depends>
+                </field>
+                <field id="secretkeypath" translate="label secretkeypath" type="text" sortOrder="15" showInDefault="1">
+                    <label>Secret Key Path</label>
+                    <validate>required-entry</validate>
+                    <depends>
+                        <field id="enabledisable">1</field>
+                    </depends>
+                    <comment><![CDATA[Default path : /pub/media/docusign/docusign.pem]]></comment>
+                </field>
+            </group>
+        </section>
+        <section id="customersync" translate="label" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Customer Cron Sync</label>
+            <tab>kensium</tab>            
+            <resource>DS_CustomerManagement::customersync</resource>
+            <group id="configurable_cron" translate="label" type="text" sortOrder="13" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Customer Sync</label>
+                <field id="frequency" translate="customersync" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Customer Sync Time</label>
+                    <comment>Time Configuration for Customer Sync to SHIMMs</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

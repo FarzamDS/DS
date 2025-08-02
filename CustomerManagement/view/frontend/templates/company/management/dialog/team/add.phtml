@@ -1,0 +1,222 @@
+<!--
+ * add.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+?>
+<?php // Start PHP code block
+?>
+<form class="form form-add-team" method="post" id="add-team-form"
+      action="<?= // Output PHP variable $block->escapeUrl($block->getUrl('companyupdatereq/team/create')) ?>"
+      data-mage-init='{"validation":{}}'>
+    <input type="hidden" name="target_id"/>
+    <input type="hidden" name="team_id"/>
+    <fieldset class="fieldset info">
+        <div class="field team-title required">
+            <label class="label" for="team-title">
+                <span><?= // Output PHP variable $block->escapeHtml(__('Team Title')) ?></span>
+            </label>
+            <div class="control">
+                <input type="text" name="name" id="team-title" value=""
+                       title="<?= // Output PHP variable $block->escapeHtmlAttr(__('Team Title')) ?>"
+                       class="input-text" data-validate="{required:true}">
+            </div>
+        </div>
+        <div class="field description">
+            <label class="label" for="description">
+                <span><?= // Output PHP variable $block->escapeHtml(__('Description')) ?></span>
+            </label>
+            <div class="control">
+                <textarea name="description" id="description" rows="4"
+                          title="<?= // Output PHP variable $block->escapeHtmlAttr(__('Description')) ?>" class="textarea"></textarea>
+            </div>
+        </div>
+        <div class="field job_location_name _required">
+            <label class="label" for="job_location_name">
+                <span><?= // Output PHP variable $block->escapeHtml(__('Job and location name')) ?></span>
+            </label>
+            <div class="control">
+                <input type="text" name="job_location_name" id="job_location_name"
+                       value=""
+                       title="<?= // Output PHP variable $block->escapeHtmlAttr(__('Job and location name')) ?>"
+                       class="input-text" data-validate="{required:true}">
+            </div>
+        </div>
+        <div class="field po_number">
+            <label class="label" for="po_number">
+                <span><?= // Output PHP variable $block->escapeHtml(__('PO number')) ?></span>
+            </label>
+            <div class="control">
+                <input type="text" name="po_number" id="ponumber"
+                       value=""
+                       title="<?= // Output PHP variable $block->escapeHtmlAttr(__('PO number')) ?>"
+                       class="input-text">
+            </div>
+        </div>
+        <div class="field street _required">
+            <label class="label" for="street">
+                <span><?= // Output PHP variable $block->escapeHtml(__('Street Address')) ?></span>
+            </label>
+            <div class="control">
+                <input type="text" name="street" id="street"
+                       value=""
+                       title="<?= // Output PHP variable $block->escapeHtmlAttr(__('Street Address')) ?>"
+                       class="input-text" data-validate="{required:true}">
+            </div>
+        </div>
+        <div class="field city _required">
+            <label class="label" for="city">
+                <span><?= // Output PHP variable $block->escapeHtml(__('City')) ?></span>
+            </label>
+            <div class="control">
+                <input type="text" name="city" id="city"
+                       value=""
+                       title="<?= // Output PHP variable $block->escapeHtmlAttr(__('City')) ?>"
+                       class="input-text" data-validate="{required:true}">
+            </div>
+        </div>
+        <div class="field country_id _required" style="display: none;">
+            <label class="label" for="country_id">
+                <span><?= // Output PHP variable $block->escapeHtml(__('Country')) ?></span>
+            </label>
+            <div class="control _required">
+                <?php // Start PHP code block $countryValue = $block->getDefaultCountryId(); ?>
+                <select name="country_id" id="country_id"
+                        class="select"
+                        title="<?= // Output PHP variable $block->escapeHtmlAttr(__('Country')) ?>"
+                        data-validate="{required:true}">
+                    <option value="US" selected>United States </option>
+                </select>
+            </div>
+        </div>
+        <div class="field region-id _required">
+            <label class="label" for="region_id">
+                <span><?= // Output PHP variable $block->escapeHtml(__('State/Province')) ?></span>
+            </label>
+            <div class="control _required">
+                <select name="region_id" id="region_id" data-validate="{required:true}" class="select">
+                    <option value=""><?= // Output PHP variable $block->escapeHtml(__('Please select a region, state or province.')) ?></option>
+                </select>
+                <input type="text" id="region" name="region"
+                       value=""
+                       title="<?= // Output PHP variable $block->escapeHtmlAttr(__('State/Province')) ?>"
+                       class="input-text" style="display: none;">
+            </div>
+        </div>
+        <div class="field postcode _required">
+            <label class="label" for="postcode">
+                <span><?= // Output PHP variable $block->escapeHtml(__('ZIP/Postal Code')) ?></span>
+            </label>
+            <div class="control">
+                <input type="text" name="postcode" id="postcode"
+                       value=""
+                       title="<?= // Output PHP variable $block->escapeHtmlAttr(__('ZIP/Postal Code')) ?>"
+                       class="input-text validate-zip-international <?= // Output PHP variable $block->escapeHtmlAttr($block->getAttributeValidationClass('postcode')) ?>"
+                       data-validate="{'required':true, 'validate-zip-international':true}"/>
+            </div>
+        </div>
+        <div class="field telephone _required">
+            <label class="label" for="telephone">
+                <span><?= // Output PHP variable $block->escapeHtml(__('Phone Number')) ?></span>
+            </label>
+            <div class="control">
+                <input type="text" name="telephone" id="telephone"
+                       value=""
+                       title="<?= // Output PHP variable $block->escapeHtmlAttr(__('Phone Number')) ?>"
+                       class="input-text" data-validate="{required:true}">
+            </div>
+        </div>
+        <div class="field contact_name _required">
+            <label class="label" for="contact_name">
+                <span><?= // Output PHP variable $block->escapeHtml(__('Contact Name')) ?></span>
+            </label>
+            <div class="control">
+                <input type="text" name="contact_name" id="contact_name"
+                       value=""
+                       title="<?= // Output PHP variable $block->escapeHtmlAttr(__('Contact Name')) ?>"
+                       class="input-text" data-validate="{required:true}">
+            </div>
+        </div>
+        <div class="field contact_phone _required">
+            <label class="label" for="contact_phone">
+                <span><?= // Output PHP variable $block->escapeHtml(__('Contact Number')) ?></span>
+            </label>
+            <div class="control">
+                <input type="text" name="contact_phone" id="contact_phone"
+                       value=""
+                       title="<?= // Output PHP variable $block->escapeHtmlAttr(__('Contact Number')) ?>"
+                       class="input-text" data-validate="{required:true}">
+            </div>
+        </div>
+        <div class="field email required">
+            <label class="label" for="email">
+                <span><?= // Output PHP variable $block->escapeHtml(__('Email')) ?></span>
+            </label>
+            <div class="control">
+                <input type="email" name="email" id="email" value=""
+                       title="<?= // Output PHP variable $block->escapeHtmlAttr(__('Email')) ?>"
+                       data-role="email"
+                       data-async-is-valid="true"
+                       data-validate="{required:true, 'validate-email':true}">
+            </div>
+        </div>
+        <div class="field is_tax_exempt">
+            <label class="label" for="is_tax_exempt">
+                <span><?= // Output PHP variable $block->escapeHtml(__('Tax Exempt')) ?></span>
+            </label>
+            <div class="control">
+                <select id="is_tax_exempt" name="is_tax_exempt"
+                        title="<?= // Output PHP variable $block->escapeHtmlAttr(__('Tax Exempt')) ?>" class="select">
+                    <option value="0"><?= // Output PHP variable $block->escapeHtml(__('No')) ?></option>
+                    <option value="1"><?= // Output PHP variable $block->escapeHtml(__('Yes')) ?></option>
+                </select>
+            </div>
+        </div>
+        <div class="field status required">
+            <label class="label" for="status">
+                <span><?= // Output PHP variable $block->escapeHtml(__('Status')) ?></span>
+            </label>
+            <div class="control">
+                <select id="status" name="status"
+                        title="<?= // Output PHP variable $block->escapeHtmlAttr(__('Status')) ?>" class="select">
+                    <option value="1"><?= // Output PHP variable $block->escapeHtml(__('Active')) ?></option>
+                    <option value="0"><?= // Output PHP variable $block->escapeHtml(__('Inactive')) ?></option>
+                </select>
+            </div>
+        </div>
+    </fieldset>
+</form>
+<script>
+    require([
+        'jquery',
+        'mage/mage'
+    ], function ($) {
+        var dataForm = $('#form-validate');
+        var ignore = null;
+        dataForm.mage('validation', {
+            ignore: ignore ? ':hidden:not(' + ignore + ')' : ':hidden'
+        }).find('input:text').attr('autocomplete', 'off');
+    });
+</script>
+<script type="text/x-magento-init">
+    {
+        "#country_id": {
+            "regionUpdater": {
+                "optionalRegionAllowed": <?= // Output PHP variable $block->getConfig('general/region/display_all') ? 'true' : 'false' ?>,
+                "regionListId": "#region_id",
+                "regionInputId": "#region",
+                "postcodeId": "#zip",
+                "form": "#form-validate",
+                "regionJson": <?= // Output PHP variable 
+    $this->helper(\Magento\Directory\Helper\Data::class)->getRegionJson() ?>,
+                "defaultRegion": "",
+                "countriesWithOptionalZip": <?= // Output PHP variable 
+    $this->helper(\Magento\Directory\Helper\Data::class)->getCountriesWithOptionalZip(true) ?>
+            }
+        }
+    }
+</script>

@@ -1,0 +1,35 @@
+<!--
+ * di.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd"> <!-- Configuration section -->
+    <virtualType name="Magento\Sales\Model\ResourceModel\Order\Grid" type="Magento\Sales\Model\ResourceModel\Grid">
+        <arguments>
+            <argument name="columns">
+                <item name="po_number" xsi:type="string">sales_order.po_number</item>
+                <item name="erp_order_number" xsi:type="string">sales_order.erp_order_number</item>
+                <item name="account_number" xsi:type="string">sales_order.account_number</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Magento\Checkout\Model\ShippingInformationManagement">
+        <plugin name="save_custom_notes_in_quote"
+                type="DS\EnhancedCheckout\Plugin\Checkout\Model\ShippingInformationManagement" sortOrder="1"/>
+    </type>
+    <type name="Magento\Checkout\Block\Checkout\LayoutProcessor">
+        <plugin name="add_custom_notes_checkout_form"
+                type="DS\EnhancedCheckout\Plugin\Checkout\Block\Checkout\LayoutProcessor" sortOrder="10"/>
+    </type>
+    <preference for="Magento\Sales\Block\Order\Info" type="DS\EnhancedCheckout\Block\Order\Info"/>
+    <preference for="Magento\Checkout\Block\Onepage\Success" type="DS\EnhancedCheckout\Block\Onepage\SuccessPage"/>
+    <type name="Magento\OfflinePayments\Model\Purchaseorder">
+        <plugin name="purchase_order_validate" type="DS\EnhancedCheckout\Plugin\Model\Purchaseorder"/>
+    </type>
+    <preference for="Magento\Checkout\Controller\Cart\Index" type="DS\EnhancedCheckout\Controller\Cart\Index"/>
+</config>

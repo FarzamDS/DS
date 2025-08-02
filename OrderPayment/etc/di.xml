@@ -1,0 +1,16 @@
+<!--
+ * di.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <preference for="DS\OrderPayment\Api\PaymentUpdateInterface" type="DS\OrderPayment\Model\PaymentUpdate"/> <!-- Configuration section -->
+    <preference for="DS\OrderPayment\Api\Data\RequestInterface" type="DS\OrderPayment\Model\Request"/>
+    <preference for="DS\OrderPayment\Api\Data\ResponseInterface" type="DS\OrderPayment\Model\Response"/>
+    <preference for="ParadoxLabs\Authnetcim\Model\Gateway" type="DS\OrderPayment\Model\Gateway" />
+</config>

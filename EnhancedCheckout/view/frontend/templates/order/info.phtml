@@ -1,0 +1,63 @@
+<!--
+ * info.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+?>
+<?php // Start PHP code block  ?>
+<?php // Start PHP code block $_order = $block->getOrder() ?>
+<div class="block block-order-details-view">
+    <div class="block-title">
+        <strong><?= // Output PHP variable $block->escapeHtml(__('Order Informations')) ?></strong>
+    </div>
+    <div class="block-content">
+        <?php // Start PHP code block if (!$_order->getIsVirtual()) : ?>
+            <div class="box box-order-shipping-address">
+                <strong class="box-title"><span><?= // Output PHP variable $block->escapeHtml(__('Shipping Address')) ?></span></strong>
+                <div class="box-content">
+                    <address><?= // Output PHP variable  $block->getFormattedAddress($_order->getShippingAddress()) ?></address>
+                </div>
+            </div>
+            <div class="box box-order-shipping-method">
+                <strong class="box-title">
+                    <span><?= // Output PHP variable $block->escapeHtml(__('Shipping Method')) ?></span>
+                </strong>
+                <div class="box-content">
+                <?php // Start PHP code block if ($_order->getShippingDescription()) : ?>
+                    <?= // Output PHP variable $block->escapeHtml($_order->getShippingDescription()) ?>
+                <?php // Start PHP code block else : ?>
+                    <?= // Output PHP variable $block->escapeHtml(__('No shipping information available')) ?>
+                <?php // Start PHP code block endif; ?>
+                </div>
+            </div>
+        <?php // Start PHP code block endif; ?>
+        <div class="box box-order-billing-address">
+            <strong class="box-title">
+                <span><?= // Output PHP variable $block->escapeHtml(__('Billing Address')) ?></span>
+            </strong>
+            <div class="box-content">
+                <address><?= // Output PHP variable  $block->getFormattedAddress($_order->getBillingAddress()) ?></address>
+            </div>
+        </div>
+        <div class="box box-order-billing-method">
+            <strong class="box-title">
+                <span><?= // Output PHP variable $block->escapeHtml(__('Payment Method')) ?></span>
+            </strong>
+            <div class="box-content">
+                <?= // Output PHP variable $block->getPaymentInfoHtml() ?>
+            </div>
+        </div>
+        <div class="box box-order-request-date-time">
+            <strong class="box-title">
+                <span><?= // Output PHP variable $block->escapeHtml(__('Request Date and Time')) ?></span>
+            </strong>
+            <div class="box-content">
+                <?= // Output PHP variable $block->getRequestDatetime($_order->getIncrementId()) ?>
+            </div>
+        </div>
+    </div>
+</div>

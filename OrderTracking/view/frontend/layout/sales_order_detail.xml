@@ -1,0 +1,26 @@
+<!--
+ * sales_order_detail.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="customer_account"/>
+    <referenceBlock name="page.main.title" display="false"/>
+    <body>
+        <referenceBlock name="content">
+            <block template="DS_OrderTracking::order/view.phtml"
+                    class="DS\OrderTracking\Block\Listing"
+                    name="order_list"/>
+        </referenceBlock>
+        <referenceBlock name="customer-account-navigation-order-permission-link">
+            <arguments>
+                <argument name="is_highlighted" xsi:type="boolean">true</argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>

@@ -1,0 +1,24 @@
+<!--
+ * db_schema.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<schema xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="quote" resource="default" engine="innodb" comment="Quote">
+        <column xsi:type="varchar" name="account_number" nullable="false" length="32" comment="ERP Account Number"/>
+        <column xsi:type="text" name="invoice_payment_details" nullable="true" comment="Invoice Payment Details"/>
+    </table>
+    <table name="sales_order" resource="default" engine="innodb" comment="Sales Order">
+        <column xsi:type="varchar" name="account_number" nullable="false" length="32" comment="ERP Account Number"/>
+        <column xsi:type="text" name="invoice_payment_details" nullable="true" comment="Invoice Payment Details"/>
+    </table>
+    <table name="sales_order_grid" resource="default" engine="innodb" comment="Sales Order Grid">
+        <column xsi:type="varchar" name="account_number" nullable="false" length="32" comment="ERP Account Number"/>
+        <column xsi:type="text" name="invoice_payment_details" nullable="true" comment="Invoice Payment Details"/>
+    </table>
+</schema>

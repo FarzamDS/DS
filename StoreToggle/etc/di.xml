@@ -1,0 +1,20 @@
+<!--
+ * di.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <type name="Magento\Customer\Controller\Account\Login"> <!-- Configuration section -->
+        <plugin name="kensium_phase2_login" type="DS\StoreToggle\Plugin\Customer\Login" />
+    </type>
+    <type name="Magento\Company\Controller\Account\Create">
+        <plugin name="kensium_phase2_company_Account_create" type="DS\StoreToggle\Plugin\Company\Create" />
+    </type>
+    <type name="Magento\Checkout\Controller\Cart\Index">
+        <plugin name="kensium_phase2_disabled_cart" type="DS\StoreToggle\Plugin\Checkout\Cart" />
+    </type>
+</config>

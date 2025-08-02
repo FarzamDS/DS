@@ -1,0 +1,18 @@
+<!--
+ * menu.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <menu> <!-- Configuration section -->
+    	<add id="DS_EnhancedCheckout::shipping_date" title="Future Shipping Date"
+             module="DS_EnhancedCheckout" sortOrder="2"
+             parent="Kensium_Core::custom"
+             action="admin/system_config/edit/section/checkout_integration"
+             resource="DS_EnhancedCheckout::shipping_date"/>
+    </menu>
+</config>

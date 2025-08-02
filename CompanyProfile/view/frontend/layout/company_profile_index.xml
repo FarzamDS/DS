@@ -1,0 +1,19 @@
+<!--
+ * company_profile_index.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+    <update handle="customer_account"/>
+    <body>
+        <referenceBlock name="page.main.title">
+            <block class="Magento\Company\Block\Company\CompanyProfile" name="company_profile_edit_link"
+                   template="DS_CompanyProfile::company/management/profile/edit-link.phtml" before="-"/>
+        </referenceBlock>
+    </body>
+</page>

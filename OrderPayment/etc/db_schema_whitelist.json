@@ -1,0 +1,7 @@
+{
+    "sales_order": {
+        "column": {
+            "overage_amount": true
+        }
+    }
+}

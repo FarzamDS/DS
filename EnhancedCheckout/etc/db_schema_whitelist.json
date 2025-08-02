@@ -1,0 +1,31 @@
+{
+    "quote": {
+        "column": {
+            "po_number": true,
+            "onsite_contact_name": true,
+            "onsite_phone_number": true,
+            "shipto_fname": true,
+            "shipto_lname": true,
+            "request_date": true,
+            "request_time": true
+        }
+    },
+    "sales_order": {
+        "column": {
+            "po_number": true,
+            "onsite_contact_name": true,
+            "onsite_phone_number": true,
+            "request_date": true,
+            "request_time": true,
+            "shims_order_response": true,
+            "erp_order_number": true,
+            "edit_order_comment": true
+        }
+    },
+    "sales_order_grid": {
+        "column": {
+            "po_number": true,
+            "erp_order_number": true
+        }
+    }
+}

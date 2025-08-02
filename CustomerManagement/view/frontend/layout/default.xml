@@ -1,0 +1,21 @@
+<!--
+ * default.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+    <body>
+        <referenceContainer name="header-wrapper">
+            <block class="DS\CustomerManagement\Block\AlertMessage" name="kensium_register_alert"  template="DS_CustomerManagement::alert.phtml"/>
+		</referenceContainer>
+		<referenceContainer name="page.messages">
+	        <block class="Magento\Framework\View\Element\Template" name="ajax.message.placeholder" template="Magento_Theme::html/messages.phtml"/>
+	        <block class="Magento\Framework\View\Element\Messages" name="messages" as="messages" template="Magento_Theme::messages.phtml"/>
+		</referenceContainer>
+    </body>
+</page>
+ 

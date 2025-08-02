@@ -1,0 +1,23 @@
+<!--
+ * customer_index_edit.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+<body>
+        <referenceBlock name="customer_form">
+            <block class="DS\CustomerManagement\Block\Adminhtml\Edit\Tab\SubAccount" name="customer_edit_tab_subaccount">
+                <argument name="method" xsi:type="string">setTabLabel">
+                    <argument name="label" xsi:type="string">SubAccount</argument>
+                </action>
+            </block>
+        </referenceBlock>
+        <referenceBlock class="DS\CustomerManagement\Block\Adminhtml\Edit\Tab\View\PersonalInfo" name="personal_info" template="DS_CustomerManagement::tab/view/personal_info.phtml"/>
+    </body>
+</page>
+ 

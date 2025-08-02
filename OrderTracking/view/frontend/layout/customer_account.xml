@@ -1,0 +1,23 @@
+<!--
+ * customer_account.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="customer_account_navigation">
+            <block class="DS\OrderTracking\Block\Link" name="customer-account-navigation-order-permission-link">
+                <arguments>
+                    <argument name="path" xsi:type="string">sales/order/pastorder/</argument>
+                    <argument name="label" xsi:type="string">Open Orders</argument>
+                    <argument name="resource" xsi:type="string">DS_OrderTracking::open_order</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

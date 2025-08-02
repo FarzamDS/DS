@@ -1,0 +1,37 @@
+<!--
+ * customer_account.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+    <body>
+        <referenceBlock name="customer_account_navigation">
+        <block class="Magento\Company\Block\Link\Current"
+                   ifconfig="btob/website_configuration/company_active"
+                   name="customer-account-navigation-company-users-link">
+                <arguments>
+                    <argument name="path" xsi:type="string">company/users</argument>
+                    <argument name="label" xsi:type="string" translate="true">Users</argument>
+                    <argument name="resource" xsi:type="string">Magento_Company::users_view</argument>
+                    <argument name="sortOrder" xsi:type="number">101</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+        <referenceBlock name="customer-account-navigation-address-link" remove="true"/>
+        <referenceBlock name="customer-account-navigation-account-edit-link" remove="true"/>
+        <referenceBlock name="customer-account-navigation-downloadable-products-link" remove="true"/>
+        <referenceBlock name="customer-account-navigation-billing-agreements-link" remove="true"/>
+        <referenceBlock name="customer-account-navigation-gift-card-link" remove="true"/>
+        <referenceBlock name="customer-account-navigation-giftregistry-link" remove="true"/>
+        <referenceBlock name="customer-account-navigation-my-credit-cards-link" remove="true"/>
+        <referenceBlock name="customer-account-navigation-reward-link" remove="true"/>
+        <referenceBlock name="customer-account-navigation-social-accounts-link" remove="true"/>
+        <referenceBlock name="customer-account-navigation-customer-balance-link" remove="true"/>
+        <referenceBlock name="company-customer-account-navigation-orders-link" remove="true"/>
+    </body>
+</page>

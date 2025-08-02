@@ -1,0 +1,22 @@
+<!--
+ * config.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd"> <!-- Configuration section -->
+    <default>
+        <checkout_integration>
+            <general>
+                <enable>1</enable>
+                <future_date>90</future_date>
+                <datetimemessage>Date and Time is not guaranteed on Shop</datetimemessage>
+                <branch></branch>
+            </general>
+        </checkout_integration>
+    </default>
+</config>

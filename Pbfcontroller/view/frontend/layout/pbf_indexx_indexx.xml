@@ -1,0 +1,15 @@
+<!--
+ * pbf_indexx_indexx.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+    <referenceContainer name="content">
+        <block class="DS\Pbfcontroller\Block\Indexx" name="pbf_indexx_indexx" template="DS_Pbfcontroller::Index.phtml" />
+    </referenceContainer>
+</page>

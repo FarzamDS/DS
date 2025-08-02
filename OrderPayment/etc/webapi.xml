@@ -1,0 +1,18 @@
+<!--
+ * webapi.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<routes xmlns:xsi="http:
+    <route method="POST" url="/V1/order/update/">
+        <service class="DS\OrderPayment\Api\PaymentUpdateInterface" method="getPaymentUpdateDetails"/>
+        <resources>
+            <resource ref="admin"/>
+        </resources>
+    </route>
+</routes>

@@ -1,0 +1,27 @@
+<!--
+ * system.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <system> <!-- Configuration section -->
+        <section id="tooglesection" translate="label" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Switch Functionality</label>
+            <tab>kensium</tab>
+            <resource>DS_StoreToggle::tooglestore</resource>
+            <group id="togglesettings" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Website Toogle Settings</label>
+                <field id="enabledisable" translate="label enablelog" type="select" sortOrder="8" showInDefault="1">
+                    <label>Enable Phase 2 Functionality</label>
+                    <comment><![CDATA[If "No" is selected then below functionality wll be disabled. <br /> 1. My account from top header. <br /> 2. Cart icon from Top header. <br /> 3. Hide price and Add To Cart button will not displayed throughout the website. <br /> 4. Login & Register link from CLP, PDP, Quick View <br /> 5. Social share links from PDP.<br /> 6. Truck shipping message from PDP.<br /> 7. Customer can not open login page and create company page and cart page from URL. <br /> 8. If customer already logged in, they will logged out.]]></comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,103 @@
+<!--
+ * storelocatormenu.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<li class="shop-nav-locations megamenu level-top-boxed level0">
+	<a id="kensium-nearest-branch" href="javascript:void(0);" class="level-top">
+		<span class="shop-nav-locations-icon">
+			<img src="/media/wysiwyg/shop/theme/v23/map-pin.png" class="shop-nav-locations-icon-image">
+		</span>
+		<span class="shop-navlocations-link-name"><?= // Output PHP variable $block->getLabel() ?></span>
+	</a>
+	<ul class="level0 submenu boxed ui-menu ui-widget ui-widget-content ui-front" style="max-width: 35%;" role="menu" aria-hidden="true" aria-expanded="false">
+		<li class="submenu-child ui-menu-item">
+			<div class="shop-nav-location-drop-down store-information-block">
+					<div calss="shop-nav-location-title"><?= // Output PHP variable __("Nearest Store Location") ?></div>
+					<div class="shop-nav-location-store-name">
+						<div class="shop-nav-location-store-name-label">
+							<?= // Output PHP variable __("Name") ?>
+						</div>
+						<div class="shop-nav-location-store-name-value">
+							<a id="store-show-url" href=""><span id="kensium-nearest-branch-name"></span></a>
+						</div>
+					</div>
+					<div class="shop-nav-location-store-address">
+						<div class="shop-nav-location-store-address-label">
+							<?= // Output PHP variable __("Address") ?>
+						</div>
+						<div class="shop-nav-location-store-address-value">
+							<span id="kensium-nearest-branch-address"></span>
+						</div>
+					</div>
+					<div class="shop-nav-location-store-phone">
+						<div class="shop-nav-location-store-phone-label">
+							<?= // Output PHP variable __("Phone") ?>
+						</div>
+						<div class="shop-nav-location-store-phone-value">
+							<a id="kensium-nearest-branch-phone-a" href="">
+								<span id="kensium-nearest-branch-phone"></span>
+							</a>
+						</div>
+					</div>
+					<div class="shop-nav-location-store-fax">
+						<div class="shop-nav-location-store-fax-label">
+							<?= // Output PHP variable __("Fax") ?>
+						</div>
+						<div class="shop-nav-location-store-fax-value">
+							<span id="kensium-nearest-branch-fax"></span>
+						</div>
+					</div>
+					<div class="shop-nav-location-store-hours"> 
+						<div class="shop-nav-location-store-hours-label">
+							<?= // Output PHP variable __("Today's Hours:") ?>
+						</div>
+						<div class="shop-nav-location-store-hours-value">
+							<span id="kensium-nearest-branch-time"></span>
+						</div>
+					</div>
+					<div class="shop-nav-location-store-view-all">
+						<a href='/store-locator'><?= // Output PHP variable __("View All Stores") ?></a>
+					</div>
+			</div>
+		</li>
+	</ul>
+<script type="text/javascript">
+require([
+	"jquery"
+], function($){
+	$(document).ready(function(){
+		$.ajax({
+            url: '/kensium_storelocator/index/ajax',
+            type: 'POST',
+            dataType: 'json',
+            data: {},
+        	complete: function(response) {             
+	            if(response.hasOwnProperty('responseJSON') && response.responseJSON.hasOwnProperty('name')){
+	            	console.log(response.responseJSON);
+	            	$("#kensium-nearest-branch .shop-navlocations-link-name").html(response.responseJSON.name);
+	            	$("#kensium-nearest-branch-name").html(response.responseJSON.name);
+					$("#kensium-nearest-branch-address").html(`<span class="shop-nav-location-store-address-street1">`+response.responseJSON.address+`</span><span class="shop-nav-location-store-address-city-state-zip">`+response.responseJSON.city+`, `+response.responseJSON.state_code+` `+response.responseJSON.zip+`</span>`);
+					$("#kensium-nearest-branch-phone").html(response.responseJSON.phone);
+					$("#kensium-nearest-branch-phone-a").attr("href","tel:" + response.responseJSON.phone);
+					$("#kensium-nearest-branch-fax").html(response.responseJSON.phone);
+					$("#kensium-nearest-branch-time").html(response.responseJSON.working_time);
+					$("#store-show-url").attr("href","/store-locator/" + response.responseJSON.url_key);
+	            }   
+            },
+            error: function (xhr, status, errorThrown) {
+                console.log('Error happens. Try again.');
+            }
+        });
+	});
+})
+</script>
+<style>
+#kensium-nearest-branch:before{
+	content:url(media/kensium/placeholder.png);
+}
+</style>
+</li>

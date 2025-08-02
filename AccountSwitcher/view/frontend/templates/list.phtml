@@ -1,0 +1,51 @@
+<!--
+ * list.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block if (false && $block->isLoggedIn()): ?>
+    <?php // Start PHP code block if ($block->getSubAccount()): ?>
+        <li class="customer-welcome" style="display: none;">
+                <span class="customer-name" role="link" tabindex="0" data-mage-init='{"dropdown":{}}'
+                      data-toggle="dropdown" data-trigger-keypress-button="true" data-bind="scope: 'customer'">
+                    <span><?= // Output PHP variable $block->getLabel() ?></span>
+                    <button type="button" class="action switch" tabindex="-1" data-action="customer-menu-toggle">
+                        <span><?= // Output PHP variable $block->escapeHtml(__('Change')) ?></span>
+                    </button>
+                </span>
+            <div class="customer-menu" data-target="dropdown">
+                <ul class="header links">
+                    <?php // Start PHP code block foreach ($block->getMasterUser() as $key => $account) : ?>
+                        <?php // Start PHP code block if ($key == 'master-on'): ?>
+                            <li>
+                                <a onclick="if(confirm('Your cart will be cleared. Are you sure to continue?')){}else{
+    event.preventDefault()};" href="/switchAcc/account/index?subacc=<?= // Output PHP variable $key ?>"><b><?= // Output PHP variable $block->escapeHtml($account) ?></b></a>
+                            </li>
+                        <?php // Start PHP code block else: ?>
+                            <li>
+                                <a onclick="if(confirm('Your cart will be cleared. Are you sure to continue??')){}else{
+    event.preventDefault()};" href="/switchAcc/account/index?subacc=<?= // Output PHP variable $key ?>"><?= // Output PHP variable $block->escapeHtml($account) ?></a>
+                            </li>
+                        <?php // Start PHP code block endif; ?>
+                    <?php // Start PHP code block endforeach; ?>
+                    <?php // Start PHP code block foreach ($block->getSubAccount() as $key => $account) : ?>
+                        <?php // Start PHP code block if ($key == 'subaccount-on'): ?>
+                            <li>
+                                <a onclick="if(confirm('Your cart will be cleared. Are you sure to continue?')){}else{
+    event.preventDefault()};" href="/switchAcc/account/index?subacc=<?= // Output PHP variable $key ?>"><b><?= // Output PHP variable $block->escapeHtml($account) ?></b></a>
+                            </li>
+                        <?php // Start PHP code block else: ?>
+                            <li>
+                                <a onclick="if(confirm('Your cart will be cleared. Are you sure to continue?')){}else{
+    event.preventDefault()};" href="/switchAcc/account/index?subacc=<?= // Output PHP variable $key ?>"><?= // Output PHP variable $block->escapeHtml($account) ?></a>
+                            </li>
+                        <?php // Start PHP code block endif; ?>
+                    <?php // Start PHP code block endforeach; ?>
+                </ul>
+            </div>
+        </li>
+    <?php // Start PHP code block endif; ?>
+<?php // Start PHP code block endif; ?>

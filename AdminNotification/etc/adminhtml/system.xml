@@ -1,0 +1,31 @@
+<!--
+ * system.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <system> <!-- Configuration section -->
+        <tab id="custom" translate="label" sortOrder="1000">
+            <label>Admin Notifications</label>
+        </tab>
+        <section id="adminnotification" translate="label" type="text" sortOrder="01" showInDefault="1">
+            <class>separator-top</class>
+            <label>Enable Account</label>
+            <tab>custom</tab>
+            <resource>Custom_Catalog::customproducts</resource>
+            <group id="notifications" translate="label" type="text" sortOrder="3" showInDefault="1">
+                <label>Enable Admin Notifications</label>
+                <field id="multiselectuser" translate="label" type="multiselect" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Admin Notification For Users</label>
+                    <source_model>DS\AdminNotification\Model\Config\Options</source_model>
+                    <validate>validate-select</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

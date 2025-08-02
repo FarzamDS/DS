@@ -1,0 +1,21 @@
+<!--
+ * subaccount_index_create.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <link src="Magento_Company::js/form/element/async-validation.js"/>
+    </head>
+    <update handle="styles"/>
+    <body>
+        <referenceContainer name="content">
+            <uiComponent name="subaccount_form"/>
+        </referenceContainer>
+    </body>
+</page>

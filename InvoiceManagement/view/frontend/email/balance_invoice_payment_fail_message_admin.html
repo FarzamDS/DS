@@ -1,0 +1,19 @@
+<!--
+ * balance_invoice_payment_fail_message_admin.html
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+{{template config_path="design/email/header_template"}}
+<table cellpadding="0" cellspacing="0" border="0">
+    <tr>
+        <td class="action-content">
+            <h1>{{trans "Invoice submit has been fail."}}</h1>
+            <h2>{{trans "Invoice Information"}} </h2>
+            {{var emailhtml |raw}}
+        </td>
+    </tr>
+</table>
+{{template config_path="design/email/footer_template"}}

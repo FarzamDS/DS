@@ -1,0 +1,22 @@
+<!--
+ * db_schema.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<schema xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="sales_order" resource="default" engine="innodb">
+        <column xsi:type="decimal" name="overage_amount" nullable="true"  scale="2" precision="20" comment="Overage Amount"/>
+        <column xsi:type="boolean" name="is_captured" nullable="true" comment="Is Captured"/>
+        <column xsi:type="smallint" name="can_resync" nullable="true" default="1" comment="Can Order Resync"/>
+        <column xsi:type="int" name="resync_count" nullable="true" default="0" comment="Resync Count to ERP"/>
+        <column xsi:type="boolean" name="is_send_email" nullable="true" comment="Is Send Email"/>
+        <column xsi:type="boolean" name="is_partial_capture" nullable="true" comment="Is Partial Capture"/>
+        <column xsi:type="decimal" name="partial_capture_amount" nullable="true"  scale="2" precision="20" comment="Partial Capture Amount"/>
+    </table>
+</schema>

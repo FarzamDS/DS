@@ -1,0 +1,28 @@
+<!--
+ * email_templates.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd"> <!-- Configuration section -->
+    <template id="invoice_invoice_general_settings_balance_invoice_email_success_template"
+              label="Success Invoice Payment (Customer)"
+              file="balance_invoice_payment_success_message.html" type="html"
+              module="DS_InvoiceManagement" area="frontend"/>
+    <template id="invoice_invoice_general_settings_balance_invoice_email_fail_template"
+              label="Failed Invoice Payment (Customer)"
+              file="balance_invoice_payment_fail_message.html" type="html"
+              module="DS_InvoiceManagement" area="frontend"/>
+    <template id="invoice_invoice_general_settings_balance_invoice_email_success_template_admin"
+              label="Success Invoice Payment (admin)"
+              file="balance_invoice_payment_success_message_admin.html" type="html"
+              module="DS_InvoiceManagement" area="frontend"/>
+    <template id="invoice_invoice_general_settings_balance_invoice_email_fail_template_admin"
+              label="Failed Invoice Payment (admin)"
+              file="balance_invoice_payment_fail_message_admin.html" type="html"
+              module="DS_InvoiceManagement" area="frontend"/>
+</config>

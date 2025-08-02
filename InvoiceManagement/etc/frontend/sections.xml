@@ -1,0 +1,15 @@
+<!--
+ * sections.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Customer:etc/sections.xsd"> <!-- Configuration section -->
+    <action name="customer/invoice/payinvoice/">
+        <section name="cart"/>
+    </action>
+</config>

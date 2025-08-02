@@ -1,0 +1,26 @@
+<!--
+ * quickorder_index_index.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+    <body>
+        <referenceBlock name="page.main.title">
+            <argument name="method" xsi:type="string">setPageTitle">
+                <argument translate="true" name="title" xsi:type="string">Quick Order</argument>
+            </action>
+        </referenceBlock>
+        <referenceContainer name="content.top">
+            <block class="Magento\AdvancedCheckout\Block\Customer\Sku" name="checkout.customer.sku"
+                   template="DS_RapidOrder::widget/sku.phtml">
+                <argument name="method" xsi:type="string">setIsTitleHidden">
+                    <argument name="value" xsi:type="string">true</argument>
+                </action>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

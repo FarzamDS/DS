@@ -1,0 +1,17 @@
+<!--
+ * di.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd"> <!-- Configuration section -->
+    <preference for="Magento\Theme\Block\Html\Pager" type="DS\InvoiceManagement\Block\Html\Pager"/>
+    <preference for="\Magento\Checkout\Controller\Onepage\Success" type="DS\InvoiceManagement\Controller\Onepage\Success"/>
+    <type name="Magento\Checkout\Model\DefaultConfigProvider">
+        <plugin name="checkout-summary-product-attribute" type="DS\InvoiceManagement\Plugin\Checkout\Model\DefaultConfigProvider" />
+    </type>
+</config>

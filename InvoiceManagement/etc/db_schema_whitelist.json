@@ -1,0 +1,20 @@
+{
+    "quote": {
+        "column": {
+            "account_number": true,
+            "invoice_payment_details": true
+        }
+    },
+    "sales_order": {
+        "column": {
+            "account_number": true,
+            "invoice_payment_details": true
+        }
+    },
+    "sales_order_grid": {
+        "column": {
+            "account_number": true,
+            "invoice_payment_details": true
+        }
+    }
+}

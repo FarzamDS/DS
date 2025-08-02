@@ -1,0 +1,26 @@
+{
+    "quote": {
+        "column": {
+            "paydeposite_payment_details": true,
+            "paydeposit_payment_details": true,
+            "parent_erp_order": true,
+            "parent_mage_order": true
+        }
+    },
+    "sales_order": {
+        "column": {
+            "paydeposite_payment_details": true,
+            "paydeposit_payment_details": true,
+            "parent_erp_order": true,
+            "parent_mage_order": true
+        }
+    },
+    "sales_order_grid": {
+        "column": {
+            "paydeposite_payment_details": true,
+            "paydeposit_payment_details": true,
+            "parent_erp_order": true,
+            "parent_mage_order": true
+        }
+    }
+}

@@ -1,0 +1,27 @@
+<!--
+ * extension_attributes.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+	 <extension_attributes for="Magento\Company\Api\Data\TeamInterface"> <!-- Configuration section -->
+	    <attribute code="job_location_name" type="string"/>
+	    <attribute code="po_number" type="string"/>
+	    <attribute code="street1" type="string"/>
+	    <attribute code="street2" type="string"/>
+	    <attribute code="city" type="string"/>
+	    <attribute code="country_id" type="string"/>
+	    <attribute code="region_id" type="string"/>
+	    <attribute code="region" type="string"/>
+	    <attribute code="postcode" type="string"/>
+	    <attribute code="telephone" type="string"/>
+	    <attribute code="fax" type="string"/>
+	    <attribute code="contact_name" type="string"/>
+	    <attribute code="contact_phone" type="string"/>
+	    <attribute code="is_tax_exempt" type="string"/>
+	</extension_attributes>
+</config>

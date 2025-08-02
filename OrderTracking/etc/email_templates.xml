@@ -1,0 +1,30 @@
+<!--
+ * email_templates.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <template id="open_order_editorder_email_template" label="Edit Order" file="edit_order.html" type="html" module="DS_OrderTracking" area="frontend"/> <!-- Configuration section -->
+    <template id="open_order_cancelorder_email_template" label="Cancel Order" file="cancel_order.html" type="html" module="DS_OrderTracking" area="frontend"/>
+    <template id="open_order_returnorder_email_template" label="Return Order" file="return_order.html" type="html" module="DS_OrderTracking" area="frontend"/>
+    <template id="open_order_orderoverage_paydeposit_email_success_template"
+              label="Success Paydeposit Payment (Customer)"
+              file="paydeposit_payment_success_message.html" type="html"
+              module="DS_OrderTracking" area="frontend"/>
+    <template id="open_order_orderoverage_paydeposit_email_fail_template"
+              label="Failed Paydeposit Payment (Customer)"
+              file="paydeposit_payment_fail_message.html" type="html"
+              module="DS_OrderTracking" area="frontend"/>
+    <template id="open_order_orderoverage_paydeposit_email_success_template_admin"
+              label="Success Paydeposit Payment (admin)"
+              file="paydeposit_payment_success_message_admin.html" type="html"
+              module="DS_OrderTracking" area="frontend"/>
+    <template id="open_order_orderoverage_paydeposit_email_fail_template_admin"
+              label="Failed Paydeposit Payment (admin)"
+              file="paydeposit_payment_fail_message_admin.html" type="html"
+              module="DS_OrderTracking" area="frontend"/>
+</config>

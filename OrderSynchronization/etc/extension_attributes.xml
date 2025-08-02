@@ -1,0 +1,22 @@
+<!--
+ * extension_attributes.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <extension_attributes for="Magento\Sales\Api\Data\OrderInterface"> <!-- Configuration section -->
+        <attribute code="po_number" type="string" />
+        <attribute code="onsite_contact_name" type="string" />
+        <attribute code="onsite_phone_number" type="string" />
+        <attribute code="shipto_fname" type="string" />
+        <attribute code="shipto_lname" type="string" />
+        <attribute code="request_date" type="string" />
+        <attribute code="request_time" type="string" />
+        <attribute code="account_number" type="string" />
+        <attribute code="erp_order_number" type="string" />
+    </extension_attributes>
+</config>

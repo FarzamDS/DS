@@ -1,0 +1,22 @@
+<!--
+ * config.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd"> <!-- Configuration section -->
+    <default>
+        <kensiumlayerednavigation>
+            <genegal>
+                <enabledisable>1</enabledisable>
+            </genegal>
+            <filter>
+                <filtercount>20</filtercount>
+            </filter>
+        </kensiumlayerednavigation>
+    </default>
+</config>

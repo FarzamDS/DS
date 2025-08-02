@@ -1,0 +1,19 @@
+<!--
+ * menu.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <menu> <!-- Configuration section -->
+    	<add id="DS_CustomerManagement::email" title="Customer Registration And Login"
+             module="DS_CustomerManagement" sortOrder="1"
+             parent="Kensium_Core::custom"
+             action="admin/system_config/edit/section/customer_integration"
+             resource="DS_CustomerManagement::email"/>
+    </menu>
+</config>

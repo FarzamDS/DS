@@ -1,0 +1,41 @@
+<!--
+ * order_info_shipping_info.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<section class="admin__page-section" id="delivery-date-content">
+    <div class="admin__page-section-title">
+        <span class="title"><?= // Output PHP variable $block->escapeHtml(__('Request Date Information')) ?></span>
+    </div>
+    <div class="admin__page-section-content">
+        <?php // Start PHP code block if ($block->getPoNumber()) : ?>
+            <div id="delivery-comment">
+                <strong><?= // Output PHP variable __('PO NUmber') ?>:</strong>
+                <?= // Output PHP variable $block->getPoNumber() ?>
+            </div>
+        <?php // Start PHP code block endif; ?>
+        <?php // Start PHP code block if ($block->getDatetimeRequest()) : ?>
+            <div id="delivery-date">
+                <strong><?= // Output PHP variable __('Request Date') ?></strong>
+                <span><?= // Output PHP variable $block->getDatetimeRequest() ?></span>
+            </div>
+        <?php // Start PHP code block endif; ?>
+        <?php // Start PHP code block if ($block->getDeliveryTime()) : ?>
+            <div id="delivery-comment">
+                <strong><?= // Output PHP variable __('Request Time') ?>:</strong>
+                <?= // Output PHP variable $block->getDeliveryTime() ?>
+            </div>
+        <?php // Start PHP code block endif; ?>
+    </div>
+</section>
+<script type="text/javascript">
+    require(
+        ['jquery'],
+        function ($) {
+            $('#delivery-date-content').insertAfter($('.order-view-billing-shipping'));
+        }
+    );
+</script>

@@ -1,0 +1,101 @@
+<!--
+ * onepage.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+$switchAcc = $block->getLayout()->createBlock('Kensium\SwitchAccount\Block\Account\SwitchAccount');
+?>
+<div id="checkout" data-bind="scope:'checkout'" class="checkout-container">
+    <div id="checkout-loader" data-role="checkout-loader" class="loading-mask" data-mage-init='{"checkoutLoader": {}}'>
+        <div class="loader">
+            <img src="<?= // Output PHP variable $block->escapeUrl($block->getViewFileUrl('images/loader-1.gif')) ?>"
+                 alt="<?= // Output PHP variable $block->escapeHtmlAttr(__('Loading...')) ?>"
+                 style="position: absolute;">
+        </div>
+    </div>
+    <script type="text/x-magento-init">
+        {
+            "#checkout": {
+                "Magento_Ui/js/core/app": <?= // Output PHP variable  $block->getJsLayout() ?>
+                }
+        }
+    </script>
+    <script>
+        window.checkoutConfig = <?= // Output PHP variable  $block->getSerializedCheckoutConfig() ?>;
+        window.isCustomerLoggedIn = window.checkoutConfig.isCustomerLoggedIn;
+        window.customerData = window.checkoutConfig.customerData;
+    </script>
+    <script>
+        require([
+            'mage/url',
+            'Magento_Ui/js/block-loader'
+        ], function (url, blockLoader) {
+            blockLoader("<?= // Output PHP variable $block->escapeJs($block->escapeUrl($block->getViewFileUrl('images/loader-1.gif'))) ?>");
+            return url.setBaseUrl('<?= // Output PHP variable $block->escapeJs($block->escapeUrl($block->getBaseUrl())) ?>');
+        })
+    </script>
+    <?php // Start PHP code block if ($switchAcc->getSubAccount()): ?>
+        <div class="dropdown">
+            <button class="dropbtn"><?= // Output PHP variable $switchAcc->getLabel() ?></button>
+            <div class="dropdown-content">
+                <?php // Start PHP code block foreach ($switchAcc->getMasterUser() as $key => $account) : ?>
+                    <?php // Start PHP code block if ($key=='master-on'): ?>
+                        <li>
+                            <a href="/switchAcc/account/index?subacc=<?= // Output PHP variable $key ?>"><b><?= // Output PHP variable $switchAcc->escapeHtml($account) ?></b></a>
+                        </li>
+                    <?php // Start PHP code block else: ?>
+                        <li>
+                            <a href="/switchAcc/account/index?subacc=<?= // Output PHP variable $key ?>"><?= // Output PHP variable $switchAcc->escapeHtml($account) ?></a>
+                        </li>
+                    <?php // Start PHP code block endif; ?>
+                <?php // Start PHP code block endforeach; ?>
+                <?php // Start PHP code block foreach ($switchAcc->getSubAccount() as $key => $account) : ?>
+                    <?php // Start PHP code block if ($key=='subaccount-on'): ?>
+                        <li>
+                            <a href="/switchAcc/account/index?subacc=<?= // Output PHP variable $key ?>"><b><?= // Output PHP variable $switchAcc->escapeHtml($account) ?></b></a>
+                        </li>
+                    <?php // Start PHP code block else: ?>
+                        <li>
+                            <a href="/switchAcc/account/index?subacc=<?= // Output PHP variable $key ?>"><?= // Output PHP variable $switchAcc->escapeHtml($account) ?></a>
+                        </li>
+                    <?php // Start PHP code block endif; ?>
+                <?php // Start PHP code block endforeach; ?>
+            </div>
+        </div>
+    <?php // Start PHP code block endif; ?>
+</div>
+        <style>
+            .dropbtn {
+                color: grey;
+                font-size: 14px;
+                border: none;
+            }
+            .dropdown {
+                position: relative;
+                display: inline-block;
+            }
+            .dropdown-content {
+                display: none;
+                position: absolute;
+                background-color: #f1f1f1;
+                min-width: 160px;
+                box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+                z-index: 1;
+            }
+            .dropdown-content a {
+                color: black;
+                padding: 12px 16px;
+                text-decoration: none;
+                display: block;
+            }
+            .dropdown-content a:hover {
+                background-color: whitesmoke;
+            }
+            .dropdown:hover .dropdown-content {
+                display: block;
+            }
+        </style>

@@ -1,0 +1,14 @@
+<!--
+ * events.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <event name="layout_load_before"> <!-- Configuration section -->
+        <observer name="layout_load_before_toogle" instance="DS\StoreToggle\Observer\AddHandel" />
+    </event>
+</config>

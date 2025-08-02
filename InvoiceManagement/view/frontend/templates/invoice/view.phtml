@@ -1,0 +1,272 @@
+<!--
+ * view.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+$customerNumberofCustomer = $block->getCustomerRelations();
+$payInvoiceUrl = $block->getPayInvoiceUrl();
+$payOrderUrl = $block->getPayOrderUrl();
+$invoiceDetail = $block->getCustomerInvoiceDetails('');
+$actionMenu = $block->getActionView();
+?>
+<?php // Start PHP code block if (isset($invoiceDetail['invoice_number']) && $block->isCustomerAllowedToViewInvoice($invoiceDetail)) : ?>
+    <?php // Start PHP code block 
+        $payManuallyUrl = $block->getPayManuallyUrl($invoiceDetail['invoice_number']);
+    ?>
+    <div class="page-title-wrapper">
+        <h1 class="page-title">
+        <span class="base"
+              data-ui-id="page-title-wrapper"><?= // Output PHP variable $block->escapeHtml(__('Invoice #')) ?>
+            <?= // Output PHP variable $block->escapeHtml($invoiceDetail['invoice_number']); ?>
+        </span>
+        </h1>
+        <span class="order-status"><?= // Output PHP variable $invoiceDetail['invoice_status'] ?></span>
+        <div class="negotiable-quote-order-information">
+            <div class="order-date">
+                <strong><?= // Output PHP variable $block->escapeHtml(__('Invoice Date: ')) ?></strong>
+                <?= // Output PHP variable $block->getDateInFormat($invoiceDetail['invoicedate']) ?>
+                <?php // Start PHP code block  ?> 
+            </div>
+        </div>
+        <div class="block block-order-details-view">
+            <div class="block-content">
+                <div class="box shopupply-order-and-ponumber">
+                    <div class="order-date">
+                        <strong><?= // Output PHP variable $block->escapeHtml(__('Order#: ')) ?></strong>
+                        <a href= "<?= // Output PHP variable $payOrderUrl.'order_id/'.$invoiceDetail['order_number'] ?>"><?= // Output PHP variable $block->escapeHtml($invoiceDetail['order_number']); ?></a>
+                    </div>
+                    <div class="order-date">
+                        <strong><?= // Output PHP variable $block->escapeHtml(__('The account #: ')) ?></strong>
+                        <?= // Output PHP variable $block->escapeHtml($invoiceDetail['customer_number']) ?>
+                    </div>
+                    <?php // Start PHP code block if ($invoiceDetail['po_number']!='') {?>
+                        <strong><?= // Output PHP variable $block->escapeHtml(__('PO Number')) ?></strong>
+                        <span class="number"><?= // Output PHP variable $block->escapeHtml($invoiceDetail['po_number']); ?></span>
+                    <?php // Start PHP code block }?>
+                </div>
+                <div class="box shopupply-branch-and-handle">
+                    <div class="order-date">
+                        <strong><?= // Output PHP variable $block->escapeHtml(__('Branch: ')) ?></strong>
+                        <?= // Output PHP variable $block->escapeHtml($invoiceDetail['branchPrefix']) ?>
+                    </div>
+                    <div class="order-date">
+                        <strong><?= // Output PHP variable $block->escapeHtml(__('Order Handler: ')) ?></strong>
+                        <?= // Output PHP variable $block->escapeHtml($invoiceDetail['writer']) ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="order-details-items ordered">
+        <div class="order-title">
+            <strong><?= // Output PHP variable $block->escapeHtml(__('Items Invoiced')) ?></strong>
+        </div>
+        <div class="table-wrapper order-items">
+            <table class="data table table-order-items" id="my-orders-table" summary="Items Ordered">
+                <caption class="table-caption"><?= // Output PHP variable $block->escapeHtml(__('Items Ordered')) ?></caption>
+                <thead>
+                <tr>
+                    <th class="col name"><?= // Output PHP variable $block->escapeHtml(__('Product Code')) ?></th>
+                    <th class="col name"><?= // Output PHP variable $block->escapeHtml(__('Product Name')) ?></th>
+                    <th class="col sku"><?= // Output PHP variable $block->escapeHtml(__('SKU')) ?></th>
+                    <th class="col price"><?= // Output PHP variable $block->escapeHtml(__('Price')) ?></th>
+                    <th class="col qty"><?= // Output PHP variable $block->escapeHtml(__('Ordered QTY')) ?></th>
+                    <th class="col qty"><?= // Output PHP variable $block->escapeHtml(__('Backorder QTY')) ?></th>
+                    <th class="col qty"><?= // Output PHP variable $block->escapeHtml(__('Total Shipped QTY')) ?></th>
+                    <th class="col subtotal"><?= // Output PHP variable $block->escapeHtml(__('Subtotal')) ?></th>
+                </tr>
+                </thead>
+                <tbody>
+                <?php // Start PHP code block foreach ($invoiceDetail['order_items'] as $item): ?>
+                    <?php // Start PHP code block
+                    if($item['sku'] == 'C') {
+                        continue;
+                    }
+                    $productUrl = '';
+                    $productUrl = $block->getProductUrl($item['sku']);
+                    ?>
+                    <tr id="order-item-row-182">
+                        <td class="col productcode" data-th="Product Code"><?= // Output PHP variable $block->escapeHtml($item['alt1']); ?></td>
+                        <td class="col name" data-th="Product Name">
+                            <span class="title">
+                                <?php // Start PHP code block if ($productUrl){ ?>
+                                    <a href = "<?php // Start PHP code block echo $productUrl; ?>"><?= // Output PHP variable $block->escapeHtml($item['itemname']); ?> </a>
+                                <?php // Start PHP code block } else { ?>
+                                    <?= // Output PHP variable $block->escapeHtml($item['itemname']); ?>
+                                <?php // Start PHP code block }?>
+                            </span>
+                        </td>
+                        <td class="col sku" data-th="SKU"><?= // Output PHP variable $block->escapeHtml($item['sku']); ?></td>
+                        <td class="col price" data-th="Price">
+                            <span class="price-excluding-tax" data-label="Excl. Tax">
+                                <span class="cart-price">
+                                    <span class="price">
+                                        <?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($item['price'])); ?>
+                                    </span>
+                                </span>
+                            </span>
+                        </td>
+                        <td class="col quantity" data-th="Ordered QTY">
+                            <?= // Output PHP variable $block->escapeHtml($item['quantity']); ?>
+                        </td>
+                        <td class="col backorderqty" data-th="Backorder QTY">
+                            <?= // Output PHP variable $block->escapeHtml($item['backorderqty']) != '' ? $block->escapeHtml($item['backorderqty']) : 0; ?>
+                        </td>
+                        <td class="col shipqty" data-th="Total Shipped QTY">
+                            <?= // Output PHP variable $block->escapeHtml($item['shipqty']); ?>
+                        </td>
+                        <td class="col subtotal" data-th="Subtotal">
+                            <span class="price-excluding-tax" data-label="Excl. Tax">
+                                <span class="cart-price">
+                                    <span class="price">
+                                        <?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($item['subtotal'])); ?>
+                                    </span>
+                                </span>
+                            </span>
+                        </td>
+                    </tr>
+                <?php // Start PHP code block endforeach; ?>
+                </tbody>
+                <tfoot>
+                <tr class="paidamount">
+                    <th colspan="7" class="mark" scope="row"><?= // Output PHP variable $block->escapeHtml(__('Paid Amount')) ?> </th>
+                    <td class="amount" data-th="Paid Amount">
+                    <span class="price">
+                        <?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($invoiceDetail['paidamount'])); ?>
+                    </span>
+                    </td>
+                </tr>
+                <tr class="paidamount">
+                    <th colspan="7" class="mark" scope="row"><?= // Output PHP variable $block->escapeHtml(__('Remaining Amount')) ?>  </th>
+                    <td class="amount" data-th="Remaining Amount">
+                    <span class="price">
+                        <?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($invoiceDetail['remainingamount'])); ?>
+                    </span>
+                    </td>
+                </tr>
+                <tr class="grand_total">
+                    <th colspan="7" class="mark" scope="row">
+                        <strong><?= // Output PHP variable $block->escapeHtml(__('Total')) ?> </strong>
+                    </th>
+                    <td class="amount" data-th="Total">
+                        <strong>
+                        <span class="price"><?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($invoiceDetail['invoicetotal'])); ?>
+                        </span></strong>
+                    </td>
+                </tr>
+                </tfoot>
+            </table>
+        </div>
+        <div class="button-wrapper">
+            <?php // Start PHP code block if ($invoiceDetail['remainingamount'] != 0): ?>
+                <form action="<?= // Output PHP variable $payInvoiceUrl ?>" method="post" id="form-validate" enctype="multipart/form-data"
+                      autocomplete="off" data-mage-init='{"validation":{}}'>
+                    <div class="field_amount">
+                        <a class="action primary" href="/billtrustsso/index/postRedirect" target="blank"><?= // Output PHP variable __("Pay Invoice") ?></a>
+                    </div>
+                </form>
+            <?php // Start PHP code block endif; ?>
+        </div>
+    </div>
+    <div class="block block-order-details-view">
+        <div class="block-title">
+            <strong><?= // Output PHP variable $block->escapeHtml(__('Invoice Information')) ?></strong>
+        </div>
+        <div class="block-content">
+            <div class="box box-order-shipping-address">
+                <strong class="box-title"><span><?= // Output PHP variable $block->escapeHtml(__('Billing Address')) ?></span></strong>
+                <div class="box-content">
+                    <address><?= // Output PHP variable $block->escapeHtml($invoiceDetail['billing_name']); ?><br>
+                        <?= // Output PHP variable $block->escapeHtml($invoiceDetail['billing_address1']); ?>
+                        <?= // Output PHP variable $block->escapeHtml($invoiceDetail['billing_address2']); ?>
+                        <?= // Output PHP variable $block->escapeHtml($invoiceDetail['billing_city']); ?><br>
+                        <?= // Output PHP variable $block->escapeHtml($invoiceDetail['billing_zip']); ?><br>
+                        <?= // Output PHP variable $block->escapeHtml(__('T: ')) ?>
+                        <a href="tel:<?= // Output PHP variable $block->escapeHtml($invoiceDetail['billing_state']); ?>">
+                            <?= // Output PHP variable $block->escapeHtml($invoiceDetail['billing_phone']); ?>
+                        </a>
+                    </address>
+                </div>
+            </div>
+            <div class="box box-order-shipping-method">
+                <strong class="box-title">
+                    <span><?= // Output PHP variable $block->escapeHtml(__('Shipping Information')) ?></span>
+                </strong>
+                <div class="box-content">
+                    <?= // Output PHP variable $block->escapeHtml(__('Shipping Method: ')) ?><?= // Output PHP variable $block->escapeHtml($invoiceDetail['shippingmethod']); ?><br>
+                </div>
+            </div>
+            <div class="box box-order-billing-address">
+                <strong class="box-title">
+                    <span>Shipping Address</span>
+                </strong>
+                <div class="box-content">
+                    <address><?= // Output PHP variable $block->escapeHtml($invoiceDetail['shipping_name']); ?><br>
+                        <?= // Output PHP variable $block->escapeHtml($invoiceDetail['shipping_address1']); ?>
+                        <?= // Output PHP variable $block->escapeHtml($invoiceDetail['shipping_address2']); ?>
+                        <?= // Output PHP variable $block->escapeHtml($invoiceDetail['shipping_city']); ?><br>
+                        <?= // Output PHP variable $block->escapeHtml($invoiceDetail['shipping_state']); ?><br>
+                        <?= // Output PHP variable $block->escapeHtml($invoiceDetail['shipping_zip']); ?><br>
+                        <?= // Output PHP variable $block->escapeHtml(__('T: ')) ?>
+                        <a href="tel:<?= // Output PHP variable $block->escapeHtml($invoiceDetail['shipping_phone']); ?>">
+                            <?= // Output PHP variable $block->escapeHtml($invoiceDetail['shipping_phone']); ?>
+                        </a>
+                    </address>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="secondary">
+        <a class="action back" href="<?= // Output PHP variable $block->getBackUrl(); ?>">
+            <span><?= // Output PHP variable $block->escapeHtml(__('Back to Invoices')) ?> </span>
+        </a>
+    </div>
+<?php // Start PHP code block else : ?>
+    <div class="message info empty"><span><?= // Output PHP variable $block->escapeHtml(__("Invoice does not belong to the Customer.")) ?></span>
+    </div>
+<?php // Start PHP code block endif ?>
+<script>
+    require(['jquery'], function($)
+    {
+        $(document).ready(function()
+        {
+            $(".full_payment").click(function() {
+                var paidAmount = $('#amount_to_pay').val();
+                var remainingAmount = $('#remaining_amount_to_pay').val();
+                if(parseFloat(paidAmount) > parseFloat(remainingAmount)) {
+                    alert('Your amount to pay is greater than remaining amount.');
+                    return false;
+                }
+            });
+        });
+    });
+</script>
+<style type="text/css">
+.customer-invoice-view .block-order-details-view.block .block-content .box .order-date strong{
+    font-size: 16px;
+    color: #303030;
+}
+.customer-invoice-view .block-order-details-view.block .block-content .order-date a{
+    font-size: 16px;
+    color: #0069aa;
+}
+.customer-invoice-view .block-order-details-view.block .block-content .order-date span{
+    font-size: 16px;
+    color: #303030;
+}
+.customer-invoice-view .block-order-details-view.block .block-content span{
+    font-size: 16px;
+    color: #303030;
+}
+.customer-invoice-view .block-order-details-view.block .block-content strong{
+    font-size: 16px;
+    color: #303030;
+}
+.customer-invoice-view .block-order-details-view.block .block-content .shopupply-branch-and-handle{
+    width:50% !important;
+}
+</style>

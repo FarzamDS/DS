@@ -1,0 +1,18 @@
+<!--
+ * di.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+   <type name="Magento\Checkout\Model\CompositeConfigProvider"> <!-- Configuration section -->
+       <arguments>
+           <argument name="configProviders" xsi:type="array">
+               <item name="additional_provider" xsi:type="object">DS\EnhancedCheckout\Model\DateTimeConfigProvider</item>
+           </argument>
+       </arguments>
+   </type>
+</config>

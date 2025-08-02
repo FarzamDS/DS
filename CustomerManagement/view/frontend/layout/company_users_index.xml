@@ -1,0 +1,53 @@
+<!--
+ * company_users_index.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+    <update handle="customer_account"/>
+    <update handle="customer_form_template_handle"/>
+    <body>
+        <referenceContainer name="content">
+            <uiComponent name="company_users_listing"/>
+            <block class="Magento\Company\Block\Company\Management\Info" name="grid.buttons" template="DS_CustomerManagement::company/users/grid/buttons.phtml"/>
+            <container htmlTag="div" htmlId="new-customers-container" name="company.container.actions_popup">
+                <block class="Magento\Framework\View\Element\Template"
+                       name="company.management.dialog.customer.users_actions_popup"
+                       template="Magento_Company::company/management/dialog/customer/users_actions_popup.phtml">
+                    <block class="Magento\Company\Block\Company\Management\Add"
+                           name="company.management.dialog.customer.add" as="dialog.customer.add"
+                           template="DS_CustomerManagement::company/management/dialog/customer/add.phtml">
+                        <arguments>
+                            <argument name="viewModel" xsi:type="object">Magento\Company\ViewModel\Customer</argument>
+                        </arguments>
+                        <block class="Magento\CustomerCustomAttributes\Block\Form" template="Magento_CustomerCustomAttributes::form/userattributes.phtml" name="customer_form_user_attributes_create">
+                            <argument name="method" xsi:type="string">setFormCode">
+                                <argument name="code" xsi:type="string">customer_account_create</argument>
+                            </action>
+                            <argument name="method" xsi:type="string">setEntityModelClass">
+                                <argument name="code" xsi:type="string">Magento\Customer\Model\Customer</argument>
+                            </action>
+                        </block>
+                        <block class="Magento\CustomerCustomAttributes\Block\Form" template="Magento_CustomerCustomAttributes::form/userattributes.phtml" name="customer_form_user_attributes_edit" cacheable="false">
+                            <argument name="method" xsi:type="string">setFormCode">
+                                <argument name="code" xsi:type="string">customer_account_edit</argument>
+                            </action>
+                            <argument name="method" xsi:type="string">setEntityModelClass">
+                                <argument name="code" xsi:type="string">Magento\Customer\Model\Customer</argument>
+                            </action>
+                        </block>
+                    </block>
+                </block>
+                <block class="Magento\Company\Block\Company\Management\Info"
+                       name="company.management.info" as="info"
+                       template="Magento_Company::company/management/info.phtml" />
+            </container>
+        </referenceContainer>
+        <move element="grid.buttons" destination="page.main.title" />
+    </body>
+</page>

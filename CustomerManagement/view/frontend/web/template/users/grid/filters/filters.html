@@ -1,0 +1,20 @@
+<!--
+ * filters.html
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<div class="data-grid-filters-wrap" data-part="filter-form" css="_show: hasVisible()">
+    <div class="field" outereach="getPlain()" visible="false" render=""/>
+    <button visible="showAllUsers() || !showActiveUsers()" class="action action-secondary" type="button" data-action="grid-filter-apply"
+            click="setStatusActive">
+        <span translate="'Show Active Buyers'"/>
+    </button>
+    <button visible="showAllUsers() || showActiveUsers()" class="action action-secondary" type="button" data-action="grid-filter-apply"
+            click="setStatusInactive">
+        <span translate="'Show Inactive Buyers'"/>
+    </button>
+    <button visible="!showAllUsers()" class="action action-clear" type="button" click="clear" translate="'Show All Buyers'"/>
+</div>

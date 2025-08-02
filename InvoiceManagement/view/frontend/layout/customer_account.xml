@@ -1,0 +1,33 @@
+<!--
+ * customer_account.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="customer_account_navigation">
+            <block class="DS\InvoiceManagement\Block\OrderHistoryLink" name="customer-account-navigation-invoice-permission-link">
+                <arguments>
+                    <argument name="path" xsi:type="string">customer/invoice/pastorder</argument>
+                    <argument name="label" xsi:type="string">Order History</argument>
+                    <argument name="resource" xsi:type="string">DS_InvoiceManagement::shop_invoice</argument>
+                </arguments>
+            </block>
+            <block class="DS\InvoiceManagement\Block\OrderHistoryLink" name="customer-account-navigation-invoice-billtrust-link">
+                <arguments>
+                    <argument name="path" xsi:type="string">billtrustsso/index/postRedirect</argument>
+                    <argument name="label" xsi:type="string">Pay Invoices</argument>
+                    <argument name="resource" xsi:type="string">DS_InvoiceManagement::shop_billtrust_sso_invoices_make_payment</argument>
+                    <argument name="attributes" xsi:type="array">
+                        <item name="target" xsi:type="string">_blank</item>
+                    </argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

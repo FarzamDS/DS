@@ -1,0 +1,588 @@
+<!--
+ * view.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+$customerNumberofCustomer = $block->getCustomerRelations();
+$order = $block->getCustomerOrderDetails('');
+$payOverageUrl = $block->getPayOverageAmountUrl();
+$orderId = $block->getOrderId();
+$overageAmount = $block->getOverageAmount();
+$orderComment = array();
+$formatedOverageAmount = $block->getFormattedPrice($overageAmount);
+?>
+<?php // Start PHP code block if (isset($order['order_date']) && $block->isCustomerAllowedToViewOrder($order)) : ?>
+    <div class="page-title-wrapper">
+        <h1 class="page-title">
+        <span class="base"
+              data-ui-id="page-title-wrapper"><?= // Output PHP variable $block->escapeHtml(__('Order #')) ?>
+            <?= // Output PHP variable $block->escapeHtml($block->getOrderId()); ?>
+        </span>
+        </h1>
+        <span class="order-status"><?= // Output PHP variable $order['order_status'] ?></span>
+        <?php // Start PHP code block if($order['order_status'] != 'Closed' && $block->checkMagentoOrder()): ?>
+            <span class="order-status"  style="border: none; text-transform: none;">
+                <a href="javascript:void(0)" id="edit-order">
+                    <?= // Output PHP variable $block->escapeHtml(__('Edit')) ?>
+                </a>
+            </span>
+            <span class="order-status" style="border: none; text-transform: none;">
+                <a href="javascript:void(0)" id="cancel-shims-order">
+                    <?= // Output PHP variable $block->escapeHtml(__('Cancel')) ?>
+                </a>
+            </span>
+            <span class="order-status"  style="border: none; text-transform: none;">
+                <a href="javascript:void(0)" id="return-order">
+                    <?= // Output PHP variable $block->escapeHtml(__('Return')) ?>
+                </a>
+            </span>
+        <?php // Start PHP code block endif; ?>
+        <div class="order-date">
+            <strong><?= // Output PHP variable $block->escapeHtml(__('Created: ')) ?></strong>
+            <?= // Output PHP variable $block->escapeHtml($block->getDateInFormat($order['order_date'])) ?> 
+            <?php // Start PHP code block  ?>
+        </div>
+        <div class="block block-order-details-view">
+            <div class="block-content">
+                <div class="box">
+                    <div class="order-date">
+                        <strong><?= // Output PHP variable $block->escapeHtml(__('The account #: ')) ?></strong>
+                        <?= // Output PHP variable $block->escapeHtml($order['customer_number']) ?>
+                    </div>
+                    <?php // Start PHP code block if ($order['po_number']!='') {?>
+                        <strong><?= // Output PHP variable $block->escapeHtml(__('PO Number')) ?></strong>
+                        <span class="number"><?= // Output PHP variable $block->escapeHtml($order['po_number']); ?></span>
+                    <?php // Start PHP code block }?>
+                    <?php // Start PHP code block if (array_key_exists('onsite_contact_name', $order) && $order['onsite_contact_name']!='') {?>
+                        <div class="onsite-contact-name">
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('OnSite Contact Name')) ?></strong>
+                            <span class="number"><?= // Output PHP variable $block->escapeHtml($order['onsite_contact_name']); ?></span>
+                        </div>
+                    <?php // Start PHP code block }?>
+                    <?php // Start PHP code block if (array_key_exists('onsite_phone_number', $order) && $order['onsite_phone_number']!='') {?>
+                        <div class="onsite-phone-name">
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('OnSite Phone Number')) ?></strong>
+                            <span class="number"><?= // Output PHP variable $block->escapeHtml($order['onsite_phone_number']); ?></span>
+                        </div>
+                    <?php // Start PHP code block }?>
+                </div>
+                <div class="box shopupply-branch-and-handle">
+                    <div class="order-date">
+                        <strong><?= // Output PHP variable $block->escapeHtml(__('Branch: ')) ?></strong>
+                        <?= // Output PHP variable $block->escapeHtml($order['branchPrefix']) ?>
+                    </div>
+                    <div class="order-date">
+                        <strong><?= // Output PHP variable $block->escapeHtml(__('Order Handler: ')) ?></strong>
+                        <?= // Output PHP variable $block->escapeHtml($order['writer']) ?>
+                    </div>
+                    <?php // Start PHP code block if(!empty($order['deliverydate'])) { ?>
+                        <div class="order-date">
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('Delivery Date and Time: ')) ?></strong>
+                            <?= // Output PHP variable $block->escapeHtml($block->getDateInFormat($order['deliverydate'])); ?>
+                        </div>
+                    <?php // Start PHP code block } ?>
+                </div>
+            </div>
+        </div>
+        <button type="submit" name="downloadpdf" class="action primary full_payment" style="float:right;">
+            <a style="color:#ffffff" href="<?= // Output PHP variable $block->getUrl().'sales/download/print/order_id/'.$block->getOrderId();?>">
+                <span><?= // Output PHP variable $block->escapeHtml(__('Download PDF')) ?></span>
+            </a>
+        </button>
+    </div>
+    <ul class="items order-links">
+        <li class="nav item current"><strong><?= // Output PHP variable $block->escapeHtml(__('Items Ordered')) ?></strong></li>
+    </ul>
+    <div class="order-details-items ordered">
+        <div class="order-title">
+            <strong><?= // Output PHP variable $block->escapeHtml(__('Items Ordered')) ?></strong>
+        </div>
+        <div class="table-wrapper order-items">
+            <table class="data table table-order-items" id="my-orders-table" summary="Items Ordered">
+                <caption class="table-caption"><?= // Output PHP variable $block->escapeHtml(__('Items Ordered')) ?></caption>
+                <thead>
+                <tr>
+                    <th class="col name"><?= // Output PHP variable $block->escapeHtml(__('Product Code')) ?></th>
+                    <th class="col name"><?= // Output PHP variable $block->escapeHtml(__('Product Name')) ?></th>
+                    <th class="col sku"><?= // Output PHP variable $block->escapeHtml(__('SKU')) ?></th>
+                    <th class="col price"><?= // Output PHP variable $block->escapeHtml(__('Price')) ?></th>
+                    <th class="col qty"><?= // Output PHP variable $block->escapeHtml(__('Ordered QTY')) ?></th>
+                    <th class="col qty"><?= // Output PHP variable $block->escapeHtml(__('Backorder QTY')) ?></th>
+                    <th class="col qty"><?= // Output PHP variable $block->escapeHtml(__('Total Shipped QTY')) ?></th>
+                    <th class="col subtotal"><?= // Output PHP variable $block->escapeHtml(__('Subtotal')) ?></th>
+                </tr>
+                </thead>
+                <tbody>
+                <?php // Start PHP code block foreach ($order['order_items'] as $item): ?>
+                    <?php // Start PHP code block
+                    if($item['sku'] == 'C') {
+                        $orderComment[] = $item['itemname'];
+                        continue;
+                    }
+                    $productUrl = '';
+                    $productUrl = $block->getProductUrl($item['sku']);
+                    ?>
+                    <tr id="order-item-row-182">
+                        <td class="col productcode" data-th="Product Code"><?= // Output PHP variable $block->escapeHtml($item['alt1']); ?></td>
+                        <td class="col name" data-th="Product Name">
+                            <span class="title">
+                                <?php // Start PHP code block if ($productUrl){ ?>
+                                    <a href = "<?php // Start PHP code block echo $productUrl; ?>"><?= // Output PHP variable $block->escapeHtml($item['itemname']); ?> </a>
+                                <?php // Start PHP code block } else { ?>
+                                    <?= // Output PHP variable $block->escapeHtml($item['itemname']); ?>
+                                <?php // Start PHP code block }?>
+                            </span>
+                        </td>
+                        <td class="col sku" data-th="SKU"><?= // Output PHP variable $block->escapeHtml($item['sku']); ?></td>
+                        <td class="col price" data-th="Price">
+                            <span class="price-excluding-tax" data-label="Excl. Tax">
+                                <span class="cart-price">
+                                    <span class="price">
+                                        <?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($item['price'])); ?>
+                                    </span>
+                                </span>
+                            </span>
+                        </td>
+                        <td class="col quantity" data-th="Ordered QTY">
+                            <?= // Output PHP variable $block->escapeHtml($item['quantity']); ?>
+                        </td>
+                        <td class="col backorderqty" data-th="Backorder QTY">
+                            <?= // Output PHP variable $item['backorderqty'] != '' ? $block->escapeHtml($item['backorderqty']) : 0; ?>
+                        </td>
+                        <td class="col shipqty" data-th="Total Shipped QTY">
+                            <?= // Output PHP variable $block->escapeHtml($item['shipqty']); ?>
+                        </td>
+                        <td class="col subtotal" data-th="Subtotal">
+                            <span class="price-excluding-tax" data-label="Excl. Tax">
+                                <span class="cart-price">
+                                    <span class="price">
+                                        <?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($item['subtotal'])); ?>
+                                    </span>
+                                </span>
+                            </span>
+                        </td>
+                    </tr>
+                <?php // Start PHP code block endforeach; ?>
+                </tbody>
+                <tfoot>
+                <tr class="subtotal">
+                    <th colspan="7" class="mark" scope="row"><?= // Output PHP variable $block->escapeHtml(__('Tax')) ?> </th>
+                    <td class="amount" data-th="Subtotal">
+                    <span class="price">
+                        <?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($order['tax'])); ?>
+                    </span>
+                    </td>
+                </tr>
+                <tr class="shipping">
+                    <th colspan="7" class="mark" scope="row"> <?= // Output PHP variable $block->escapeHtml(__('Shipping')) ?></th>
+                    <td class="amount" data-th="Shipping">
+                    <span class="price">
+                        <?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($order['shipping'])); ?>
+                    </span>
+                    </td>
+                </tr>
+                <tr class="paidamount">
+                    <th colspan="7" class="mark" scope="row"><?= // Output PHP variable $block->escapeHtml(__('Paid Deposit')) ?> </th>
+                    <td class="amount" data-th="Paid Deposit">
+                    <span class="price">
+                        <?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($order['paidamount'])); ?>
+                    </span>
+                    </td>
+                </tr>
+                <tr class="paidamount">
+                    <th colspan="7" class="mark" scope="row"><?= // Output PHP variable $block->escapeHtml(__('Remaining Amount')) ?>  </th>
+                    <td class="amount" data-th="Remaining Amount">
+                    <span class="price">
+                        <?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($order['remainingamount'])); ?>
+                    </span>
+                    </td>
+                </tr>
+                <tr class="grand_total">
+                    <th colspan="7" class="mark" scope="row">
+                        <strong><?= // Output PHP variable $block->escapeHtml(__('Grand Total')) ?> </strong>
+                    </th>
+                    <td class="amount" data-th="Grand Total">
+                        <strong>
+                        <span class="price"><?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($order['ordertotal'])); ?>
+                        </span></strong>
+                    </td>
+                </tr>
+                </tfoot>
+            </table>
+        </div>
+        <div class="button-wrapper">
+            <?php // Start PHP code block if($overageAmount > 0) : ?>
+                <form action="<?= // Output PHP variable $payOverageUrl ?>" method="post" id="form-validate" enctype="multipart/form-data"
+                      autocomplete="off" data-mage-init='{"validation":{}}'>
+                    <p>Pending Overage Amount <?= // Output PHP variable $formatedOverageAmount ?></p>
+                    <div class="field_amount" style="display: flex; gap:5px;">
+                        <input style="height: 46px; width:170px " type="text" name="amount_to_pay" id="amount_to_pay" class="input-text required-entry"
+                               placeholder="Enter Overage Amount"
+                               data-validate="{'required':true, 'pattern':/^\d+(\.\d{1,2})?$/, 'validate-greater-than-zero':true}" data-msg-pattern="Please Enter Valid Amount."/>
+                        <input type="hidden" name="order_id" id="order_id"
+                               value="<?= // Output PHP variable $orderId ?>"/>
+                        <input type="hidden" name="remaining_amount_to_pay" id="remaining_amount_to_pay"
+                               value="<?= // Output PHP variable (float)$overageAmount ?>"/>
+                        <button type="submit" name="full_payment" class="action primary full_payment">
+                            <span><?= // Output PHP variable $block->escapeHtml(__('Pay Overage Amount')) ?></span>
+                        </button>
+                    </div>
+                </form>
+            <?php // Start PHP code block endif; ?>
+        </div>
+        <div class="actions-toolbar">
+            <div class="secondary">
+                <?php // Start PHP code block if ($order['order_updated'] == 'Y') : ?>
+                    <div class="block block-order-details-view">
+                        <?php // Start PHP code block
+                            echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('order_detail_message')->toHtml();
+                        ?>
+                    </div>
+                <?php // Start PHP code block endif; ?>
+            </div>
+        </div>
+    </div>
+    <div class="block block-order-details-view">
+        <div class="block-title">
+            <strong><?= // Output PHP variable $block->escapeHtml(__('Order Information')) ?></strong>
+        </div>
+        <div class="block-content">
+            <div class="box box-order-shipping-address">
+                <strong class="box-title"><span><?= // Output PHP variable $block->escapeHtml(__('Shipping Address')) ?></span></strong>
+                <div class="box-content">
+                    <address><?= // Output PHP variable $block->escapeHtml($order['shipping_name']); ?><br>
+                        <?= // Output PHP variable $block->escapeHtml($order['shipping_first_name']); ?><br>
+                        <?= // Output PHP variable $block->escapeHtml($order['shipping_last_name']); ?><br>
+                        <?= // Output PHP variable $block->escapeHtml($order['shipping_address1']); ?>
+                        <?= // Output PHP variable $block->escapeHtml($order['shipping_address2']); ?>
+                        <?= // Output PHP variable $block->escapeHtml($order['shipping_city']); ?><br>
+                        <?= // Output PHP variable $block->escapeHtml($order['shipping_zip']); ?><br>
+                        <?= // Output PHP variable $block->escapeHtml($block->getCountryName()); ?><br>
+                        <?= // Output PHP variable $block->escapeHtml(__('T: ')) ?>
+                        <a href="tel:<?= // Output PHP variable $block->escapeHtml($order['shipping_state']); ?>">
+                            <?= // Output PHP variable $block->escapeHtml($order['shipping_phone']); ?>
+                        </a>
+                    </address>
+                </div>
+            </div>
+            <div class="box box-order-shipping-method">
+                <strong class="box-title">
+                    <span><?= // Output PHP variable $block->escapeHtml(__('Shipping Method')) ?></span>
+                </strong>
+                <div class="box-content"><?= // Output PHP variable $block->escapeHtml($order['shippingmethod']); ?></div>
+            </div>
+            <div class="box box-order-billing-address">
+                <strong class="box-title">
+                    <span>Billing Address</span>
+                </strong>
+                <div class="box-content">
+                    <address><?= // Output PHP variable $block->escapeHtml($order['billing_name']); ?><br>
+                        <?= // Output PHP variable $block->escapeHtml($order['billing_first_name']); ?><br>
+                        <?= // Output PHP variable $block->escapeHtml($order['billing_last_name']); ?><br>
+                        <?= // Output PHP variable $block->escapeHtml($order['billing_address1']); ?>
+                        <?= // Output PHP variable $block->escapeHtml($order['billing_address2']); ?>
+                        <?= // Output PHP variable $block->escapeHtml($order['billing_city']); ?><br>
+                        <?= // Output PHP variable $block->escapeHtml($order['billing_zip']); ?><br>
+                        <?= // Output PHP variable $block->escapeHtml($block->getCountryName()); ?><br>
+                        <?= // Output PHP variable $block->escapeHtml(__('T: ')) ?>
+                        <a href="tel:<?= // Output PHP variable $block->escapeHtml($order['billing_phone']); ?>">
+                            <?= // Output PHP variable $block->escapeHtml($order['billing_phone']); ?>
+                        </a>
+                    </address>
+                </div>
+            </div>
+            <?php // Start PHP code block if ($order['magento_order_payment'] !='') { ?>
+                <div class="box box-order-billing-method">
+                    <strong class="box-title">
+                        <span><?= // Output PHP variable $block->escapeHtml(__('Payment Method')) ?></span>
+                    </strong>
+                    <div class="box-content">
+                        <dl class="payment-method purchase order">
+                            <dd class="content">
+                                <?php // Start PHP code block if ($order['magento_order_payment'] !=''){ ?>
+                                    <span><?= // Output PHP variable $order['magento_order_payment'] ?></span>
+                                <?php // Start PHP code block } ?>
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+            <?php // Start PHP code block }?>
+            <div class="box box-order-request-date-time">
+                <strong class="box-title">
+                    <span><?= // Output PHP variable $block->escapeHtml(__('Request Date and Time')) ?></span>
+                </strong>
+                <div class="box-content"><?= // Output PHP variable $block->escapeHtml($block->getDateInFormat($order['requested_delivery_date'])); ?>
+                    <?php // Start PHP code block echo ' ' .$block->escapeHtml($order['delivery_instructions']); ?>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="block block-order-details-view">
+        <div class="box box-order-billing-method">
+            <strong class="box-title">
+                <span><?= // Output PHP variable $block->escapeHtml(__('Order Comment')) ?></span>
+            </strong>
+            <div class="box-content">
+                <dl class="payment-method purchase order">
+                    <?php // Start PHP code block if(!empty($orderComment)):?>
+                        <?php // Start PHP code block foreach ($orderComment as $comment): ?>
+                            <dd class="content order-comment">
+                                <span class="comment"><?= // Output PHP variable $block->escapeHtml($comment); ?></span>
+                            </dd>
+                        <?php // Start PHP code block endforeach; ?>
+                    <?php // Start PHP code block else : ?>
+                        <dd class="content order-comment">
+                            <span class="number"><?= // Output PHP variable $block->escapeHtml(__('No comments available')); ?></span>
+                        </dd>
+                    <?php // Start PHP code block endif ?>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div class="secondary">
+        <a class="action back" href="<?= // Output PHP variable $block->getBackUrl(); ?>">
+            <span><?= // Output PHP variable $block->escapeHtml(__('Back to Open Orders')) ?> </span>
+        </a>
+    </div>
+<?php // Start PHP code block else : ?>
+    <div class="message info empty"><span><?= // Output PHP variable $block->escapeHtml(__('Order #'. $block->getOrderId(). " is not belong to the Customer.")) ?></span>
+    </div>
+<?php // Start PHP code block endif ?>
+<div id="header-modal" style="display:none;">
+    <div class="contact-us-wrapper fieldset">
+        <div class="comment fieldset">
+            <label class="field required" for="comment"><span class="label"><?php // Start PHP code block 
+                    echo __('Comment') ?></span></label>
+            <div class="control">
+                <input type="hidden" id="shims-order-number" value="<?php // Start PHP code block echo $block->getOrderId() ?>"/>
+                <textarea name="comment" id="comment" title="<?php // Start PHP code block 
+                echo __('Query') ?>" class="input-text" cols="5" rows="3"></textarea>
+                <div style="display: none; color:red" id="empty_question" class="error"
+                ><?php // Start PHP code block 
+                    echo __('Please provide your Comment') ?></div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="header-cancel-modal" style="display:none;">
+    <div class="contact-us-wrapper fieldset">
+        <div class="comment fieldset">
+            <label class="field required" for="comment"><span class="label"><?php // Start PHP code block 
+                    echo __('Comment') ?></span></label>
+            <div class="control">
+                <input type="hidden" id="shims-cancel-order-number" value="<?php // Start PHP code block echo $block->getOrderId() ?>"/>
+                <textarea name="cancel_comment" id="cancel-comment" title="<?php // Start PHP code block 
+                echo __('Query') ?>" class="input-text" cols="5" rows="3"></textarea>
+                <div style="display: none; color:red" id="empty_cancel_comment" class="error"
+                ><?php // Start PHP code block 
+                    echo __('Please provide your Comment') ?></div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="header-modal-return" style="display:none;">
+    <div class="contact-us-wrapper fieldset">
+        <div class="comment fieldset">
+            <label class="field required" for="comment"><span class="label"><?php // Start PHP code block 
+                    echo __('Return Reason') ?></span></label>
+            <div class="control">
+                <input type="hidden" id="shims-return-order-number" value="<?php // Start PHP code block echo $block->getOrderId() ?>"/>
+                <textarea name="commentreturn" id="comment-return" title="<?php // Start PHP code block 
+                echo __('Return Reason') ?>" class="input-text" cols="5" rows="3"></textarea>
+                <div style="display: none; color:red" id="empty_question_return" class="error"
+                ><?php // Start PHP code block 
+                    echo __('Please provide your Comment') ?></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    require(
+        [
+            'jquery',
+            'Magento_Ui/js/modal/modal',
+            'Magento_Ui/js/modal/confirm'
+        ],
+        function (
+            $,
+            modal,
+            confirmation
+        ) {
+            $(document).ready(function()
+        {
+            $(".full_payment").click(function() {
+                var paidAmount = $('#amount_to_pay').val();
+                var remainingAmount = $('#remaining_amount_to_pay').val();
+                if(parseFloat(paidAmount) > parseFloat(remainingAmount)) {
+                    alert('Your amount to pay is greater than overage amount.');
+                    return false;
+                }
+            });
+        });
+            var options = {
+                type: 'popup',
+                responsive: true,
+                innerScroll: true,
+                title: '<?php // Start PHP code block  echo __("Edit Order") ?>',
+                closeText: 'Close',
+                buttons: [{
+                    text: $.mage.__('Submit'),
+                    attr: {
+                        'data-action': 'confirm'
+                    },
+                    'class': 'action-primary contact-sales-person',
+                    click: function (data) {
+                        postdata = {
+                            comment: $('#comment').val(),
+                            shimsOrderNumber: $('#shims-order-number').val()
+                        };
+                        if ($('#comment').val().trim() == '') {
+                            jQuery('#empty_question').show();
+                            return false;
+                        }
+                        $.ajax({
+                            showLoader: true,
+                            url: "<?php // Start PHP code block echo $block->getEditOrderLink(); ?>",
+                            type: 'POST',
+                            data: postdata,
+                            dataType: 'json',
+                            context: $('body'),
+                            success: function (data) {
+                            },
+                            error: function (result) {
+                            }
+                        });
+                        this.closeModal();
+                    }
+                }]
+            };
+            var cancelOption = {
+                type: 'popup',
+                responsive: true,
+                innerScroll: true,
+                title: '<?php // Start PHP code block  echo __("Cancel Order") ?>',
+                closeText: 'Close',
+                buttons: [{
+                    text: $.mage.__('Submit'),
+                    attr: {
+                        'data-action': 'confirm'
+                    },
+                    'class': 'action-primary contact-sales-person',
+                    click: function (data) {
+                        postdata = {
+                            comment: $('#cancel-comment').val(),
+                            shimsOrderNumber: $('#shims-cancel-order-number').val()
+                        };
+                        if ($('#cancel-comment').val().trim() == '') {
+                            jQuery('#empty_cancel_comment').show();
+                            return false;
+                        } else {
+                            jQuery('#empty_cancel_comment').hide();
+                        }
+                        $.ajax({
+                            showLoader: true,
+                            url: '<?= // Output PHP variable $block->getCancelOrderLink();?>',
+                            data: postdata,
+                            dataType: 'json',
+                            type: "POST",
+                            success: function (data) {
+                                console.log('success');
+                            },
+                            error: function (error) {
+                                console.log('error');
+                            }
+                        });
+                        this.closeModal();
+                    }
+                }]
+            };
+            var options1 = {
+                type: 'popup',
+                responsive: true,
+                innerScroll: true,
+                title: '<?php // Start PHP code block  echo __("Return Request") ?>',
+                closeText: 'Close',
+                buttons: [{
+                    text: $.mage.__('Submit'),
+                    attr: {
+                        'data-action': 'confirm'
+                    },
+                    'class': 'action-primary contact-sales-person',
+                    click: function (data) {
+                        postdata = {
+                            returncomment: $('#comment-return').val(),
+                            shimsOrderNumber: $('#shims-return-order-number').val()
+                        };
+                        if ($('#comment-return').val().trim() == '') {
+                            jQuery('#empty_question_return').show();
+                            return false;
+                        } else {
+                            jQuery('#empty_question_return').hide();
+                        }
+                        $.ajax({
+                            showLoader: true,
+                            url: '<?= // Output PHP variable $block->getReturnOrderLink();?>',
+                            data: postdata,
+                            dataType: 'json',
+                            context: $('body'),
+                            type: "POST",
+                            success: function (data) {
+                                console.log('success');
+                            },
+                            error: function (error) {
+                                console.log('error');
+                            }
+                        });
+                        this.closeModal();
+                    }
+                }]
+            };
+            var popup = modal(options, $('#header-modal'));
+            $("#edit-order").on('click', function () {
+                $("#header-modal").modal("openModal");
+            });
+            var cancelPopup = modal(cancelOption, $('#header-cancel-modal'));
+            $("#cancel-shims-order").on('click', function (e) {
+                e.preventDefault();
+                $("#header-cancel-modal").modal("openModal");
+            });
+            var popup1 = modal(options1, $('#header-modal-return'));
+            $("#return-order").on('click', function () {
+                $("#header-modal-return").modal("openModal");
+            });
+        }
+    );
+</script>
+<style type="text/css">
+.sales-order-detail .block-order-details-view.block .block-content .box .order-date{
+    font-size: 16px !important;
+    color: #303030;
+}
+.sales-order-detail .block-order-details-view.block .block-content .box .order-date strong{
+    font-size: 16px;
+    color: #303030;
+}
+.sales-order-detail .block-order-details-view.block .block-content .order-date a{
+    font-size: 16px;
+    color: #0069aa;
+}
+.sales-order-detail .block-order-details-view.block .block-content .order-date span{
+    font-size: 16px;
+    color: #303030;
+}
+.sales-order-detail .block-order-details-view.block .block-content span{
+    font-size: 16px;
+    color: #303030;
+}
+.sales-order-detail .block-order-details-view.block .block-content strong{
+    font-size: 16px;
+    color: #303030;
+}
+.sales-order-detail .block-order-details-view.block .block-content .shopupply-branch-and-handle{
+    width:50% !important;
+}
+</style>

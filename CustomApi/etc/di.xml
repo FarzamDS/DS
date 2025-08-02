@@ -1,0 +1,14 @@
+<!--
+ * di.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+   <preference for="DS\CustomApi\Api\ReindexInterface" type="DS\CustomApi\Model\Reindex" /> <!-- Configuration section -->
+   <preference for="DS\CustomApi\Api\CacheInterface" type="DS\CustomApi\Model\Cache" />
+   <preference for="DS\CustomApi\Api\Data\ResponseInterface" type="DS\CustomApi\Model\ResponseData" />
+</config>

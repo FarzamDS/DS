@@ -1,0 +1,15 @@
+<!--
+ * di.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <type name="Magento\Catalog\Model\Product\Url"> <!-- Configuration section -->
+        <plugin disabled="false" name="custom_url" sortOrder="12" type="DS\ProductUrl\Plugin\Catalog\Model\Product\Url"/>
+    </type>
+</config>

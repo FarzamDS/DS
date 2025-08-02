@@ -1,0 +1,17 @@
+<!--
+ * default.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<page xmlns:xsi="http:
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="header.links">
+            <block class="DS\AccountSwitcher\Block\Account\SwitchAccount" name="kensium-header"
+                   template="DS_AccountSwitcher::list.phtml"/>
+        </referenceBlock>
+    </body>
+</page>

@@ -1,0 +1,58 @@
+/**
+ * _module.less
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ */
+
+& when (@media-common = true) {
+	.checkout-index-index { /* Style definition */
+		.checkout-shipping-method { /* Style definition */
+			.step-title { /* Style definition */
+				display: none;
+			}
+		}
+		#co-shipping-method-form {
+			-ms-box-orient: horizontal;
+			display: -webkit-box;
+			display: -moz-box;
+			display: -ms-flexbox;
+			display: -moz-flex;
+			display: -webkit-flex;
+			display: flex;
+			-webkit-flex-direction: column-reverse; 
+			flex-direction: column-reverse; 
+			.step-title { /* Style definition */
+				display: block;
+				order: 2;
+			}
+			.field._required > .label:after {
+				 content: '*';
+				 color: #e02b27;
+				 font-size: 1.2rem;
+				 margin: 0 0 0 5px;
+			}
+		}
+		#checkout-shipping-method-load {
+			order: 1;
+		}
+		#onepage-checkout-shipping-method-additional-load {
+			margin-bottom: 30px;
+			order: 2;
+		}
+		#shipping-method-buttons-container {
+			order: 0;
+		}
+	}
+	.sales-order-view{ /* Style definition */
+		&.account .column.main { /* Style definition */
+			.block.block-order-details-view { /* Style definition */
+				.block-content:not(.widget) .box { /* Style definition */
+					display: inline-block;
+					width: 20%;
+				}
+			}
+		} 
+	}
+}

@@ -1,0 +1,27 @@
+<!--
+ * order_cancel_email.html
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+{{template config_path="design/email/header_template"}}
+<table>
+    <tr>
+        <td>
+             <p class="greeting">{{trans "%customerName," customerName=$customerName}}</p>
+    </tr>
+    <br/>
+    <tr class="email-info">
+         <td>
+            <h4>Your Order has been  Successfully Canceled</h4><br/>
+            <h2>{{trans "Order Information"}} </h2>
+                <b>{{trans "Order Number : "}}</b> {{trans "%incrementId" incrementId=$incrementId |raw}}<br/>
+                <b>{{trans "Account Number : "}}</b> {{trans "%customer_number" customer_number=$customer_number |raw}}<br/>
+                <b>{{trans "Amount : "}}</b> {{trans "%ordertotal" ordertotal=$ordertotal |raw}}<br/>
+                <b>{{trans "Tax : "}}</b> {{trans "%tax" tax=$tax |raw}}<br/>
+        </td>
+    </tr>
+</table>
+{{template config_path="design/email/footer_template"}}

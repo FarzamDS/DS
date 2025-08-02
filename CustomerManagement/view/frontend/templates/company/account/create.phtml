@@ -1,0 +1,158 @@
+<!--
+ * create.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+?>
+<?php // Start PHP code block
+?>
+<div class="col-md-12 vp-company-create-flex">
+    <div class="col-md-6">
+        <form style="min-width:100%;width:100%;" class="form create account form-create-account"
+              action="<?= // Output PHP variable $block->escapeUrl($block->getPostActionUrl()) ?>"
+              method="post" id="form-validate"
+              enctype="multipart/form-data"
+              autocomplete="off">
+            <?= // Output PHP variable $block->getBlockHtml('formkey') ?>
+            <fieldset class="fieldset info">
+                <?= // Output PHP variable $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('shopupply-company-register-heading')->toHtml(); ?>
+                <br>
+                <div class="field company-name _required">
+                    <label class="label" for="company_name">
+                        <span><?= // Output PHP variable $block->escapeHtml(__('Company Name')) ?></span>
+                    </label>
+                    <div class="control">
+                        <input type="text" name="company[company_name]" id="company_name"
+                               value=""
+                               title="<?= // Output PHP variable $block->escapeHtmlAttr(__('Company Name')) ?>"
+                               class="input-text" data-validate="{required:true}">
+                    </div>
+                </div>
+                <div class="field legal-name _required">
+                    <label class="label" for="legal_name">
+                        <span><?= // Output PHP variable $block->escapeHtml(__('Company Legal Name / DBA')) ?></span>
+                    </label>
+                    <div class="control">
+                        <input type="text" name="company[legal_name]" id="legal_name"
+                               value=""
+                               title="<?= // Output PHP variable $block->escapeHtmlAttr(__('Company Legal Name / DBA')) ?>"
+                               class="input-text" data-validate="{required:true}">
+                    </div>
+                </div>
+                <div class="field customer-number">
+                    <label class="label" for="customer_number">
+                        <span><?= // Output PHP variable $block->escapeHtml(__('Customer Account Number')) ?></span>
+                    </label>
+                    <div class="control">
+                        <input type="text" name="customer_number" id="legal_name"
+                               value=""
+                               title="<?= // Output PHP variable $block->escapeHtmlAttr(__('Customer Account Number')) ?>"
+                               class="input-text">
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="fieldset create info">
+                <legend class="legend"><span><?= // Output PHP variable $block->escapeHtml(__('Company Administrator')) ?></span></legend>
+                <br>
+                <div class="field required">
+                    <label for="email_address" class="label"><span><?= // Output PHP variable $block->escapeHtml(__('Email')) ?></span></label>
+                    <div class="control">
+                        <input type="email" name="email"
+                               autocomplete="email"
+                               id="email_address"
+                               value=""
+                               title="<?= // Output PHP variable $block->escapeHtmlAttr(__('Email')) ?>"
+                               class="input-text"
+                               data-async-is-valid="true"
+                               data-mage-init='{"Magento_Company/js/form/element/async-validation": {
+                                    "name": "customer_email",
+                                    "validateUrl": "<?= // Output PHP variable $block->escapeUrl($block->getUrl('company/account/validate')) ?>"
+                               }}'
+                               data-validate="{required:true, 'validate-email':true, 'validate-async-customer-email': true}">
+                    </div>
+                </div>
+                <div class="field telephone _required">
+                    <label class="label" for="telephone">
+                        <span><?= // Output PHP variable $block->escapeHtml(__('Phone Number')) ?></span>
+                    </label>
+                    <div class="control">
+                        <input type="text" name="company[telephone]" id="telephone"
+                               value=""
+                               title="<?= // Output PHP variable $block->escapeHtmlAttr(__('Phone Number')) ?>"
+                               class="input-text" data-validate="{required:true}">
+                    </div>
+                </div>
+                <?= // Output PHP variable $block->getLayout()->createBlock(\Magento\Customer\Block\Widget\Name::class)
+                    ->setObject($block->getFormData())
+                    ->setNoWrap(true)
+                    ->setForceUseCustomerAttributes(true)
+                    ->toHtml() ?>
+                <?= // Output PHP variable $block->getChildHtml('form.additional.info') ?>
+            </fieldset>
+            <div class="actions-toolbar">
+                <div class="primary">
+                    <button id="company-form-submit" type="submit" class="action save primary" title="<?= // Output PHP variable $block->escapeHtmlAttr(__('Submit')) ?>">
+                        <span><?= // Output PHP variable $block->escapeHtml(__('Submit')) ?></span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="col-md-6 vp-company-create-view-text">
+        <?= // Output PHP variable $this->getLayout()
+            ->createBlock('Magento\Cms\Block\Block')
+            ->setBlockId('registration_page_right_text')
+            ->toHtml() 
+        ?>
+    </div>
+</div>
+<style type="text/css">
+.vp-company-create-view-text{
+    padding-left: 50px;
+    padding-top: 5px
+}
+</style>
+<script>
+    require([
+        'jquery',
+        'mage/mage'
+    ], function ($) {
+        var dataForm = $('#form-validate');
+        var ignore = null;
+        dataForm.mage('validation', {
+            ignore: ignore ? ':hidden:not(' + ignore + ')' : ':hidden'
+        }).find('input:text').attr('autocomplete', 'off');
+        function submitForm(){                
+            if (dataForm.valid()){
+                $('body').trigger('processStart');
+                dataForm.submit();
+            }
+        }
+        $(document).on('click', '#company-form-submit', function(e){
+            e.preventDefault();
+            submitForm();
+        })
+    });
+</script>
+<script type="text/x-magento-init">
+    {
+        "#country_id": {
+            "regionUpdater": {
+                "optionalRegionAllowed": <?= // Output PHP variable $block->getConfig('general/region/display_all') ? 'true' : 'false' ?>,
+                "regionListId": "#region_id",
+                "regionInputId": "#region",
+                "postcodeId": "#zip",
+                "form": "#form-validate",
+                "regionJson": <?= // Output PHP variable 
+    $this->helper(\Magento\Directory\Helper\Data::class)->getRegionJson() ?>,
+                "defaultRegion": "",
+                "countriesWithOptionalZip": <?= // Output PHP variable 
+    $this->helper(\Magento\Directory\Helper\Data::class)->getCountriesWithOptionalZip(true) ?>
+            }
+        }
+    }
+</script>

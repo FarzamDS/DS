@@ -1,0 +1,42 @@
+<!--
+ * address.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+?>
+<div class="block block-dashboard-addresses">
+    <div class="block-title">
+        <strong><?= // Output PHP variable $block->escapeHtml(__('Address Book')) ?></strong>
+        <a class="action edit" href="<?= // Output PHP variable $block->escapeUrl($block->getAddressBookUrl()) ?>"><span><?= // Output PHP variable $block->escapeHtml(__('Manage Addresses')) ?></span></a>
+    </div>
+    <div class="block-content">
+        <div class="box box-billing-address">
+            <strong class="box-title">
+                <span><?= // Output PHP variable $block->escapeHtml(__('Default Billing Address')) ?></span>
+            </strong>
+            <div class="box-content">
+                <address>
+                    <?= // Output PHP variable $block->getPrimaryBillingAddressHtml() ?>
+                </address>
+            </div>
+            <div class="box-actions">
+            </div>
+        </div>
+        <div class="box box-shipping-address">
+            <strong class="box-title">
+                <span><?= // Output PHP variable $block->escapeHtml(__('Default Shipping Address')) ?></span>
+            </strong>
+            <div class="box-content">
+                <address>
+                    <?= // Output PHP variable $block->getPrimaryShippingAddressHtml() ?>
+                </address>
+            </div>
+            <div class="box-actions">
+            </div>
+        </div>
+    </div>
+</div>

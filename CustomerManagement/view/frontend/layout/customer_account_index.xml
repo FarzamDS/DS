@@ -1,0 +1,26 @@
+<!--
+ * customer_account_index.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+    <update handle="customer_account"/>
+    <body>
+        <referenceBlock name="page.main.title">
+            <argument name="method" xsi:type="string">setPageTitle">
+                <argument translate="true" name="title" xsi:type="string">My Account</argument>
+            </action>
+        </referenceBlock>
+        <referenceContainer name="content">
+            <block class="DS\CustomerManagement\Block\Account\Dashboard\Info" name="customer_account_dashboard_info" as="info" template="DS_CustomerManagement::account/dashboard/info.phtml" />
+            <block class="DS\CustomerManagement\Block\Account\Dashboard\Address" name="customer_account_dashboard_address" as="address" template="DS_CustomerManagement::account/dashboard/address.phtml"/>
+            <block class="DS\CustomerManagement\Block\Account\Dashboard\Info" name="customer_account_change_password" as="change_password" template="DS_CustomerManagement::account/dashboard/change_password.phtml" />
+        </referenceContainer>
+        <referenceBlock name="customer_account_dashboard_top" remove="true"/>
+    </body>
+</page>

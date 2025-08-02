@@ -1,0 +1,48 @@
+<!--
+ * config.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd"> <!-- Configuration section -->
+    <default>
+        <open_order>
+            <order_general_settings>
+                <enabled>1</enabled>
+                <pagination>5</pagination>
+            </order_general_settings>
+            <editorder>
+                <editorderemail><![CDATA[keshabk@kensium.com]]></editorderemail>
+                <sender_email_identity>custom2</sender_email_identity>
+                <email_template>open_order_editorder_email_template</email_template>
+            </editorder>
+            <cancelorder>
+                <cancelorderemail><![CDATA[keshabk@kensium.com]]></cancelorderemail>
+                <sender_email_identity>custom2</sender_email_identity>
+                <email_template>open_order_cancelorder_email_template</email_template>
+            </cancelorder>
+            <returnorder>
+                <returnorderemail><![CDATA[keshabk@kensium.com]]></returnorderemail>
+                <sender_email_identity>custom2</sender_email_identity>
+                <email_template>open_order_returnorder_email_template</email_template>
+            </returnorder>
+            <orderstatus>
+                <codes_prepaid_payment><![CDATA[C]]></codes_prepaid_payment>
+                <codes_terms_payment><![CDATA[O,I,DI]]></codes_terms_payment>
+            </orderstatus>
+            <orderoverage>
+                <virtual_order_payment_product>order_paydeposite</virtual_order_payment_product>
+                <paymentMethod>ACH</paymentMethod>
+                <email_sender_identity>general</email_sender_identity>
+                <paydeposit_email_success_template>open_order_orderoverage_paydeposit_email_success_template</paydeposit_email_success_template>
+                <paydeposit_email_fail_template>open_order_orderoverage_paydeposit_email_fail_template</paydeposit_email_fail_template>
+                <paydeposit_email_success_template_admin>open_order_orderoverage_paydeposit_email_success_template_admin</paydeposit_email_success_template_admin>
+                <paydeposit_email_fail_template_admin>open_order_orderoverage_paydeposit_email_fail_template_admin</paydeposit_email_fail_template_admin>
+            </orderoverage>
+        </open_order>
+    </default>
+</config>

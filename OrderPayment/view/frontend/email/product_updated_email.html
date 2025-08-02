@@ -1,0 +1,24 @@
+<!--
+ * product_updated_email.html
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+{{template config_path="design/email/header_template"}}
+<table>
+    <tr class="email-intro">
+        <td>
+             <p class="greeting">{{trans "%customerName," customerName=$customerName}}</p>
+             <h4>{{trans "Product Updated In Order # %incrementId" incrementId=$incrementId }}</h4>
+             <h2>{{trans "Product Information"}} </h2>
+        </td>
+    </tr>
+    <tr class="email-information">
+         <td>
+            {{trans "%emailTemplate" emailTemplate=$emailTemplate |raw}}<br/>
+        </td>
+    </tr>
+</table>
+{{template config_path="design/email/footer_template"}}

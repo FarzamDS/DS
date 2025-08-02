@@ -1,0 +1,96 @@
+<!--
+ * openorder-list.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+$type = 'current';
+$limitCount = 0;
+$page = $block->getCurrentPage();
+$vpOrder = $block->getInvoiceList($page, $type, '');
+$currentUrl = $block->getRecentOrderAction();
+$openUrl = $block->getOpenOrderAction();
+$lastYearUrl = $block->getLastYearOrderAction();
+?>
+<div class="tab product data items">
+    <div class="data item title active">
+        <a class="data switch" href="<?php // Start PHP code block echo $openUrl; ?>">
+            <?= // Output PHP variable $block->escapeHtml(__('Open Orders')); ?>
+        </a>
+    </div>
+    <div class="data item title">
+        <a class="data switch" href="<?php // Start PHP code block echo $currentUrl; ?>">
+            <?= // Output PHP variable $block->escapeHtml(__('Recent Order')); ?>
+        </a>
+    </div>
+    <div class="data item title">
+        <a class="data switch" href="<?php // Start PHP code block echo $lastYearUrl; ?>">
+            <?= // Output PHP variable $block->escapeHtml(__('Last Year Order')); ?>
+        </a>
+    </div>
+    <div class="data item content">
+        <h3><?= // Output PHP variable $block->escapeHtml(__('Open Orders')) ?></h3>
+        <?php // Start PHP code block if ($vpOrder && count($vpOrder) > 0) : ?>
+            <div class="table-wrapper">
+                <table class="data table" id="current-invoice">
+                    <thead>
+                    <tr>
+                        <th scope="col" class="col order_number"><?= // Output PHP variable $block->escapeHtml(__('Order#')) ?></th>
+                        <th scope="col" class="col invoice_number"><?= // Output PHP variable $block->escapeHtml(__('Invoice#')) ?></th>
+                        <th scope="col" class="col customer_number"><?= // Output PHP variable $block->escapeHtml(__('Account#')) ?></th>
+                        <th scope="col" class="col username"><?= // Output PHP variable $block->escapeHtml(__('User Name')) ?></th>
+                        <th scope="col" class="col account"><?= // Output PHP variable $block->escapeHtml(__('Branch Location')) ?></th>
+                        <th scope="col" class="col invoicedate"><?= // Output PHP variable $block->escapeHtml(__('Order Date')) ?></th>
+                        <th scope="col" class="col paidamount"><?= // Output PHP variable $block->escapeHtml(__('Paid amount')) ?></th>
+                        <th scope="col" class="col status"><?= // Output PHP variable $block->escapeHtml(__('Status')) ?></th>
+                        <th scope="col" class="col actions"><?= // Output PHP variable $block->escapeHtml(__('Action')) ?></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php // Start PHP code block foreach ($vpOrder as $invoice): ?>
+                        <?php // Start PHP code block if ($limitCount < $block->getOrderListLimit()) :
+                            $limitCount++; ?>
+                            <tr>
+                                <td data-th="Order#"
+                                    class="col order_number"><?= // Output PHP variable $block->escapeHtml($invoice['order_number']); ?></td>
+                                <td data-th="Invoice Number"
+                                class="col invoice_number"><?= // Output PHP variable $block->escapeHtml($invoice['invoice_number']); ?></td>
+                                <td data-th="Customer Number"
+                                    class="col customer_number"><?= // Output PHP variable $block->escapeHtml($invoice['customer_number']); ?></td>
+                                <td data-th="User" class="col username"><?= // Output PHP variable ($invoice['username'] == 'SAME')?$block->escapeHtml('Not Online Order'):$block->escapeHtml($invoice['username']); ?></td>
+                                <td data-th="Status"
+                                    class="col branchlocation"><?= // Output PHP variable $block->escapeHtml($invoice['branchlocation']); ?></td>
+                                <td data-th="Invoice Date"
+                                    class="col invoicedate"><?= // Output PHP variable $block->escapeHtml($invoice['invoicedate']); ?></td>
+                                <td data-th="Paid amount"
+                                    class="col paidamount"><?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($invoice['paidamount'])); ?></td>
+                                <td data-th="Status" class="col status">
+                                    <?php // Start PHP code block echo ($invoice['status'] == 'invoiced order')? $block->escapeHtml('Order Invoiced'): $block->escapeHtml($invoice['status']);?>
+                                </td>
+                                <td data-th="Actions" class="col actions">
+                                    <a href="<?= // Output PHP variable $block->escapeUrl($block->getViewInvoiceUrl($invoice['invoice_number'])) ?>"
+                                       class="action view">
+                                        <span><?= // Output PHP variable $block->escapeHtml(__('View Invoice')) ?></span>
+                                    </a>
+                                </td>
+                            </tr>
+                        <?php // Start PHP code block endif; ?>
+                    <?php // Start PHP code block endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+            <div class="tollbar_wrapper">
+                <?php // Start PHP code block if ($block->getPagerHtml()): ?>
+                    <div class="order-products-toolbar toolbar bottom">
+                        <?php // Start PHP code block echo $block->getPagerHtml(); ?>
+                    </div>
+                <?php // Start PHP code block endif ?>
+            </div>
+        <?php // Start PHP code block else : ?>
+            <div class="message info empty"><span><?= // Output PHP variable $block->escapeHtml(__('You have no invoices.')) ?></span></div>
+        <?php // Start PHP code block endif ?>
+    </div>
+</div>

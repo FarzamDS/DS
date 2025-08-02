@@ -1,0 +1,34 @@
+<!--
+ * management.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+?>
+<?php // Start PHP code block  ?>
+<?php // Start PHP code block if ($block->hasCustomerCompany()) : ?>
+    <div class="block block-dashboard-company">
+        <div class="block-title"><strong><?= // Output PHP variable $block->escapeHtml(__('Business Structure')) ?></strong></div>
+        <div class="block-content">
+            <div class="box-actions">
+                <?php // Start PHP code block if ($block->isSuperUser()) : ?>
+                    <button class="action add" id="add-team" type="button" data-action="add-team">
+                        <?= // Output PHP variable $block->escapeHtml(__('Add Subaccount')) ?>
+                    </button>
+                <?php // Start PHP code block endif; ?>
+            </div>
+            <div class="tree x-tree" id="company-tree" data-role="hierarchy-tree"
+                 data-mage-init='<?= // Output PHP variable  $block->getJsonHelper()->jsonEncode($block->getTreeJsOptions())?>'>
+            </div>
+                <?php // Start PHP code block 
+        </div>
+    </div>
+    <div id="new-customers-container">
+        <div data-role="add-team-dialog" class="modal-container">
+            <?= // Output PHP variable $block->getChildHtml('dialog.team.add') ?>
+        </div>
+    </div>
+<?php // Start PHP code block endif; ?>

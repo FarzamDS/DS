@@ -1,0 +1,19 @@
+<!--
+ * menu.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd"> <!-- Configuration section -->
+    <menu>
+        <add id="DS_OrderTracking::open_order" title="Shop Open Orders"
+             module="DS_OrderTracking" sortOrder="1"
+             parent="Kensium_Core::custom"
+             action="admin/system_config/edit/section/open_order"
+             resource="DS_OrderTracking::open_order"/>
+    </menu>
+</config>

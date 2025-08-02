@@ -1,0 +1,15 @@
+<!--
+ * events.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <event name="checkout_cart_product_add_after"> <!-- Configuration section -->
+        <observer name="update_paydeposit_price" instance="DS\OrderTracking\Observer\PayDepositBalanceAdd" />
+    </event>
+</config>

@@ -1,0 +1,26 @@
+<!--
+ * customer_invoice_listing.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="customer_account"/>
+    <body>
+        <referenceBlock name="page.main.title">
+            <argument name="method" xsi:type="string">setPageTitle">
+                <argument translate="true" name="title" xsi:type="string">Customer / Invoice List</argument>
+            </action>
+        </referenceBlock>
+        <referenceBlock name="content">
+            <block
+                    template="DS_InvoiceManagement::invoice/list.phtml"
+                    class="DS\InvoiceManagement\Block\Listing"
+                    name="invoice_list"/>
+        </referenceBlock>
+    </body>
+</page>

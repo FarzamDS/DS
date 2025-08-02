@@ -1,0 +1,16 @@
+<!--
+ * events.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd"> <!-- Configuration section -->
+    <event name="customer_login">
+        <observer name="kensium_switchaccount_setcustomer_data"
+                  instance="DS\AccountSwitcher\Observer\SetCustomerData"/>
+    </event>
+</config>

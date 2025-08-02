@@ -1,0 +1,161 @@
+<!--
+ * sku.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+?>
+<?php // Start PHP code block
+?>
+<div id="<?= // Output PHP variable $block->escapeHtmlAttr($block->getUniqueId()) ?>" class="widget block block-addbysku"
+     data-role="block-addbysku"
+     data-mage-init='{
+        "quickOrderItemTable":{
+                "addBlockData":{"widgetId":"<?= // Output PHP variable $block->escapeHtmlAttr($block->getUniqueId()) ?>"},
+                "addEvent":"addNewRow",
+                "addSelector":"[data-role=new-block]"
+        }
+     }'>
+    <div data-role="show-errors" class="wrap-sum-errors" data-mage-init='{
+        "countingErrors":{
+                "wrapError":"[data-role=block-addbysku]",
+                "nameErrorBlock":"[data-role=error-message]"
+        }
+     }'></div>
+    <?php // Start PHP code block if (!$block->getIsTitleHidden()) : ?>
+        <div class="block-title">
+            <strong role="heading" aria-level="2"><?= // Output PHP variable $block->escapeHtml(__('Order by SKU')) ?></strong>
+        </div>
+    <?php // Start PHP code block endif ?>
+    <div class="block-content">
+        <form
+            class="form form-addbysku"
+            action="<?= // Output PHP variable $block->escapeUrl($block->getUrl('quickorder/sku/uploadfile')) ?>"
+            method="post"
+            data-role="send-sku"
+            data-mage-init='{"validation":{}, "quickOrderAddToCart":{}}'
+            <?php // Start PHP code block if ($block->getIsMultipart()) : ?> enctype="multipart/form-data"<?php // Start PHP code block endif; ?>
+        >
+            <div class="box box-items">
+                <fieldset class="fieldset" data-container="items">
+                    <div class="fields additional deletable-item-title">
+                        <div class="field sku required">
+                            <label class="label">
+                                <span><?= // Output PHP variable $block->escapeHtml(__('Enter SKU')) ?></span>
+                            </label>
+                        </div>
+                        <div class="field qty required">
+                            <label class="label">
+                                <span><?= // Output PHP variable $block->escapeHtml(__('Qty')) ?></span>
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <?php // Start PHP code block if ($block->getChildHtml()) : ?>
+                <div class="box box-upload">
+                    <fieldset class="fieldset">
+                        <?= // Output PHP variable $block->getChildHtml() ?>
+                    </fieldset>
+                </div>
+            <?php // Start PHP code block endif; ?>
+            <?php // Start PHP code block
+            $helper = $this->helper("Kensium\ERPStockPrice\Helper\Data");
+            $block = $this->getLayout()->createBlock('Magento\Customer\Block\Account\AuthorizationLink');
+            $storeSwitcher = $this->helper('Kensium\ToogleStore\Helper\Config');
+            if($storeSwitcher->isPhase2Enable() == 1) {
+                if (!$helper->isCustomerLoggedIn()) :
+                    ?>
+                    <div class="please-login-register">
+                        <?php // Start PHP code block
+                        echo __('Please %login or %register to view pricing and inventory.',
+                            ['login' => '<a ' . $block->getLinkAttributes() . '>Login</a>',
+                                'register' => '<a ' . $block->getLinkAttributes() . '>Register</a>']);
+                        ?>
+                    </div>
+                <?php // Start PHP code block else :?>
+                    <div class="actions-toolbar">
+                        <div class="primary">
+                            <button type="submit"
+                                    title="<?= // Output PHP variable $block->escapeHtml(__('Add to Cart')) ?>"
+                                    class="action tocart primary"
+                                    data-action="submit-sku"
+                                    disabled>
+                                <span><?= // Output PHP variable $block->escapeHtml(__('Add to Cart')) ?></span>
+                            </button>
+                        </div>
+                    </div>
+                <?php // Start PHP code block endif; ?>
+            <?php // Start PHP code block } ?>
+            <?php // Start PHP code block if ($block->getLink()) : ?>
+                <?= // Output PHP variable  $block->getLink() ?>
+            <?php // Start PHP code block endif; ?>
+        </form>
+        <script data-template="add-block" type="text/x-magento-template">
+            <div class="fields additional deletable-item" data-role="new-block"
+                 data-mage-init='{
+                     "deletableItem":{},
+                     "productSkuItem":{
+                        "rowIndex": "<%- data.rowIndex %>",
+                        "tableWigetSelector":"[data-role=block-addbysku]",
+                        "urlSku":"<?= // Output PHP variable $block->escapeUrl($block->getUrl('quickorder/ajax/search')) ?>"}}'>
+                <div class="field sku required ui-front">
+                    <label class="label">
+                        <span><?= // Output PHP variable $block->escapeHtml(__('Enter SKU')) ?></span>
+                    </label>
+                    <div class="control">
+                        <input type="text"
+                               name="items[<%- data.rowIndex %>][sku]"
+                               id="id-items<%- data.widgetId %><%- data.rowIndex %>sku"
+                               data-id="<%- data.widgetId %><%- data.rowIndex %>sku"
+                               data-sku="true"
+                               aria-required="true"
+                               data-mage-init='{
+                                    "Magento_QuickOrder/js/sku/autocomplete": {
+                                        "sourceUrl": "<?= // Output PHP variable $block->escapeUrl($block->getUrl('quickorder/ajax/product_suggest')) ?>"
+                                    }
+                               }'
+                               data-validate='{
+                                    "required-if-all-sku-empty-and-file-not-loaded": {
+                                        specifiedId: "#customer_sku_csv",
+                                        dataSku: "data-sku"
+                                        }
+                               }'
+                               data-role="product-sku"/>
+                    </div>
+                    <div class="product-block" data-role="product-block"></div>
+                </div>
+                <div class="field qty required">
+                    <label class="label">
+                        <span><?= // Output PHP variable $block->escapeHtml(__('Qty')) ?></span>
+                    </label>
+                    <div class="control">
+                        <input type="number"
+                               name="items[<%- data.rowIndex %>][qty]"
+                               id="id-items<%- data.widgetId %><%- data.rowIndex %>qty"
+                               class="qty"
+                               maxlength="13"
+                               aria-required="true"
+                               data-validate='{
+                                    "required-number-if-specified": "[data-id=<%- data.widgetId %><%- data.rowIndex %>sku]",
+                                    "validate-number": true,
+                                    "validate-greater-than-zero": true,
+                                    "validate-number-range": "0.0001-99999999.9999"
+                                    }'
+                               data-role="product-qty"/>
+                    </div>
+                </div>
+                <div class="actions-toolbar">
+                    <div class="secondary">
+                        <button type="button" class="action remove" title="<?= // Output PHP variable $block->escapeHtml(__('Remove Row')) ?>" data-role="delete">
+                            <span><?= // Output PHP variable $block->escapeHtml(__('Remove Row')) ?></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </script>
+    </div>
+</div>

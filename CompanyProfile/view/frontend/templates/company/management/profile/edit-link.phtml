@@ -1,0 +1,107 @@
+<!--
+ * edit-link.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+	$_outputhelper = $this->helper(\Kensium\SalesOrder\Helper\Data::class);
+	$_companyhelper = $this->helper(\Kensium\Companyprofile\Helper\Data::class);
+	$currentCustId = $_companyhelper->getCurrentcustomerId();
+	$enableordisable = $_outputhelper->getEnableordisable();
+	$customerData = $_outputhelper->getCustomerData($currentCustId);
+	$enableordisable = $_outputhelper->getEnableordisable();
+	$companyName = $block->getCustomerCompany()->getCompanyName();
+	$customeraccountnum = $customerData->getCustomerErpNumber();
+	$customeremail = $customerData->getEmail();
+	$customername = $customerData->getFirstname().' '.$customerData->getLastname();
+?>
+<?php // Start PHP code block if ($block->isEditLinkDisplayed()) : ?>
+	<?php // Start PHP code block if(($enableordisable == 0)) { ?>
+    	<a class="edit-company-profile" href="<?= // Output PHP variable $block->escapeUrl($block->getUrl('*/profile/edit')) ?>">
+	<?php // Start PHP code block } else { ?>
+		<a class="edit-company-profile" id="request-update-action" href="javascript:;">
+	<?php // Start PHP code block } ?>
+        <?= // Output PHP variable $block->escapeHtml(__('Edit')) ?>
+    </a>
+<?php // Start PHP code block endif; ?>
+<div id="header-modal" style="display:none;">
+    <div class="contact-us-wrapper fieldset">
+        <div class="field comment">
+            <label class="label" for="comment"><span><?php // Start PHP code block 
+                    echo __('Comment') ?></span></label>
+            <div class="control">
+                <input type="hidden" id="account-number" value="<?php // Start PHP code block echo $customeraccountnum; ?>"/>
+                <input type="hidden" id="account-email" value="<?php // Start PHP code block echo $customeremail; ?>"/>
+                <input type="hidden" id="account-owners-name" value="<?php // Start PHP code block echo $customername; ?>"/>
+                <input type="hidden" id="account-company-name" value="<?php // Start PHP code block echo $companyName; ?>"/>
+                <textarea name="comment" id="comment" title="<?php // Start PHP code block 
+                echo __('Query') ?>" class="input-text" cols="5" rows="3"></textarea>
+                <div style="display: none" id="empty_question" class="error"
+                     style="color:red"><?php // Start PHP code block 
+                    echo __('Please provide your Comment') ?></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    require(
+        [
+            'jquery',
+            'Magento_Ui/js/modal/modal'
+        ],
+        function (
+            $,
+            modal
+        ) {
+            var options = {
+                type: 'popup',
+                responsive: true,
+                innerScroll: true,
+                title: '<?php // Start PHP code block  echo __("Please detail the changes required on this Profile. We will review and contact you with updates.") ?>',
+                closeText: 'Close',
+                buttons: [{
+                    text: $.mage.__('Submit'),
+                    attr: {
+                        'data-action': 'confirm'
+                    },
+                    'class': 'action-primary request-update-request',
+                    click: function (data) {
+                        postdata = {
+                            comment: $('#comment').val(),
+                            accountemail: $('#account-email').val(),
+                            accountnumber: $('#account-number').val(),
+                            accountownersname: $('#account-owners-name').val(),
+                            accountcompanyname: $('#account-company-name').val()
+                        };
+                        if ($('#comment').val().trim() == '') {
+                            jQuery('#empty_question').show();
+                            return false;
+                        }
+                        $.ajax({
+                            showLoader: true,
+                            url: "<?php // Start PHP code block echo $block->getBaseUrl().'companyupdatereq/index/companyupdaterequest'; ?>",
+                            type: 'POST',
+                            data: postdata,
+                            dataType: 'json',
+                            context: $('body'),
+                            success: function (data) {
+                                console.log('mail sent');
+                            },
+                            error: function (result) {
+                                console.log('no response !');
+                            }
+                        });
+                        this.closeModal();
+                    }
+                }]
+            };
+            var popup = modal(options, $('#header-modal'));
+            $("#request-update-action").on('click', function () {
+                $("#header-modal").modal("openModal");
+            });
+        }
+    );
+</script>

@@ -1,0 +1,23 @@
+<!--
+ * webapi.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<routes xmlns:xsi="http:
+   <route method="GET" url="/V1/api/magereindex">
+      <service class="DS\CustomApi\Api\ReindexInterface" method="reindex"/>
+      <resources>
+         <resource ref="admin"/>
+      </resources>
+   </route>
+   <route method="GET" url="/V1/api/magecleancache">
+      <service class="DS\CustomApi\Api\CacheInterface" method="clean"/>
+      <resources>
+         <resource ref="admin"/>
+      </resources>
+   </route>
+</routes>

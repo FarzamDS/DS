@@ -1,0 +1,19 @@
+<!--
+ * routes.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <router id="admin"> <!-- Configuration section -->
+        <route id="subaccount" frontName="subaccount">
+            <module name="DS_CustomerManagement"/> <!-- Module configuration -->
+        </route>
+        <route id="kensium_customer" frontName="kensium_customer">
+            <module name="DS_CustomerManagement" before="Magento_Customer"/> <!-- Module configuration -->
+        </route>
+    </router>
+</config>

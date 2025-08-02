@@ -1,0 +1,18 @@
+<!--
+ * billing-address.html
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<div class="checkout-billing-address">
+    <render args="detailsTemplate"/>
+    <fieldset class="fieldset" data-bind="visible: !isAddressDetailsVisible()">
+        <each args="getRegion('billing-address-list')" render="" />
+        <div data-bind="fadeVisible: isAddressFormVisible">
+            <render args="formTemplate"/>
+        </div>
+        <render args="actionsTemplate"/>
+    </fieldset>
+</div>

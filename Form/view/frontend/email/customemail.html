@@ -1,0 +1,29 @@
+<!--
+ * customemail.html
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+{{template config_path="design/email/header_template"}}
+<table>
+    <tr class="email-intro">
+        <td>
+            Email: {{var email}}
+        </td>
+        <td>
+            Name: {{var name}}
+        </td>
+        <td>
+            Number: {{var number}}
+        </td>
+        <td>
+            Location: {{var location}}
+        </td>
+        <td>
+            Product Type : {{var checkbox1}} {{var checkbox2}} {{var checkbox3}}
+        </td>
+    </tr>
+</table>
+{{template config_path="design/email/footer_template"}}

@@ -1,0 +1,19 @@
+<!--
+ * checkout_index_index.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="content">
+            <block class="DS\OrderTracking\Block\Checkout\PaydepositAlert" name="checkout-invoice-alert"
+                   template="DS_OrderTracking::checkout/paydeposit-alert.phtml"/>
+        </referenceBlock>
+    </body>
+</page>

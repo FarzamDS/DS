@@ -1,0 +1,139 @@
+<!--
+ * system.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <system> <!-- Configuration section -->
+        <section id="open_order" translate="label" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Open Order General Setting</label>
+            <tab>kensium</tab>
+            <resource>Kensium_Customer::config</resource>
+            <group id="order_general_settings" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Shop Open Orders</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="pagination" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Shop Order per Page</label>
+                </field>
+            </group>
+            <group id="editorder" translate="label" type="text" sortOrder="3" showInDefault="1">
+                <label>Edit Order Configuration</label>
+                <field id="editorderemail" translate="label comment" type="text" sortOrder="2" showInDefault="1">
+                    <label>Send Email To</label>
+                    <validate>required-entry</validate>
+                    <comment><![CDATA[Add Multiple email by comma (,) separated]]></comment>
+                </field>
+                <field id="sender_email_identity" translate="label" type="select" sortOrder="3" showInDefault="1" canRestore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                </field>
+                <field id="email_template" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Template</label>
+                    <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+            </group>
+            <group id="cancelorder" translate="label" type="text" sortOrder="4" showInDefault="1">
+                <label>Cancel Order Configuration</label>
+                <field id="cancelorderemail" translate="label comment" type="text" sortOrder="2" showInDefault="1">
+                    <label>Send Email To</label>
+                    <validate>required-entry</validate>
+                    <comment><![CDATA[Add Multiple email by comma (,) separated]]></comment>
+                </field>
+                <field id="sender_email_identity" translate="label" type="select" sortOrder="3" showInDefault="1" canRestore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                </field>
+                <field id="email_template" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Template</label>
+                    <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+            </group>
+            <group id="returnorder" translate="label" type="text" sortOrder="3" showInDefault="1">
+                <label>Return Order Configuration</label>
+                <field id="returnorderemail" translate="label comment" type="text" sortOrder="2" showInDefault="1">
+                    <label>Send Email To</label>
+                    <validate>required-entry</validate>
+                    <comment><![CDATA[Add Multiple email by comma (,) separated]]></comment>
+                </field>
+                <field id="sender_email_identity" translate="label" type="select" sortOrder="3" showInDefault="1" canRestore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                </field>
+                <field id="email_template" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Template</label>
+                    <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+            </group>
+            <group id="orderoverage" translate="label" type="text" sortOrder="4" showInDefault="1">
+                <label>Order Overage Payment Settings</label>
+                <field id="virtual_order_payment_product" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Virtual Order Payment Product</label>
+                    <comment>Comma (,) seperated SKUs</comment>
+                </field>
+                <field id="payment_method" showInWebsite="1" showInDefault="1" showInStore="1" translate="label" sortOrder="40" type="text">
+                    <label>Paydeposit Payment Method</label>
+                </field>
+                <field id="email_receipent" translate="label" type="text" showInDefault="1" showInWebsite="1"
+                       showInStore="1" sortOrder="50">
+                    <label>Email Recipient(s)</label>
+                    <comment>comma(,) separated emails</comment>
+                </field>
+                <field id="email_sender_identity" translate="label" type="select" sortOrder="60" showInDefault="1"
+                       showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                </field>
+                <field id="paydeposit_email_success_template" translate="label comment" type="select" sortOrder="70"
+                       showInDefault="1"
+                       showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Paydeposit Success Message Email Template (Customer)</label>
+                    <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+                <field id="paydeposit_email_fail_template" translate="label comment" type="select" sortOrder="80"
+                       showInDefault="1"
+                       showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Paydeposit Failed Message Email Template(Customer)</label>
+                    <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+                <field id="paydeposit_email_success_template_admin" translate="label comment" type="select" sortOrder="90"
+                       showInDefault="1"
+                       showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Paydeposit Success Message Email Template (Admin)</label>
+                    <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+                <field id="paydeposit_email_fail_template_admin" translate="label comment" type="select" sortOrder="100"
+                       showInDefault="1"
+                       showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Paydeposit Failed Message Email Template (Admin)</label>
+                    <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+            </group>
+            <group id="orderstatus" translate="label" type="text" sortOrder="3" showInDefault="1">
+                <label>Order Status Labels Prepaid/Terms Payment</label>
+                <field id="codes_prepaid_payment" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Codes for Prepaid Payment</label>
+                    <comment>Add the Order status codes by ',' seperation for displaying the Prepaid Payment</comment>
+                </field>
+                <field id="codes_terms_payment" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Codes for Terms Payment</label>
+                    <comment>Add the Order status codes by ',' seperation for displaying the Terms Payment</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

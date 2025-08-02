@@ -1,0 +1,27 @@
+<!--
+ * customer_invoice_pastorder.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="customer_account"/>
+    <body>
+        <referenceBlock name="page.main.title" display="false"/>
+        <referenceBlock name="content">
+            <block
+                    template="DS_InvoiceManagement::invoice/lastyear.phtml"
+                    class="DS\InvoiceManagement\Block\Listing"
+                    name="invoice_lastyear"/>
+        </referenceBlock>
+        <referenceBlock name="customer-account-navigation-invoice-permission-link">
+            <arguments>
+                <argument name="is_highlighted" xsi:type="boolean">true</argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>

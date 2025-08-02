@@ -1,0 +1,13 @@
+<!--
+ * di.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <preference for="GoMage\MageWorxOptionModification\Model\Product\Option\Value\AdditionalHtml" type="DS\SetMinQty\Model\UpdatedQty" /> <!-- Configuration section -->
+</config>

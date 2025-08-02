@@ -1,0 +1,49 @@
+<!--
+ * registration_email.html
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+{{template config_path="design/email/header_template"}}
+<table cellpadding="0" cellspacing="0" border="0">
+    <tr>
+        <td class="action-content">
+            <h1>{{trans "Company Registration Email From %store_name." store_name=$store.getFrontendName()}}</h1>
+            <p class="highlighted-text">
+            <h2>{{trans "Company Information"}}</h2>
+            {{if customer_number}}
+            <strong>{{trans "SHIMS ID"}}</strong> : {{trans "%customer_number" customer_number=$customer_number |raw}}<br/>
+            {{/if}}
+            <strong>{{trans "Magento Company ID"}}</strong> : {{trans "%companyid" companyid=$companyid |raw}}<br/>
+            <strong>{{trans "Magento Customer ID"}}</strong> : {{trans "%customer_id" customer_id=$customer_id |raw}}<br/>
+            <strong>{{trans "Company/Customer Name"}}</strong> : {{trans "%company_name" company_name=$company_name |raw}}<br/>
+            <strong>{{trans "Company Legal Name/DBA"}}</strong> : {{trans "%legal_name" legal_name=$legal_name |raw}}<br/>
+            {{if vat_tax_id}}
+            <strong>{{trans "Vat/Tax Id"}}</strong> : {{trans "%vat_tax_id" vat_tax_id=$vat_tax_id |raw}}<br/>
+            {{/if}}
+            {{if reseller_id}}
+            <strong>{{trans "Reseller Id"}}</strong> : {{trans "%reseller_id" reseller_id=$reseller_id |raw}}<br/>
+            {{/if}}
+            <h2>{{trans "Legal Address"}}</h2>
+            {{if shims_street}}
+            <strong>{{trans "Street"}}</strong> : {{trans "%shims_street" shims_street=$shims_street |raw}}<br/>
+            {{/if}}
+            <strong>{{trans "City"}}</strong> : {{trans "%city" city=$city |raw}}<br/>
+            <strong>{{trans "Country"}}</strong> : {{trans "%country_id" country_id=$country_id |raw}}<br/>
+            <strong>{{trans "State/Province"}}</strong> : {{trans "%region_id" region_id=$region_id |raw}}<br/>
+            <strong>{{trans "ZIP/Postal Code"}}</strong> : {{trans "%postcode" postcode=$postcode |raw}}<br/>
+            {{if customer_ip}}
+            <strong>{{trans "IP Address"}}</strong> : {{trans "%customer_ip" customer_ip=$customer_ip |raw}}<br/>
+            {{/if}}
+            <h2>{{trans "Company Administrator"}}</h2>
+            <strong>{{trans "First Name"}}</strong> : {{trans "%firstname" firstname=$firstname |raw}}<br/>
+            <strong>{{trans "Last Name"}}</strong> : {{trans "%lastname" lastname=$lastname |raw}}<br/>
+            <strong>{{trans "Email"}}</strong> : {{trans "%email" email=$email |raw}}<br/>
+            <strong>{{trans "Phone Number"}}</strong> : {{trans "%telephone" telephone=$telephone |raw}}<br/>
+            </p>
+        </td>
+    </tr>
+</table>
+{{template config_path="design/email/footer_template"}}

@@ -1,0 +1,151 @@
+<!--
+ * info.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+?>
+<div class="block block-dashboard-info">
+    <div class="block-title"><strong><?= // Output PHP variable $block->escapeHtml(__('Account Information')) ?></strong></div>
+    <div class="block-content">
+        <div class="box box-information">
+            <strong class="box-title">
+                <span><?= // Output PHP variable $block->escapeHtml(__('Contact Information')) ?></span>
+            </strong>
+            <div class="box-content">
+                <p>
+                    <strong><?= // Output PHP variable $block->escapeHtml(__('Name: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($block->getName()) ?><br>
+                    <strong><?= // Output PHP variable $block->escapeHtml(__('Email: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($block->getCustomer()->getEmail()) ?><br>
+                    <strong><?= // Output PHP variable $block->escapeHtml(__('Account Number: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($block->getErpNumber()) ?><br>
+                </p>
+                <?= // Output PHP variable $block->getChildHtml('customer.account.dashboard.info.extra'); ?>
+            </div>
+            <div class="box-actions">
+            </div>
+        </div>
+        <?php // Start PHP code block if ($block->isNewsletterEnabled()) : ?>
+            <div class="box box-newsletter">
+                <strong class="box-title">
+                    <span><?= // Output PHP variable $block->escapeHtml(__('Newsletters')) ?></span>
+                </strong>
+                <div class="box-content">
+                    <p>
+                        <?php // Start PHP code block if ($block->getIsSubscribed()) : ?>
+                            <?= // Output PHP variable $block->escapeHtml(__('You are subscribed to "General Subscription".')) ?>
+                        <?php // Start PHP code block else : ?>
+                            <?= // Output PHP variable $block->escapeHtml(__('You aren\'t subscribed to our newsletter.')) ?>
+                        <?php // Start PHP code block endif; ?>
+                    </p>
+                </div>
+                <div class="box-actions">
+                    <a class="action edit" href="<?= // Output PHP variable $block->escapeUrl($block->getUrl('newsletter/manage')) ?>"><span><?= // Output PHP variable $block->escapeHtml(__('Edit')) ?></span></a>
+                </div>
+            </div>
+        <?php // Start PHP code block endif; ?>
+    </div>
+</div>
+<?php // Start PHP code block if (!$block->isCompanyAdmin()) : ?>
+    <div class="block block-dashboard-info">
+        <div class="block-content">
+            <div class="box box-information">
+                <?php // Start PHP code block 
+                    if(!empty($block->currentCustomerSession()->getJobLocationName()) 
+                        || !empty($block->currentCustomerSession()->getPoNumber()) 
+                        || !empty($block->currentCustomerSession()->getStreet()) 
+                        || !empty($block->currentCustomerSession()->getCity()) 
+                        || !empty($block->currentCustomerSession()->getStateName()) 
+                        || !empty($block->currentCustomerSession()->getPostCode()) 
+                        || !empty($block->currentCustomerSession()->getCountryName()) 
+                        || !empty($block->currentCustomerSession()->getContactName()) 
+                        || !empty($block->currentCustomerSession()->getTelephone()) 
+                        || !empty($block->currentCustomerSession()->getContactPhone()) 
+                        || !empty($block->currentCustomerSession()->getFax()) 
+                        || !empty($block->currentCustomerSession()->getIsTaxExempt())
+                    ) : 
+                ?>
+                <strong class="box-title">
+                    <span><?= // Output PHP variable $block->escapeHtml(__('Additional Information')) ?></span>
+                </strong>
+                <div class="box-content">
+                    <p>
+                        <?php // Start PHP code block if(!empty($block->currentCustomerSession()->getJobLocationName())) : ?>
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('Job and location name: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($block->currentCustomerSession()->getJobLocationName()) ?><br>
+                        <?php // Start PHP code block endif;?>
+                        <?php // Start PHP code block if(!empty($block->currentCustomerSession()->getPoNumber())) : ?>
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('PO number: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($block->currentCustomerSession()->getPoNumber()) ?><br>
+                        <?php // Start PHP code block endif;?>
+                        <?php // Start PHP code block if(!empty($block->currentCustomerSession()->getStreet())) : ?>
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('Street Address: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($block->currentCustomerSession()->getStreet()) ?><br>
+                        <?php // Start PHP code block endif;?>
+                        <?php // Start PHP code block if(!empty($block->currentCustomerSession()->getCity())) : ?>
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('City: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($block->currentCustomerSession()->getCity()) ?><br>
+                        <?php // Start PHP code block endif;?>
+                        <?php // Start PHP code block if(!empty($block->currentCustomerSession()->getStateName())) : ?>
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('State: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($block->currentCustomerSession()->getStateName()) ?><br>
+                        <?php // Start PHP code block endif;?>
+                        <?php // Start PHP code block if(!empty($block->currentCustomerSession()->getPostCode())) : ?>
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('Zip code: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($block->currentCustomerSession()->getPostCode()) ?><br>
+                        <?php // Start PHP code block endif;?>
+                        <?php // Start PHP code block if(!empty($block->currentCustomerSession()->getTelephone())) : ?>
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('Phone number: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($block->currentCustomerSession()->getTelephone()) ?><br>
+                        <?php // Start PHP code block endif;?>
+                        <?php // Start PHP code block if(!empty($block->currentCustomerSession()->getContactName())) : ?>
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('Contact name: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($block->currentCustomerSession()->getContactName()) ?><br>
+                        <?php // Start PHP code block endif;?>
+                        <?php // Start PHP code block if(!empty($block->currentCustomerSession()->getContactPhone())) : ?>
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('Contact phone number: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($block->currentCustomerSession()->getContactPhone()) ?><br>
+                        <?php // Start PHP code block endif;?>
+                        <?php // Start PHP code block if(!empty($block->currentCustomerSession()->getFax())) : ?>
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('Fax: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($block->currentCustomerSession()->getFax()) ?><br>
+                        <?php // Start PHP code block endif;?>
+                        <?php // Start PHP code block if(!empty($block->currentCustomerSession()->getIsTaxExempt())) : ?>
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('Is Tax exempt: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($block->currentCustomerSession()->getIsTaxExempt()) ?><br>
+                        <?php // Start PHP code block endif;?>
+                    </p>
+                </div>
+                <?php // Start PHP code block endif;?>
+                <div class="box-actions">
+                </div>
+            </div>
+        </div>
+    </div>
+ <?php // Start PHP code block else : ?>
+    <div class="block block-dashboard-info">
+        <?php // Start PHP code block $company = $block->getCompanyDetails();?>
+        <div class="block-content">
+            <div class="box box-information">
+                <strong class="box-title">
+                    <span><?= // Output PHP variable $block->escapeHtml(__('Additional Information')) ?></span>
+                </strong>
+                <div class="box-content">
+                    <p>
+                        <?php // Start PHP code block if(!empty($block->currentCustomerSession()->getStreet())) : ?>
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('Street Address: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($company->getStreet()[0]) ?><br>
+                        <?php // Start PHP code block endif;?>
+                        <?php // Start PHP code block if(!empty($company->getCity())) : ?>
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('City: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($company->getCity()) ?><br>
+                        <?php // Start PHP code block endif;?>
+                        <?php // Start PHP code block if(!empty($company->getRegion())) : ?>
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('State: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($company->getRegion()) ?><br>
+                        <?php // Start PHP code block endif;?>
+                        <?php // Start PHP code block if(!empty($company->getPostcode())) : ?>
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('Zip code: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($company->getPostcode()) ?><br>
+                        <?php // Start PHP code block endif;?>
+                        <?php // Start PHP code block if(!empty($company->getTelephone())) : ?>
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('Phone number: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($company->getTelephone()) ?><br>
+                        <?php // Start PHP code block endif;?>
+                        <?php // Start PHP code block if(!empty($company->getFax())) : ?>
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('Fax: ')) ?></strong><?= // Output PHP variable $block->escapeHtml($company->getFax()) ?><br>
+                        <?php // Start PHP code block endif;?>
+                        <?php // Start PHP code block if(!empty($company->getIsTaxExempt())) : ?>
+                            <strong><?= // Output PHP variable $block->escapeHtml(__('Is Tax exempt: ')) ?></strong><?= // Output PHP variable $company->getIsTaxExempt() ? 'Yes' : 'No' ?><br>
+                        <?php // Start PHP code block endif;?>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php // Start PHP code block endif; ?>

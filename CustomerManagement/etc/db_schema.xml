@@ -1,0 +1,67 @@
+<!--
+ * db_schema.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<schema xmlns:xsi="http:
+   <table name="kensium_dictionary" resource="default" engine="innodb" comment="Dictionary word Table">
+        <column xsi:type="smallint" name="id" padding="6" unsigned="false" nullable="false" identity="true"
+                comment="Id"/>
+        <column xsi:type="varchar" name="word" nullable="false" length="255" comment="Word"/>
+        <index referenceId="CATALOG_PRODUCT_ENTITY_DATETIME_ATTRIBUTE_ID" indexType="btree">
+            <column name="id"/>
+        </index>
+    </table>
+    <table name="company" resource="default" engine="innodb" comment="Master Account">
+        <column xsi:type="text" name="company_sales_contact" nullable="false" comment="Company Sales Contact"/> 
+        <column xsi:type="int" name="is_tax_exempt" nullable="false" comment="Is Tax Exempt"/>
+        <column xsi:type="text" name="company_credit_contact" nullable="false" comment="company credit contact"/>
+        <column xsi:type="text" name="fax" nullable="false" comment="Company Fax"/>
+        <column xsi:type="datetime" name="erp_sync_approved_on" nullable="false" comment="SHIMS Sync Approved Date"/>
+        <column xsi:type="datetime" name="erp_sync_updated_on" nullable="false" comment="SHIMS Sync Updated Date"/>
+        <column xsi:type="datetime" name="erp_record_changed_on" nullable="false" comment="SHIMS Record Changed Date"/>
+    </table>
+    <table name="company_team" resource="default" engine="innodb" comment="Master Account">
+        <column xsi:type="int" name="status" nullable="false" comment="Subaccount Status"/>
+        <column xsi:type="text" name="job_location_name" nullable="false" comment="Subaccount Job and location name"/>
+        <column xsi:type="text" name="po_number" nullable="false" comment="Subaccount PO Number"/>
+        <column xsi:type="varchar" name="email" nullable="false" comment="Email"/>
+        <column xsi:type="text" name="street" nullable="false" comment="Subaccount Street"/>
+        <column xsi:type="text" name="city" nullable="false" comment="Subaccount City"/>
+        <column xsi:type="text" name="country_id" nullable="false" comment="Subaccount Country"/>
+        <column xsi:type="text" name="region_id" nullable="false" comment="Subaccount Region ID"/>
+        <column xsi:type="text" name="region" nullable="false" comment="Subaccount Region"/>
+        <column xsi:type="text" name="postcode" nullable="false" comment="Subaccount Postcode"/>
+        <column xsi:type="text" name="telephone" nullable="false" comment="Subaccount Telephone"/>
+        <column xsi:type="text" name="fax" nullable="false" comment="Subaccount Fax"/>
+        <column xsi:type="text" name="contact_name" nullable="false" comment="Subaccount Contact Name"/>
+        <column xsi:type="text" name="contact_phone" nullable="false" comment="Subaccount Contact Phone"/>
+        <column xsi:type="text" name="is_tax_exempt" nullable="false" comment="Subaccount Is Tax Exempt"/>
+        <column xsi:type="varchar" name="customer_erp_number" nullable="false" comment="ERP number"/>
+        <column xsi:type="varchar" name="parent_erp_number" nullable="false" comment="ERP number"/>
+        <column xsi:type="int" name="master_account" nullable="false" comment="Master Account"/>
+        <column xsi:type="varchar" name="shop_truck_shipping_cost" nullable="false" comment="Shop Truck Cost"/>
+        <column xsi:type="int" name="shop_truck_available" nullable="false" comment="Shop Truck Flag"/>
+        <column xsi:type="varchar" name="default_branchcode" nullable="false" comment="Branch"/>
+        <column xsi:type="int" name="payment_terms" nullable="false" comment="Payment Terms"/>
+        <column xsi:type="datetime" name="created_date" nullable="false" comment="Created Date"/>
+        <column xsi:type="datetime" name="updated_date" nullable="false" comment="Update Date"/>
+        <column xsi:type="datetime" name="erp_sync_approved_on" nullable="false" comment="SHIMS Sync Approved Date"/>
+        <column xsi:type="datetime" name="erp_sync_updated_on" nullable="false" comment="SHIMS Sync Updated Date"/>
+        <column xsi:type="datetime" name="erp_record_changed_on" nullable="false" comment="SHIMS Record Changed Date"/>
+    </table>
+    <table name="company_advanced_customer_entity" resource="default" engine="innodb" comment="">
+        <column xsi:type="varchar" name="erp_number" nullable="false" comment="Belong to ERP account"/>
+    </table>
+    <table name="customer_entity" resource="default" engine="innodb" comment="Customer Entity">
+        <column xsi:type="varchar" name="customer_erp_number" nullable="false" comment="ERP number"/>
+    </table>
+    <table name="customer_address_entity" resource="default" engine="innodb" comment="Customer Address Entity">
+        <column xsi:type="varchar" name="subaccount" nullable="false" comment="subaccount addresses"/>
+    </table>
+</schema>

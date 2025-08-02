@@ -1,0 +1,29 @@
+<!--
+ * config.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd"> <!-- Configuration section -->
+    <default>
+        <invoice>
+            <invoice_general_settings>
+                <enabled>1</enabled>
+                <pagination>5</pagination>
+                <invoice_status>invoiced order</invoice_status>
+                <payment_method>ACH</payment_method>
+                <virtual_product_id>order_invoice</virtual_product_id>
+                <email_receipent><![CDATA[keshabk@kensium.com]]></email_receipent>
+                <email_sender_identity>general</email_sender_identity>
+                <balance_invoice_email_success_template>invoice_invoice_general_settings_balance_invoice_email_success_template</balance_invoice_email_success_template>
+                <balance_invoice_email_fail_template>invoice_invoice_general_settings_balance_invoice_email_fail_template</balance_invoice_email_fail_template>
+                <balance_invoice_email_success_template_admin>invoice_invoice_general_settings_balance_invoice_email_success_template_admin</balance_invoice_email_success_template_admin>
+                <balance_invoice_email_fail_template_admin>invoice_invoice_general_settings_balance_invoice_email_fail_template_admin</balance_invoice_email_fail_template_admin>
+            </invoice_general_settings>
+        </invoice>
+    </default>
+</config>

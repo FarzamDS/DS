@@ -1,0 +1,13 @@
+<!--
+ * module.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd"> <!-- Configuration section -->
+    <module name="DS_StoreToggle"  /> <!-- Module configuration -->
+</config>

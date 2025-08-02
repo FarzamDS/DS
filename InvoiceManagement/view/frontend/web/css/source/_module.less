@@ -1,0 +1,41 @@
+/**
+ * _module.less
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ */
+
+& when (@media-common = true) {
+	body.customer-invoice-view { /* Style definition */
+        .order-details-items.ordered { /* Style definition */
+            display: inline-block;
+            width: 100%;
+            .actions-toolbar { /* Style definition */
+                float: right;
+            }
+            .field_amount { /* Style definition */
+                clear: right;
+                float: right;
+                margin-top: 20px;
+                position: relative;
+                label {
+                    display: block;
+                }
+                .action.primary{ /* Style definition */
+                    vertical-align: top;
+                    position: relative;
+                }
+            }
+            .input-text{ /* Style definition */
+                height: 46px;
+                width: 170px;
+                display: inline-block;
+            }
+            .pay { /* Style definition */
+                display: inline-block;
+                vertical-align: top;
+            }
+        }
+    }
+}

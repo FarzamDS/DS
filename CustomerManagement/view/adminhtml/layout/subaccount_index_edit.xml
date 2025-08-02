@@ -1,0 +1,18 @@
+<!--
+ * subaccount_index_edit.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+    <update handle="editor"/>
+    <body>
+        <referenceContainer name="content">
+            <block class="DS\CustomerManagement\Block\Adminhtml\Index\Edit" name="subaccount_edit"/>
+        </referenceContainer>
+    </body>
+</page>

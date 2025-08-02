@@ -1,0 +1,75 @@
+<!--
+ * config.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd"> <!-- Configuration section -->
+    <default>
+        <customer_integration>
+            <email_section>
+                <registration_email_recipient>
+                    <![CDATA[hello@example.com]]>
+                </registration_email_recipient>
+                <sender_email_identity>custom2</sender_email_identity>
+                <email_template>customer_integration_email_section_email_template</email_template>
+                <buyer_email_template>customer_integration_email_section_buyer_email_template</buyer_email_template>
+            </email_section>
+            <registration_message>
+                <registration_message_text>
+                    <![CDATA[As the approval usually takes about 48h there should be some verbiage on Storefront about approval process]]>
+                </registration_message_text>
+            </registration_message>
+            <password_dictionary>
+                <enable>0</enable>
+            </password_dictionary>
+            <subaccount_registration>
+                <subaccount_email_recipient>
+                    <![CDATA[hello@example.com]]>
+                </subaccount_email_recipient>
+                <subaccount_sender_email_identity>custom2</subaccount_sender_email_identity>
+                <subaccount_email_template>customer_integration_subaccount_registration_subaccount_email_template</subaccount_email_template>
+            </subaccount_registration>
+            <customer_approved>
+                <customer_approved_email_recipient>
+                    <![CDATA[hello@example.com]]>
+                </customer_approved_email_recipient>
+                <customer_approved_sender_email_identity>custom2</customer_approved_sender_email_identity>
+                <customer_approved_email_template>customer_integration_customer_approved_customer_approved_email_template</customer_approved_email_template>
+            </customer_approved>
+            <customer_status>
+                <customer_status_email_recipient>
+                    <![CDATA[hello@example.com]]>
+                </customer_status_email_recipient>
+                <customer_status_sender_email_identity>custom2</customer_status_sender_email_identity>
+                <customer_status_email_template>customer_integration_customer_status_customer_status_email_template</customer_status_email_template>
+                <customer_parmanentdelete_email_template>customer_integration_customer_status_customer_parmanentdelete_email_template</customer_parmanentdelete_email_template>
+            </customer_status>
+            <update_customer>
+                <request_page>1</request_page>
+                <request_page_size>100</request_page_size>
+            </update_customer>
+            <docusign>
+                <enabledisable>1</enabledisable>
+                <environment>demo</environment>
+                <demohosturl><![CDATA[https:
+                <staginghosturl><![CDATA[https:
+                <productionhosturl><![CDATA[https:
+                <integratorkey><![CDATA[3732284a-4a24-4578-b866-c8d2b1b83027]]></integratorkey>
+                <clientsecret><![CDATA[28685f2c-ce48-4634-a8cd-4a1dcff8bb90]]></clientsecret>
+                <privatekey><![CDATA[28685f2c-ce48-4634-a8cd-4a1dcff8bb90]]></privatekey>
+                <templaterolename><![CDATA[signer]]></templaterolename>
+                <templateid><![CDATA[61c3ec73-dca6-4659-9ec8-f9b8742e07aa]]></templateid>
+                <userid><![CDATA[771a40e7-e9c3-45bc-b96b-b3cfac33a94d]]></userid>
+                <clientuserid><![CDATA[771a40e7-e9c3-45bc-b96b-b3cfac33a94d]]></clientuserid>
+                <emailsubject><![CDATA[Please Sign The Envelope]]></emailsubject>
+                <emailblurb><![CDATA[Hello, Please sign The Envelope.]]></emailblurb>
+                <secretkeypath><![CDATA[/pub/media/docusign/docusign.pem]]></secretkeypath>
+            </docusign>
+        </customer_integration>
+    </default>
+</config>

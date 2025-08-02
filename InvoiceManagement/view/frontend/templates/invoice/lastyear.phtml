@@ -1,0 +1,309 @@
+<!--
+ * lastyear.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+$ssoHelper = $this->helper(\Kensium\BillTrustSso\Helper\Data::class);
+$loggedInCustomer = $ssoHelper->getLoggedInCustomer();
+?>
+<?php // Start PHP code block echo $block->getLayout()->createBlock(\Magento\Cms\Block\Block::class)->setBlockId("shopupply-customer-billtrust-invoices-heading")->toHtml(); ?>
+<?php // Start PHP code block if($ssoHelper->isCustomerLoggedIn() && $ssoHelper->isBilltrustEnabled($loggedInCustomer)): ?>
+    <div class="shopupply-invoicepay-billtrust">
+        <?php // Start PHP code block echo $block->getLayout()->createBlock(\Magento\Cms\Block\Block::class)->setBlockId("shopupply-customer-billtrust-invoices-enabled")->toHtml(); ?>
+    </div>
+<?php // Start PHP code block else: ?>
+    <?php // Start PHP code block echo $block->getLayout()->createBlock(\Magento\Cms\Block\Block::class)->setBlockId("shopupply-customer-billtrust-invoices-disabled-block")->toHtml(); ?>
+<?php // Start PHP code block endif; ?>
+<?php // Start PHP code block  
+if($ssoHelper->getShowInvoiceOnMagento()):
+$type = 'lastyear';
+$page = $block->getCurrentPage();
+$limitCount = 0;
+$pastdays = $block->getPastInvoiceDays();
+try{
+    $vpInvoice = $block->getInvoiceList($page, $type, $pastdays);
+}catch(\Exception $e){
+    $vpInvoice = [];
+}
+$payInvoicesUrl = $block->getPayInvoicesUrl();
+?>
+<div class="tab product data items">
+    <div class="data item content">
+        <h3><?= // Output PHP variable $block->escapeHtml(__('Invoices')); ?></h3>
+        <div style="clear: both;">
+        <form name="invoicevilterandsort" id="invoicevilterandsort" class="invoicevilterandsort" action="<?= // Output PHP variable $block->getUrl('customer/invoice/pastorder/') ?>" method="post" >
+            <?= // Output PHP variable $block->getBlockHtml('formkey') ?>
+            <div class="field form-blk">
+                <div class="form-group">
+                    <select name="pastdays" id="pastdays" class="input-text" style="width: auto" onchange="this.form.submit()">
+                        <option value ="30" <?php // Start PHP code block echo ($pastdays == 30)? "selected":'' ?>>30 Days</option>
+                        <option value ="60" <?php // Start PHP code block echo ($pastdays == 60)? "selected":'' ?>>60 Days</option>
+                        <option value ="90" <?php // Start PHP code block echo ($pastdays == 90)? "selected":'' ?>>90 Days</option>
+                        <option value ="180" <?php // Start PHP code block echo ($pastdays == 180)? "selected":'' ?>>6 Months</option>
+                        <option value ="365" <?php // Start PHP code block echo ($pastdays == 365)? "selected":'' ?>>1 Year</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="date-head"><?= // Output PHP variable $block->escapeHtml(__('Invoice Date')) ?></label>
+                    <span><?= // Output PHP variable $block->escapeHtml(__('From Date')) ?></span>
+                    <input style="width: auto;" type='text' name="invoicefromdate" id="invoicefromdate" class="fromdate" placeholder="<?= // Output PHP variable $block->escapeHtml(__('From Date')) ?>" value = "<?php // Start PHP code block echo $block->getInvoiceFromDate();?>" >
+                    <span><?= // Output PHP variable $block->escapeHtml(__('To Date')) ?></span>
+                    <input style="width: auto" type='text' name="invoicetodate" id="invoicetodate" class="invoicetodate" placeholder="<?= // Output PHP variable $block->escapeHtml(__('To Date')) ?>" value = "<?php // Start PHP code block echo $block->getInvoiceToDate();?>" >
+                </div>
+                <div class="form-group filter-column">
+                <label><?= // Output PHP variable $block->escapeHtml(__('Order Number')) ?></label>
+                <input style="width: auto" type='text' name="order_number" id="order_number" class="input-text" placeholder="<?= // Output PHP variable $block->escapeHtml(__('Order Number')) ?>" value = "<?php // Start PHP code block echo $block->getOrdNumber()?>" >
+                </div>
+                <div class="form-group filter-column">
+                    <label><?= // Output PHP variable $block->escapeHtml(__('Invoice Number')) ?></label>
+                    <input style="width: auto" type='text' name="invoice_number" id="invoice_number" class="input-text" placeholder="<?= // Output PHP variable $block->escapeHtml(__('Invoice Number')) ?>" value = "<?php // Start PHP code block echo $block->getInvoiceNumber()?>" >
+                </div>
+                <div class="form-group filter-column">
+                    <label><?= // Output PHP variable $block->escapeHtml(__('PO Number')) ?></label>
+                    <input style="width: auto" type='text' name="po_number" id="po_number" class="input-text" placeholder="<?= // Output PHP variable $block->escapeHtml(__('PO Number')) ?>" value = "<?php // Start PHP code block echo $block->getPoNumber();?>" >
+                </div>
+            </div>
+            <script>
+                require([
+                    'jquery',
+                    'mage/translate',
+                    'mage/calendar'
+                    ], function ($, $t) {
+                      $('#invoicetodate').calendar({
+                        changeMonth: true,
+                        changeYear: true,
+                        showButtonPanel: true,
+                        currentText: $t('Go Today'),
+                        closeText: $t('Close'),
+                        showWeek: true,
+                        showOn: "both",
+                    });
+                });
+                require([
+                    'jquery',
+                    'mage/translate',
+                    'mage/calendar'
+                    ], function ($, $t) {
+                      $('#invoicefromdate').calendar({
+                        changeMonth: true,
+                        changeYear: true,
+                        showButtonPanel: true,
+                        currentText: $t('Go Today'),
+                        closeText: $t('Close'),
+                        showWeek: true,
+                        showOn: "both",
+                    });
+                });
+            </script>
+            <input type= "hidden" name= 'sort_by' class = 'sort_by' value ="<?php // Start PHP code block echo $block->getSortBy() ?>">
+            <input type= "hidden" name= 'sorttype' class = 'sorttype' value ="<?php // Start PHP code block echo $block->getSorttype() ?>">
+            <a href="javascript:void(0)" class="resetfilter"><?= // Output PHP variable $block->escapeHtml(__('Reset Filters')) ?></a>
+            <button class="action primary search" type="submit">Search</button>
+        </form>
+    </div>
+        <?php // Start PHP code block if ($vpInvoice) : ?>
+            <div class="table-wrapper">
+                <form action="<?= // Output PHP variable $payInvoicesUrl ?>" method="post" id="form-validate" enctype="multipart/form-data"
+                      autocomplete="off" data-mage-init='{"validation":{}}'>
+                      <a class="action primary" href="/billtrustsso/index/postRedirect" style="float:right;" target="blank"><?= // Output PHP variable __("Pay Invoices") ?></a>
+                    <table class="data table" id="current-invoice">
+                        <thead>
+                        <tr>
+                            <th scope="col" class="col invoicedate"><?= // Output PHP variable $block->escapeHtml(__('Invoice Date')) ?>
+                                <?php // Start PHP code block 
+                                if ($block->getSortBy() == 'invoicedate') {
+                                    if ($block->getSortType() == 'd') { ?>
+                                        <span title="Set Ascending Direction" class="action sorter-action sort-desc invoicedate" sort_by = "invoicedate" data-role="direction-switcher" data-value="asc"> </span>
+                                    <?php // Start PHP code block } else { ?>
+                                        <span title="Set Descending Direction" class="action sorter-action sort-asc invoicedate" sort_by = "invoicedate" data-role="direction-switcher" data-value="desc"></span>
+                                    <?php // Start PHP code block } 
+                                } else { ?>
+                                    <span title="Set Ascending Direction" class="action sorter-action sort-desc invoicedate" sort_by = "invoicedate" data-role="direction-switcher" data-value="desc"></span>
+                                <?php // Start PHP code block } ?>
+                            </th>
+                            <th scope="col" class="col invoicetotal"><?= // Output PHP variable $block->escapeHtml(__('Invoice Total')) ?>
+                                <?php // Start PHP code block 
+                                if ($block->getSortBy() == 'invoicetotal') {
+                                    if ($block->getSortType() == 'd') { ?>
+                                        <span title="Set Ascending Direction" class="action sorter-action sort-desc invoicetotal" sort_by = "invoicetotal" data-role="direction-switcher" data-value="asc"> </span>
+                                    <?php // Start PHP code block } else { ?>
+                                        <span title="Set Descending Direction" class="action sorter-action sort-asc invoicetotal" sort_by = "invoicetotal" data-role="direction-switcher" data-value="desc"></span>
+                                    <?php // Start PHP code block } 
+                                } else { ?>
+                                    <span title="Set Ascending Direction" class="action sorter-action sort-desc invoicetotal" sort_by = "invoicetotal" data-role="direction-switcher" data-value="desc"></span>
+                                <?php // Start PHP code block } ?>
+                            </th>
+                            <th scope="col" class="col invoice_number"><?= // Output PHP variable $block->escapeHtml(__('Invoice#')) ?>
+                                <?php // Start PHP code block 
+                                if ($block->getSortBy() == 'invoice_number') {
+                                    if ($block->getSortType() == 'd') { ?>
+                                        <span title="Set Ascending Direction" class="action sorter-action sort-desc invoice_number" sort_by = "invoice_number" data-role="direction-switcher" data-value="asc"> </span>
+                                    <?php // Start PHP code block } else { ?>
+                                        <span title="Set Descending Direction" class="action sorter-action sort-asc invoice_number" sort_by = "invoice_number" data-role="direction-switcher" data-value="desc"></span>
+                                    <?php // Start PHP code block } 
+                                } else { ?>
+                                    <span title="Set Ascending Direction" class="action sorter-action sort-desc invoice_number" sort_by = "invoice_number" data-role="direction-switcher" data-value="desc"></span>
+                                <?php // Start PHP code block } ?>
+                            </th>
+                            <th scope="col" class="col order_number"><?= // Output PHP variable $block->escapeHtml(__('PO#')) ?>
+                                <?php // Start PHP code block 
+                                if ($block->getSortBy() == 'po_number') {
+                                    if ($block->getSortType() == 'd') { ?>
+                                        <span title="Set Ascending Direction" class="action sorter-action sort-desc po_number" sort_by = "po_number" data-role="direction-switcher" data-value="asc"> </span>
+                                    <?php // Start PHP code block } else { ?>
+                                        <span title="Set Descending Direction" class="action sorter-action sort-asc po_number" sort_by = "po_number" data-role="direction-switcher" data-value="desc"></span>
+                                    <?php // Start PHP code block } 
+                                } else { ?>
+                                    <span title="Set Ascending Direction" class="action sorter-action sort-desc po_number" sort_by = "po_number" data-role="direction-switcher" data-value="desc"></span>
+                                <?php // Start PHP code block } ?>
+                            </th>
+                            <th scope="col" class="col order_number"><?= // Output PHP variable $block->escapeHtml(__('Order#')) ?>
+                                <?php // Start PHP code block 
+                                if ($block->getSortBy() == 'order_number') {
+                                    if ($block->getSortType() == 'd') { ?>
+                                        <span title="Set Ascending Direction" class="action sorter-action sort-desc order_number" sort_by = "order_number" data-role="direction-switcher" data-value="asc"> </span>
+                                    <?php // Start PHP code block } else { ?>
+                                        <span title="Set Descending Direction" class="action sorter-action sort-asc order_number" sort_by = "order_number" data-role="direction-switcher" data-value="desc"></span>
+                                    <?php // Start PHP code block } 
+                                } else { ?>
+                                    <span title="Set Ascending Direction" class="action sorter-action sort-desc order_number" sort_by = "order_number" data-role="direction-switcher" data-value="desc"></span>
+                                <?php // Start PHP code block } ?>
+                            </th>
+                            <th scope="col" class="col actions"><?= // Output PHP variable $block->escapeHtml(__('Action')) ?></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <?php // Start PHP code block foreach ($vpInvoice as $invoice): ?>
+                            <?php // Start PHP code block if ($limitCount < $block->getInvoiceListLimit()) :
+                                $limitCount++; ?>
+                                <tr>
+                                    <input type="hidden" name="invoicremaining_<?= // Output PHP variable $block->escapeHtml($invoice['invoice_number']); ?>" class="input-text qty remaining" value="<?= // Output PHP variable $block->escapeHtml($invoice['remainingamount']); ?>" disabled="true" data-validate="{'required':true, 'pattern':/^\d+(\.\d{1,2})?$/, 'validate-greater-than-zero':true}"/>
+                                    <input type="hidden" name="ordernumber_<?= // Output PHP variable $block->escapeHtml($invoice['invoice_number']); ?>" class="input-text qty" value="<?php // Start PHP code block echo $invoice['order_number']; ?>" disabled="true" data-validate="{'required':true, 'pattern':/^\d+(\.\d{1,2})?$/, 'validate-greater-than-zero':true}"/>
+                                    <input type="hidden" name="customernumber_<?= // Output PHP variable $block->escapeHtml($invoice['invoice_number']); ?>" class="input-text qty" value="<?php // Start PHP code block echo $invoice['customer_number']; ?>" disabled="true" data-validate="{'required':true, 'pattern':/^\d+(\.\d{1,2})?$/, 'validate-greater-than-zero':true}"/>
+                                    <td data-th="Invoice Date"
+                                        class="col invoicedate"><?= // Output PHP variable $block->getDateInFormat($block->escapeHtml($invoice['invoicedate'])); ?></td>
+                                    <td data-th="Invoice Total"
+                                        class="col invoicetotal"><?= // Output PHP variable $block->getFormattedPrice($block->escapeHtml($invoice['invoicetotal'])); ?></td>
+                                    <td data-th="Invoice#"
+                                        class="col invoice_number"><?= // Output PHP variable $block->escapeHtml($invoice['invoice_number']); ?></td>
+                                    <td data-th="PO#"
+                                        class="col po_number"><?= // Output PHP variable $block->escapeHtml($invoice['po_number']); ?></td>
+                                    <td data-th="Order#"
+                                        class="col order_number"><?= // Output PHP variable $block->escapeHtml($invoice['order_number']); ?></td>
+                                    <td data-th="Actions" class="col actions">
+                                        <a href="<?= // Output PHP variable $block->escapeUrl($block->getViewUrl($invoice['invoice_number'])) ?>"
+                                           class="action view">
+                                            <span><?= // Output PHP variable $block->escapeHtml(__('View Order')) ?></span>
+                                        </a>
+                                    </td>
+                                </tr>
+                            <?php // Start PHP code block endif; ?>
+                        <?php // Start PHP code block endforeach; ?>
+                        <?php // Start PHP code block if(count($vpInvoice) <=0 ):?>
+                            <tr>
+                                <td colspan="11" style="text-align: center;"><?= // Output PHP variable $block->escapeHtml(__('No records found for the given filters. Please change the filters and try again.')) ?></td>
+                            </tr>
+                        <?php // Start PHP code block endif; ?>
+                        </tbody>
+                    </table>
+                </form>
+            </div>
+            <div class="tollbar_wrapper">
+                <?php // Start PHP code block if ($block->getPagerHtml()): ?>
+                    <div class="invoice-products-toolbar toolbar bottom">
+                        <?php // Start PHP code block echo $block->getPagerHtml(); ?>
+                    </div>
+                <?php // Start PHP code block endif ?>
+            </div>
+        <?php // Start PHP code block else : ?>
+            <div class="message info empty"><span><?= // Output PHP variable $block->escapeHtml(__('You have no invoices.')) ?></span></div>
+        <?php // Start PHP code block endif ?>
+    </div>
+</div>
+<script>
+    require(['jquery'], function($)
+    {
+        $("tr th span").click(function(e){
+            var sortclass = $(this). attr("class");
+            var sort_by = $(this). attr("sort_by");
+            $(".sort_by").val(sort_by);
+            if (sortclass.includes('sort-desc')){
+                $(".sorttype").val('a');
+            } else {
+                $(".sorttype").val('d');
+            }
+            $( "#invoicevilterandsort" ).submit();
+        });
+        $(".resetfilter").click(function(e){
+            $('#invoicefromdate').val('');
+            $('#invoicetodate').val('');
+            $('#invoiceaccountnumber').val('');
+            $('#order_number').val('');
+            $('#invoice_number').val('');
+            $('#po_number').val('');
+            $('#invstatus').val('');
+            $( "#invoicevilterandsort" ).submit();
+        });
+        $(document).ready(function()
+        {
+            $('#chkParent').click(function() {
+                var isChecked = $(this).prop("checked");
+                $('#current-invoice tr:has(td)').each(function(){
+                    if($(this).find('input[type="checkbox"]').hasClass('enable_invoice_pay')) {
+                        $(this).find('input[type="checkbox"]').prop('checked', isChecked);
+                        $(this).find(".input-text").prop('disabled', !isChecked);
+                    } 
+                })
+            });
+            $('#current-invoice tr:has(td)').find('input[type="checkbox"]').click(function() {
+                var isChecked = $(this).prop("checked");
+                var isHeaderChecked = $("#chkParent").prop("checked");
+                if (isChecked == false && isHeaderChecked) {
+                    $("#chkParent").prop('checked', isChecked);
+                    $(this).parents('tr').find(".input-text").prop('disabled', !isChecked);
+                }
+                else {
+                  $(this).parents('tr').find(".input-text").prop('disabled', !isChecked);
+                    $('#current-invoice tr:has(td)').find('input[type="checkbox"]').each(function() {
+                    if ($(this).prop("checked") == false)
+                      isChecked = false;
+                    });
+                    $("#chkParent").prop('checked', isChecked);
+                }
+            });
+            $('#current-invoice tr:has(td)').find('input[type="text"]').focusout(function() {
+                var paidAmount = $(this).closest('tr').find('.amounttopay').val();
+                var remainingAmount = $(this).closest('tr').find('.remaining').val();
+                if(parseFloat(paidAmount) > parseFloat(remainingAmount)) {
+                    alert('Your amount to pay is greater than remaining amount.');
+                    return false;
+                }
+            });
+            $(".full_payment").click(function() {
+                var count_checked = $(".enable_invoice_pay:checked").length; 
+                if(count_checked == 0) 
+                {
+                    alert("Please select at least one invoice.");
+                    return false;
+                }
+                var error = 0;
+                $('#current-invoice tr:has(td)').each(function(){
+                    var paidAmount = $(this).closest('tr').find('.amounttopay').val();
+                    var remainingAmount = $(this).closest('tr').find('.remaining').val();
+                    if(parseFloat(paidAmount) > parseFloat(remainingAmount)) {
+                        error = 1;
+                    }
+                })
+                if(error == 1) {
+                    alert('Your amount to pay is greater than remaining amount.');
+                    return false;
+                }
+            });
+        });
+    });
+</script>
+<?php // Start PHP code block endif; ?>

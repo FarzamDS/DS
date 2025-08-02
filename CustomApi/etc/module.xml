@@ -1,0 +1,12 @@
+<!--
+ * module.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+   <module name="DS_CustomApi"  schema_version="1.0.0" /> <!-- Module configuration --> <!-- Configuration section -->
+</config>

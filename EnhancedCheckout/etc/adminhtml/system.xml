@@ -1,0 +1,39 @@
+<!--
+ * system.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <system> <!-- Configuration section -->
+        <section id="checkout_integration" translate="label" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Future Shipping Date</label>
+            <tab>kensium</tab>
+            <resource>DS_EnhancedCheckout::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Future Shipping Date</label>
+                <field id="future_date" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Allow No Of Future Days</label>
+                    <comment>Allow customers to enter future date in days</comment>
+                </field>
+                <field id="shipping_message" translate="label" type="textarea" sortOrder="1" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Shipping Message</label>
+                    <comment>Shipping Message for Customer's</comment>
+                </field>
+                <field id="datetimemessage" translate="label" type="textarea" sortOrder="1" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Date Time Message At Checkout</label>
+                </field>
+                <field id="branch" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Branch Specific Message</label>
+                    <frontend_model>DS\EnhancedCheckout\Block\Adminhtml\Form\Field\Branch</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                    <comment>Add branch specific messages</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

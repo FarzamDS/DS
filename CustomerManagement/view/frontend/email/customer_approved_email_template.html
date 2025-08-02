@@ -1,0 +1,24 @@
+<!--
+ * customer_approved_email_template.html
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+{{template config_path="design/email/header_template"}}
+<table cellpadding="0" cellspacing="0" border="0">
+    <tr>
+        <td class="action-content">
+            <h1>{{trans "Account Approved Email From %store_name." store_name=$store.getFrontendName()}}</h1>
+            <p class="highlighted-text">
+            <h2>{{trans "Account Information"}}</h2>
+            <strong>{{trans "Team Title"}}</strong> : {{trans "%team_title" team_title=$team_title |raw}}<br/>
+            <strong>{{trans "status"}}</strong> : {{trans "%status" status=$status |raw}}<br/>
+            <strong>{{trans "Company Email"}}</strong> : {{trans "%company_email" company_email=$company_email
+            |raw}}<br/>
+            </p>
+        </td>
+    </tr>
+</table>
+{{template config_path="design/email/footer_template"}}

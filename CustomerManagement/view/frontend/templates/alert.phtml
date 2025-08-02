@@ -1,0 +1,21 @@
+<!--
+ * alert.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+$isLogin = $block->getCustomerIsLogin();
+$message = $block->getMessage();
+$cookieValue = $block->getCookieValue();
+$loggedInCustomerId = $block->getLoggedInCustomerId();
+if (!is_null($cookieValue)) {
+    $companyStatus = $block->getCompanyStatus($cookieValue);
+    if($companyStatus == 1 || $block->isCustomerLoggedIn()) {
+        $block->deleteCookie();
+    } elseif (!$block->isCustomerLoggedIn() && $companyStatus != 1) {
+        $block->displayMessage();
+    } 
+}

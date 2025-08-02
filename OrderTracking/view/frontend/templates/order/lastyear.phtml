@@ -1,0 +1,262 @@
+<!--
+ * lastyear.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+$type = 'lastyear';
+$page = $block->getCurrentPage();
+$limitCount = 0;
+$pastdays = $block->getPastOrderDays();
+$vpOrder = array();
+$vpOrder = $block->getOrderList($page, $type, $pastdays);
+$openUrl = $block->getOpenOrderAction();
+$currentUrl = $block->getRecentOrderAction();
+$lastYearUrl = $block->getLastYearOrderAction();
+?>
+<div class="tab product data items">
+    <div class="data item content">
+        <h3><?= // Output PHP variable $block->escapeHtml(__('Orders')); ?></h3>
+            <form name="filterbydays" id="filterbydays" action="<?= // Output PHP variable $block->getUrl('sales/order/pastorder') ?>" method="post" >
+                <?= // Output PHP variable $block->getBlockHtml('formkey') ?>
+                <div class="field form-blk">
+                    <select name="pastdays" id="pastdays" class="pastdays" onchange="this.form.submit()">
+                        <option value ="30" <?php // Start PHP code block echo ($pastdays == 30)? "selected":'' ?>>30 Days</option>
+                        <option value ="60" <?php // Start PHP code block echo ($pastdays == 60)? "selected":'' ?>>60 Days</option>
+                        <option value ="90" <?php // Start PHP code block echo ($pastdays == 90)? "selected":'' ?>>90 Days</option>
+                        <option value ="180" <?php // Start PHP code block echo ($pastdays == 180)? "selected":'' ?>>6 Months</option>
+                        <option value ="365" <?php // Start PHP code block echo ($pastdays == 365)? "selected":'' ?>>1 Year</option>
+                    </select>
+                    <div class="form-group">
+                        <label><?= // Output PHP variable $block->escapeHtml(__('Order Date')); ?></label>
+                            <span><?= // Output PHP variable $block->escapeHtml(__('From Date')); ?></span><input type='text' name="fromdate" id="fromdate" class="fromdate" placeholder="From Date" style="width: auto;" value = <?php // Start PHP code block echo $block->getFromDate();?> >
+                            <span><?= // Output PHP variable $block->escapeHtml(__('To Date')); ?></span><input type='text' name="todate" id="todate" class="todate" placeholder="To Date" style="width: auto;" value = <?php // Start PHP code block echo $block->getToDate();?> >
+                    </div>
+                <div class="form-group filter-column">
+                    <label><?= // Output PHP variable $block->escapeHtml(__('Customer Number')); ?></label><input type='text' name="accountnumber" id="accountnumber" class="accountnumber" placeholder="Account Number" style="width: auto;" value = <?php // Start PHP code block echo $block->getAccountNumber();?> >
+                </div>
+                <div class="form-group filter-column">
+                    <label>Order Status</label>
+                    <select name="status" id="status" class="status" style="width: auto;">
+                        <option value=""><?= // Output PHP variable $block->escapeHtml(__('Please Select')) ?></option>
+                        <option value ="Received" <?php // Start PHP code block echo ($block->getOrderStatus() == 'Received')? 'selected' : ''?> ><?= // Output PHP variable $block->escapeHtml(__('Received')); ?></option>
+                        <?php // Start PHP code block  ?>
+                        <option value ="Closed" <?php // Start PHP code block echo ($block->getOrderStatus() == 'Closed')? 'selected' : ''?> ><?= // Output PHP variable $block->escapeHtml(__('Closed')); ?></option>
+                        <?php // Start PHP code block  ?>
+                        <option value ="In process" <?php // Start PHP code block echo ($block->getOrderStatus() == 'In process')? 'selected' : ''?> ><?= // Output PHP variable $block->escapeHtml(__('In Process')); ?></option>
+                    </select>
+                </div>
+                <div class="form-group filter-column">
+                    <label><?= // Output PHP variable $block->escapeHtml(__('Orders Number')); ?></label><input type='text' name="order_number" id="order_number" class="ordernumber" placeholder="Order Number" style="width: auto;" value = <?php // Start PHP code block echo $block->getOrdNumber();?> >
+                </div>
+            </div>
+                <script>
+                    require([
+                        'jquery',
+                        'mage/translate',
+                        'mage/calendar'
+                        ], function ($, $t) {
+                          $('#todate').calendar({
+                            changeMonth: true,
+                            changeYear: true,
+                            showButtonPanel: true,
+                            currentText: $t('Go Today'),
+                            closeText: $t('Close'),
+                            showWeek: true,
+                            showOn: "both",
+                        });
+                    });
+                    require([
+                        'jquery',
+                        'mage/translate',
+                        'mage/calendar'
+                        ], function ($, $t) {
+                          $('#fromdate').calendar({
+                            changeMonth: true,
+                            changeYear: true,
+                            showButtonPanel: true,
+                            currentText: $t('Go Today'),
+                            closeText: $t('Close'),
+                            showWeek: true,
+                            showOn: "both",
+                        });
+                    });
+                </script>
+                <input type= "hidden" name= 'sort_by' class = 'sort_by' value ="<?php // Start PHP code block echo $block->getSortBy() ?>">
+                <input type= "hidden" name= 'sorttype' class = 'sorttype' value ="<?php // Start PHP code block echo $block->getSorttype() ?>">
+                <a href="javascript:void(0)" class="resetfilter"><?= // Output PHP variable $block->escapeHtml(__('Reset Filters')) ?></a>
+                <button type="submit">Search</button>
+            </form>
+        <?php // Start PHP code block if ($vpOrder && count($vpOrder) > 0) : ?>
+            <div class="table-wrapper">
+                <table class="data table" id="current-order">
+                    <thead>
+                    <tr>
+                        <th scope="col" class="col po_number" ><?= // Output PHP variable $block->escapeHtml(__('PO#')) ?>
+                        <?php // Start PHP code block 
+                            if ($block->getSortBy() == 'po_number') {
+                                if ($block->getSortType() == 'd') { ?>
+                                    <span title="Set Ascending Direction" class="action sorter-action sort-desc po_number" sort_by = "po_number" data-role="direction-switcher" data-value="asc"> </span>
+                                <?php // Start PHP code block } else { ?>
+                                    <span title="Set Descending Direction" class="action sorter-action sort-asc po_number" sort_by = "po_number" data-role="direction-switcher" data-value="desc"></span>
+                                <?php // Start PHP code block } 
+                            } else { ?>
+                                <span title="Set Ascending Direction" class="action sorter-action sort-desc po_number" sort_by = "po_number"  data-role="direction-switcher" data-value="desc"></span>
+                            <?php // Start PHP code block } ?> 
+                        </th>
+                        <th scope="col" class="col order_number"><?= // Output PHP variable $block->escapeHtml(__('Order#')) ?>
+                        <?php // Start PHP code block 
+                            if ($block->getSortBy() == 'order_number') {
+                                if ($block->getSortType() == 'd') { ?>
+                                    <span title="Set Ascending Direction" class="action sorter-action sort-desc order_number" sort_by = "order_number" data-role="direction-switcher" data-value="asc"> </span>
+                                <?php // Start PHP code block } else { ?>
+                                    <span title="Set Descending Direction" class="action sorter-action sort-asc order_number" sort_by = "order_number" data-role="direction-switcher" data-value="desc"></span>
+                                <?php // Start PHP code block } 
+                            } else { ?>
+                                <span title="Set Ascending Direction" class="action sorter-action sort-desc order_number" sort_by = "order_number" data-role="direction-switcher" data-value="desc"></span>
+                            <?php // Start PHP code block } ?> 
+                        </th>
+                        <th scope="col" class="col username"><?= // Output PHP variable $block->escapeHtml(__('Subaccount')) ?>
+                            <?php // Start PHP code block 
+                            if ($block->getSortBy() == 'username') {
+                                if ($block->getSortType() == 'd') { ?>
+                                    <span title="Set Ascending Direction" class="action sorter-action sort-desc username" sort_by = "username" data-role="direction-switcher" data-value="asc"> </span>
+                                <?php // Start PHP code block } else { ?>
+                                    <span title="Set Descending Direction" class="action sorter-action sort-asc username" sort_by = "username" data-role="direction-switcher" data-value="desc"></span>
+                                <?php // Start PHP code block } 
+                            } else { ?>
+                                <span title="Set Ascending Direction" class="action sorter-action sort-desc username" sort_by = "username" data-role="direction-switcher" data-value="desc"></span>
+                            <?php // Start PHP code block } ?> 
+                        </th>
+                        <th scope="col" class="col branchlocation"><?= // Output PHP variable $block->escapeHtml(__('Branch')) ?>
+                         <?php // Start PHP code block 
+                            if ($block->getSortBy() == 'branchlocation') {
+                                if ($block->getSortType() == 'd') { ?>
+                                    <span title="Set Ascending Direction" class="action sorter-action sort-desc branchlocation" sort_by = "branchlocation" data-role="direction-switcher" data-value="asc"> </span>
+                                <?php // Start PHP code block } else { ?>
+                                    <span title="Set Descending Direction" class="action sorter-action sort-asc branchlocation" sort_by = "branchlocation" data-role="direction-switcher" data-value="desc"></span>
+                                <?php // Start PHP code block } 
+                            } else { ?>
+                                <span title="Set Ascending Direction" class="action sorter-action sort-desc branchlocation" sort_by = "branchlocation" data-role="direction-switcher" data-value="desc"></span>
+                            <?php // Start PHP code block } ?>
+                        </th>
+                        <th scope="col" class="col orderdate"><?= // Output PHP variable $block->escapeHtml(__('Order Date')) ?>
+                         <?php // Start PHP code block 
+                            if ($block->getSortBy() == 'orderdate') {
+                                if ($block->getSortType() == 'd') { ?>
+                                    <span title="Set Ascending Direction" class="action sorter-action sort-desc orderdate" sort_by = "orderdate" data-role="direction-switcher" data-value="asc"> </span>
+                                <?php // Start PHP code block } else { ?>
+                                    <span title="Set Descending Direction" class="action sorter-action sort-asc orderdate" sort_by = "orderdate" data-role="direction-switcher" data-value="desc"></span>
+                                <?php // Start PHP code block } 
+                            } else { ?>
+                                <span title="Set Ascending Direction" class="action sorter-action sort-desc orderdate" sort_by = "orderdate" data-role="direction-switcher" data-value="desc"></span>
+                            <?php // Start PHP code block } ?>
+                        </th>
+                        <th scope="col" class="col ordertotal"><?= // Output PHP variable $block->escapeHtml(__('Order Amount')) ?>
+                        <?php // Start PHP code block 
+                            if ($block->getSortBy() == 'ordertotal') {
+                                if ($block->getSortType() == 'd') { ?>
+                                    <span title="Set Ascending Direction" class="action sorter-action sort-desc ordertotal" sort_by = "ordertotal" data-role="direction-switcher" data-value="asc"> </span>
+                                <?php // Start PHP code block } else { ?>
+                                    <span title="Set Descending Direction" class="action sorter-action sort-asc ordertotal" sort_by = "ordertotal" data-role="direction-switcher" data-value="desc"></span>
+                                <?php // Start PHP code block } 
+                            } else { ?>
+                                <span title="Set Ascending Direction" class="action sorter-action sort-desc ordertotal" sort_by = "ordertotal" data-role="direction-switcher" data-value="desc"></span>
+                            <?php // Start PHP code block } ?>
+                        </th>
+                        <th scope="col" class="col status"><?= // Output PHP variable $block->escapeHtml(__('Status')) ?>
+                            <?php // Start PHP code block 
+                            if ($block->getSortBy() == 'status') {
+                                if ($block->getSortType() == 'd') { ?>
+                                    <span title="Set Ascending Direction" class="action sorter-action sort-desc status" sort_by = "status" data-role="direction-switcher" data-value="asc"> </span>
+                                <?php // Start PHP code block } else { ?>
+                                    <span title="Set Descending Direction" class="action sorter-action sort-asc status" sort_by = "status" data-role="direction-switcher" data-value="desc"></span>
+                                <?php // Start PHP code block } 
+                            } else { ?>
+                                <span title="Set Ascending Direction" class="action sorter-action sort-desc status" sort_by = "status" data-role="direction-switcher" data-value="desc"></span>
+                            <?php // Start PHP code block } ?>
+                        </th>
+                        <th scope="col" class="col actions"><?= // Output PHP variable $block->escapeHtml(__('Action')) ?></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php // Start PHP code block foreach ($vpOrder as $order): ?>
+                        <?php // Start PHP code block if ($limitCount < $block->getOrderListLimit()) :
+                            $limitCount++; ?>
+                            <tr>
+                                <td data-th="PO#"
+                                    class="col po"><?= // Output PHP variable $block->escapeHtml($order['po_number']); ?></td>
+                                <td data-th="Order#"
+                                    class="col order_number"><?= // Output PHP variable $block->escapeHtml($order['order_number']); ?></td>
+                                <td data-th="Subaccount" class="col username"><?= // Output PHP variable ($order['username'] == 'SAME')? $block->escapeHtml('Not Online Order'):$block->escapeHtml($order['username']);  ?></td>
+                                <td data-th="Branch"
+                                    class="col branchlocation"><?= // Output PHP variable $block->escapeHtml($order['branchPrefix']); ?></td>
+                                <td data-th="order Date"
+                                    class="col orderdate"><?= // Output PHP variable $block->escapeHtml($order['orderdate']); ?></td>
+                                <?php // Start PHP code block 
+                                    $formatedPrice = $order['ordertotal'];
+                                    $price = $this->helper('Magento\Framework\Pricing\Helper\Data')->currency($formatedPrice,true,false);
+                                ?>
+                                <td data-th="Order Amount"
+                                    class="col ordertotal"><?= // Output PHP variable $block->escapeHtml($price); ?></td>
+                                <?php // Start PHP code block
+                                    $orderstatus = $order['status'] == 'Invoiced with Backorders' ? 'Partially Invoiced' : $order['status'];
+                                ?>
+                                <td data-th="Status" class="col status"><?= // Output PHP variable $block->escapeHtml($orderstatus); ?></td>
+                                <td data-th="Actions" class="col actions">
+                                    <a href="<?= // Output PHP variable $block->escapeUrl($block->getViewUrl($order['order_number'])) ?>"
+                                       class="action view">
+                                        <span><?= // Output PHP variable $block->escapeHtml(__('View Order')) ?></span>
+                                    </a>
+                                </td>
+                            </tr>
+                        <?php // Start PHP code block endif; ?>
+                    <?php // Start PHP code block endforeach; ?>
+                    <?php // Start PHP code block if(count($vpOrder) <=0 ):?>
+                            <tr>
+                                <td colspan="8" style="text-align: center;"><?= // Output PHP variable $block->escapeHtml(__('No records found for the given filters. Please change the filters and try again.')) ?></td>
+                            </tr>
+                        <?php // Start PHP code block endif; ?>
+                    </tbody>
+                </table>
+            </div>
+            <div class="tollbar_wrapper">
+                <?php // Start PHP code block if ($block->getPagerHtml()): ?>
+                    <div class="order-products-toolbar toolbar bottom">
+                        <?php // Start PHP code block echo $block->getPagerHtml(); ?>
+                    </div>
+                <?php // Start PHP code block endif ?>
+            </div>
+        <?php // Start PHP code block else : ?>
+            <div class="message info empty"><span><?= // Output PHP variable $block->escapeHtml(__('You have no orders.')) ?></span></div>
+        <?php // Start PHP code block endif ?>
+    </div>
+</div>
+<script>
+ require([
+        "jquery",
+    ], function($)  {
+    $("tr th span").click(function(e){
+        var sortclass = $(this). attr("class");
+        var sort_by = $(this). attr("sort_by");
+        $(".sort_by").val(sort_by);
+        if (sortclass.includes('sort-desc')){
+            $(".sorttype").val('a');
+        } else {
+            $(".sorttype").val('d');
+        }
+        $( "#filterbydays" ).submit();
+    });
+    $(".resetfilter").click(function(e){
+        $('#fromdate').val('');
+        $('#todate').val('');
+        $('#accountnumber').val('');
+        $('#order_number').val('');
+        $('#status').val('');
+        $( "#filterbydays" ).submit();
+    });
+});
+</script>

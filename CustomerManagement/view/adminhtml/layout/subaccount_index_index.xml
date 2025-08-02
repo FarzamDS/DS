@@ -1,0 +1,15 @@
+<!--
+ * subaccount_index_index.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<layout xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/layout_generic.xsd">
+    <container name="root" label="Root">
+        <block class="DS\CustomerManagement\Block\Adminhtml\Edit\Tab\View\SubAccount" name="customer.edit.tab.subaccount"/>
+    </container>
+</layout>

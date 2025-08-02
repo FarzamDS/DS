@@ -1,0 +1,41 @@
+<!--
+ * di.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <type name="Magento\Framework\Console\CommandList"> <!-- Configuration section -->
+        <arguments>
+            <argument name="commands" xsi:type="array">
+               <item name="kensium_testsuite" xsi:type="object">DS\TestSuite\Model\ApiSuite</item>
+               <item name="kensium_testsuite_updatecustomer" xsi:type="object">DS\TestSuite\Command\KensiumUpdateCustomer</item>
+               <item name="kensium_testsuite_updatecustomerwithshims" xsi:type="object">DS\TestSuite\Command\KensiumUpdateCustomerWithShims</item>
+               <item name="kensium_testsuite_placeordercreditcard" xsi:type="object">DS\TestSuite\Command\KensiumPlaceOrderCreditCard</item>
+               <item name="kensium_testsuite_capturepaymentfull" xsi:type="object">DS\TestSuite\Command\KensiumCapturePaymentFull</item>
+               <item name="placeorder_cc_capture_singleinvoicefull" xsi:type="object">DS\TestSuite\Command\KensiumPlaceOrderCreditCardWithCaptureSingleInvoiceFull</item>
+               <item name="placeorder_postpaid" xsi:type="object">DS\TestSuite\Command\KensiumPlaceOrderPostpaid</item>
+               <item name="kensium_order_update" xsi:type="object">DS\TestSuite\Command\KensiumOrderUpdate</item>
+               <item name="kensium_pay_invoice" xsi:type="object">DS\TestSuite\Command\KensiumPayInvoice</item>
+               <item name="kensium_capture_invoice" xsi:type="object">DS\TestSuite\Command\KensiumCaptureInvoice</item>
+               <item name="kensium_orderplace_test" xsi:type="object">DS\TestSuite\Command\Test</item>
+               <item name="kensium_shipping_test" xsi:type="object">DS\TestSuite\Command\KensiumShippingTest</item>
+               <item name="kensium_shipping_test1" xsi:type="object">DS\TestSuite\Command\KensiumShippingTest1</item>
+               <item name="kensium_shipping_test2" xsi:type="object">DS\TestSuite\Command\KensiumShippingTest2</item>
+               <item name="kensium_shipping_test3" xsi:type="object">DS\TestSuite\Command\KensiumShippingTest3</item>
+               <item name="kensium_shipping_test4" xsi:type="object">DS\TestSuite\Command\KensiumShippingTest4</item>
+               <item name="kensium_shipping_test5" xsi:type="object">DS\TestSuite\Command\KensiumShippingTest5</item>
+               <item name="kensium_create_company" xsi:type="object">DS\TestSuite\Command\KensiumCreateCompanyFrontend</item>
+               <item name="kensium_create_company_with_shims" xsi:type="object">DS\TestSuite\Command\KensiumCreateCompanyFrontendWithShimsEdit</item>
+               <item name="kensium_billtrust_verify_customer_admin_config" xsi:type="object">DS\TestSuite\Command\BillTrust\VerifyCustomerAdminConfig</item>
+               <item name="kensium_billtrust_verify_encrypt_decrypt" xsi:type="object">DS\TestSuite\Command\BillTrust\VerifyEncryptDecrypt</item>
+               <item name="kensium_billtrust_verify_fetch_customer_account" xsi:type="object">DS\TestSuite\Command\BillTrust\VerifyFetchCustomerAccount</item>
+               <item name="kensium_billtrust_verify_global_admin_config" xsi:type="object">DS\TestSuite\Command\BillTrust\VerifyGlobalAdminConfig</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

@@ -1,0 +1,19 @@
+<!--
+ * events.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd"> <!-- Configuration section -->
+    <event name="checkout_cart_product_add_after">
+        <observer name="kensium_openorder_add_balance_paydeposit" instance="DS\OrderTracking\Observer\PayDepositBalanceAdd"/>
+    </event>
+    <event name="sales_order_place_after">
+        <observer name="kensium_openorder_update_customer_paydeposit" instance="DS\OrderTracking\Observer\UpdateCustomerQuote"/>
+    </event>
+</config>

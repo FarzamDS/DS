@@ -1,0 +1,69 @@
+<!--
+ * personal_info.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+$lastLoginDateAdmin = $block->getLastLoginDate();
+$lastLoginDateStore = $block->getStoreLastLoginDate();
+$createDateAdmin = $block->getCreateDate();
+$createDateStore = $block->getStoreCreateDate();
+$allowedAddressHtmlTags = ['b', 'br', 'em', 'i', 'li', 'ol', 'p', 'strong', 'sub', 'sup', 'ul'];
+?>
+<div class="fieldset-wrapper customer-information">
+    <div class="fieldset-wrapper-title">
+        <span class="title"><?= // Output PHP variable $block->escapeHtml(__('Personal Information')) ?></span>
+    </div>
+    <table class="admin__table-secondary">
+        <tbody>
+        <?= // Output PHP variable $block->getChildHtml() ?>
+        <tr>
+            <th><?= // Output PHP variable $block->escapeHtml(__('Last Logged In:')) ?></th>
+            <td><?= // Output PHP variable $block->escapeHtml($lastLoginDateAdmin) ?> (<?= // Output PHP variable $block->escapeHtml($block->getCurrentStatus()) ?>)</td>
+        </tr>
+        <?php // Start PHP code block if ($lastLoginDateAdmin != $lastLoginDateStore) : ?>
+        <tr>
+            <th><?= // Output PHP variable $block->escapeHtml(__('Last Logged In (%1):', $block->getStoreLastLoginDateTimezone())) ?></th>
+            <td><?= // Output PHP variable $block->escapeHtml($lastLoginDateStore) ?> (<?= // Output PHP variable $block->escapeHtml($block->getCurrentStatus()) ?>)</td>
+        </tr>
+        <?php // Start PHP code block endif; ?>
+        <tr>
+            <th><?= // Output PHP variable $block->escapeHtml(__('Account Lock:')) ?></th>
+            <td><?= // Output PHP variable $block->escapeHtml($block->getAccountLock()) ?></td>
+        </tr>
+        <tr>
+            <th><?= // Output PHP variable $block->escapeHtml(__('Confirmed email:')) ?></th>
+            <td><?= // Output PHP variable $block->escapeHtml($block->getIsConfirmedStatus()) ?></td>
+        </tr>
+        <tr>
+            <th><?= // Output PHP variable $block->escapeHtml(__('Account Created:')) ?></th>
+            <td><?= // Output PHP variable $block->escapeHtml($createDateAdmin) ?></td>
+        </tr>
+        <?php // Start PHP code block if ($createDateAdmin != $createDateStore) : ?>
+            <tr>
+                <th><?= // Output PHP variable $block->escapeHtml(__('Account Created on (%1):', $block->getStoreCreateDateTimezone())) ?></th>
+                <td><?= // Output PHP variable $block->escapeHtml($createDateStore) ?></td>
+            </tr>
+        <?php // Start PHP code block endif; ?>
+        <tr>
+            <th><?= // Output PHP variable $block->escapeHtml(__('Account Created in:')) ?></th>
+            <td><?= // Output PHP variable $block->escapeHtml($block->getCreatedInStore()) ?></td>
+        </tr>
+        <tr>
+            <th><?= // Output PHP variable $block->escapeHtml(__('Customer Group:')) ?></th>
+            <td><?= // Output PHP variable $block->escapeHtml($block->getGroupName()) ?></td>
+        </tr>
+        <tr>
+            <th><?= // Output PHP variable $block->escapeHtml(__('BillTrust Last Login Date:')) ?></th>
+            <td><?= // Output PHP variable $block->escapeHtml($block->getBillTrustLastLoginDate()) ?></td>
+        </tr>
+        </tbody>
+    </table>
+    <address>
+        <strong><?= // Output PHP variable $block->escapeHtml(__('Default Billing Address')) ?></strong><br/>
+        <?= // Output PHP variable $block->escapeHtml($block->getBillingAddressHtml(), $allowedAddressHtmlTags) ?>
+    </address>
+</div>

@@ -1,0 +1,27 @@
+<!--
+ * email_templates.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="../../Email/etc/email_templates.xsd"> <!-- Configuration section -->
+    <template id="customer_integration_email_section_email_template" label="Company Registration Email"
+              file="registration_email.html" type="html" module="DS_CustomerManagement" area="frontend"/>
+    <template id="customer_integration_subaccount_registration_subaccount_email_template"
+              label="Subaccount Registration Email" file="subaccount_registration_email_template.html" type="html"
+              module="DS_CustomerManagement" area="frontend"/>
+    <template id="customer_integration_email_section_buyer_email_template" label="Buyer Registration Email" file="buyer_registration_email_template.html"
+              type="html" module="DS_CustomerManagement" area="frontend"/>
+    <template id="customer_integration_customer_approved_customer_approved_email_template"
+              label="Customer Approved Email" file="customer_approved_email_template.html" type="html"
+              module="DS_CustomerManagement" area="frontend"/>
+    <template id="customer_integration_customer_status_customer_status_email_template" label="Customer Status Email"
+              file="customer_status_email_template.html" type="html" module="DS_CustomerManagement" area="frontend"/>
+    <template id="customer_integration_customer_status_customer_parmanentdelete_email_template" label="Buyer Inactive Email" file="buyer_delete_email_template.html"
+              type="html" module="DS_CustomerManagement" area="frontend"/>
+    <template id="customer_integration_customer_approved_customer_approved_email_template_to_master" label="Sub Account Creation Notification" file="sub_account_create_notify_master.html" type="html" module="DS_CustomerManagement" area="frontend"/>
+</config>

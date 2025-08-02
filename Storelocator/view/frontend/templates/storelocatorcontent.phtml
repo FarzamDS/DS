@@ -1,0 +1,161 @@
+<!--
+ * storelocatorcontent.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<style>
+  .shop-home-storelocator {
+    display: flex;
+padding: 100px 0;
+height: fit-content;
+overflow: hidden;
+  }
+  .shop-home-storelocator-map {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: auto;
+    align-self: auto;
+  }
+  .shop-home-storelocator-content {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: auto;
+    align-self: auto;
+    background: #0E1A32;
+    padding: 30px;
+  }
+  .shop-home-storelocator h3 {
+    font-family: "Big Shoulders Display", cursive;
+    font-size: 3.6em;
+    font-weight: 400;
+    line-height: 2.6em;
+    margin-top: 0px;
+    letter-spacing: 0.05em !important;
+    text-align: center;
+  }
+  .shop-home-storelocator a, .shop-home-storelocator p {
+    color: #fff;
+    font-family: "Poppins", sans-serif;
+    font-weight: 300;
+    font-size: 1em;
+  }
+  .shop-home-storelocator a:hover,.shop-home-storelocator a:visited,.shop-home-storelocator a:focus,.shop-home-storelocator a:active {
+    color: #fff;
+  }
+  .shop-home-storelocator-name {
+    font-size: 1.3em;
+    font-weight: 500;
+    text-align: center;
+    margin-top: 20px;
+  }
+  .shop-home-storelocator-address {
+    font-size: 1.1em;
+    text-align: center;
+    margin-top: 10px;
+  }
+  .shop-home-storelocator-phone {
+    text-align: center;
+    margin-top: 10px;
+  }
+  .shop-home-storelocator-hours {
+    text-align: center;
+    margin-top: 10px;
+  }
+  .shop-home-storelocator-all {
+    text-align: center;
+    margin-top: 40px;
+  }
+  .shop-home-storelocator-all a {
+    font-size: 1.2em;
+    color: #04c1f0;
+    font-weight: 400;
+  }
+  .shop-home-storelocator-all a:hover {
+    color: #4cdbff;
+  }
+  .shop-home-storelocator-all-label::after {
+    content: "";
+    background: url("/media/wysiwyg/shop/theme/v23/icon-arrow-right-blue-outline-black-circle.png");
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    background-size: contain;
+    margin-left: 10px;
+    top: 5px;
+    position: relative;
+  }
+</style>
+<div class="widget block block-static-block">
+  <div class="shop-home-storelocator">
+    <div class="shop-home-storelocator-map">
+      <iframe style="height: 100%; width: 100%;" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https:
+      </iframe>
+    </div>
+    <div class="shop-home-storelocator-content">
+      <h3>
+        <span class="shop-blue-light-text">Locations</span> <span class="shop-white-text">Near You</span>
+      </h3>
+        <div class="shop-home-storelocator-name">
+          <a id="shop-home-storelocator-name-link" href="/store-locator/ErieLegionSupplyWarehouse "></a>
+        </div>
+        <div class="shop-home-storelocator-address">
+          <a id="shop-home-storelocator-address-link" href="https:
+        </div>
+        <div class="shop-home-storelocator-phone">
+          <a href="tel:814-864-4896"></a>
+        </div>
+        <div class="shop-home-storelocator-hours">
+          <p><span class="shop-home-storelocator-hours-label">Today's Hours</span>
+          <span class="shop-home-storelocator-hours-value"></span>
+        </p>
+        </div>
+        <div class="shop-home-storelocator-all">
+          <a href="/store-locator">
+            <span class="shop-home-storelocator-all-label">View all stores locations</span>
+          </a>
+        </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+require([
+  "jquery"
+], function($){
+  $(document).ready(function(){
+    $.ajax({
+            url: '/kensium_storelocator/index/ajax',
+            type: 'POST',
+            dataType: 'json',
+            data: {},
+          complete: function(response) {             
+              if(response.hasOwnProperty('responseJSON') && response.responseJSON.hasOwnProperty('name')){
+                $(".shop-home-storelocator-name > a").html(`<span>` + response.responseJSON.name + `</span>`);
+                $(".shop-home-storelocator-name > a").attr("href","/store-locator/" + response.responseJSON.url_key);
+                $(".shop-home-storelocator-address > a").html(`<span>` + response.responseJSON.address + ", " + response.responseJSON.city + ", " + response.responseJSON.state_name + ", " +response.responseJSON.country + " " + response.responseJSON.zip + `</span>`);
+                $(".shop-home-storelocator-address > a").attr("href","https:
+                $(".shop-home-storelocator-phone a").html(`<span>`+response.responseJSON.phone+`</span>`);
+                $(".shop-home-storelocator-phone a").attr("href","tel:"+response.responseJSON.phone);
+                $(".shop-home-storelocator-hours-value").html(response.responseJSON.working_time);
+                $(".kensium-storelocator-div").removeClass("kensium-hidden");
+                $(".shop-home-storelocator-map").html(`<iframe 
+            style="height: 100%; width: 100%;" 
+            frameborder="0" 
+            scrolling="no" 
+            marginheight="0" 
+            marginwidth="0" 
+            src="https:
+           >
+           </iframe>
+           `);
+              }   
+            },
+            error: function (xhr, status, errorThrown) {
+                console.log('Error happens. Try again.');
+            }
+        });
+  });
+})
+</script>

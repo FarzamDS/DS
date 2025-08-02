@@ -1,0 +1,15 @@
+<!--
+ * email_templates.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd"> <!-- Configuration section -->
+    <template id="companyupdaterequest_companyupdate_email_template" label="Company Update Request Email" file="company_update_email_template.html" type="html" module="DS_CompanyProfile" area="frontend"/>
+    <template id="companyupdaterequest_subaccount_email_template" label="Company Sub-Account Create Email" file="company_subaccount_create.html" type="html" module="DS_CompanyProfile" area="frontend"/>
+</config>

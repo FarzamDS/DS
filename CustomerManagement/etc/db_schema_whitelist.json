@@ -1,0 +1,65 @@
+{
+    "kensium_dictionary": {
+        "column": {
+            "id": true,
+            "word": true
+        },
+         "index": {
+            "KENSIUM_DICTIONARY_ID": true
+        }
+    },
+    "company": {
+        "column": {
+            "company_sales_contact": true,
+            "is_tax_exempt": true,
+            "company_credit_contact": true,
+            "fax": true
+        }
+    },
+    "company_team": {
+        "column": {
+            "status": true,
+            "job_location_name": true,
+            "po_number": true,
+            "email": true,
+            "street": true,
+            "city": true,
+            "country_id": true,
+            "region_id": true,
+            "region": true,
+            "postcode": true,
+            "telephone": true,
+            "fax": true,
+            "contact_name": true,
+            "contact_phone": true,
+            "is_tax_exempt": true,
+            "customer_erp_number": true,
+            "parent_erp_number": true,
+            "master_account": true,
+                    "shop_truck_shipping_cost": true,
+        "shop_truck_available": true,
+            "default_branchcode": true,
+            "payment_terms": true,
+            "created_date": true,
+            "updated_date": true
+        },
+        "constraint": {
+            "COMPANY_TEAM_CUSTOMER_ERP_NUMBER": true
+        }
+    },
+    "company_advanced_customer_entity": {
+        "column": {
+            "erp_number": true
+        }
+    },
+    "customer_entity": {
+        "column": {
+            "customer_erp_number": true
+        }
+    },
+    "customer_address_entity": {
+        "column": {
+            "subaccount": true
+        }
+    }
+}

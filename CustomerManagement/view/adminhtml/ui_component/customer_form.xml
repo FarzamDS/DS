@@ -1,0 +1,44 @@
+<!--
+ * customer_form.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<form xmlns:xsi="http:
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">customer_form.customer_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Customer Information</item>
+        <item name="reverseMetadataMerge" xsi:type="boolean">true</item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="add_subaccount" class="DS\CustomerManagement\Block\Adminhtml\CreateSubAccount"/>
+        </buttons>
+    </settings>
+    <fieldset name="customer_password">
+       <argument name="data" xsi:type="array">
+           <item name="config" xsi:type="array">
+               <item name="label" xsi:type="string" translate="true">Customer Password</item>
+               <item name="sort_order" xsi:type="string">1</item>
+           </item>
+       </argument>
+        <container name="kensium_customer_tab_container" sortOrder="100">
+           <htmlContent name="html_content">
+               <block name="kensium_customer_tab" class="DS\CustomerManagement\Block\Adminhtml\PasswordUpdate"/>
+           </htmlContent>
+       </container>
+   </fieldset>
+    <fieldset name="customer">
+        <field name="billtrust_last_login_date">
+            <settings>
+                <visible>false</visible>
+            </settings>
+        </field>
+    </fieldset>
+</form>

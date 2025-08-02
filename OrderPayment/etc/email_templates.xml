@@ -1,0 +1,21 @@
+<!--
+ * email_templates.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <template id="email_section_overage_email_template" label="Overage Amount Email" file="overage_amount_email.html" type="html" module="DS_OrderPayment" area="frontend"/> <!-- Configuration section -->
+    <template id="email_section_capture_email_template" label="Capture Amount Email" file="amount_capture_email.html" type="html" module="DS_OrderPayment" area="frontend"/>
+    <template id="email_section_capturefail_email_template" label="Capture Amount Fail Email" file="fail_capture_email.html" type="html" module="DS_OrderPayment" area="frontend"/>
+    <template id="email_section_cancelorder_email_template" label="Cancel Order Email" file="order_cancel_email.html" type="html" module="DS_OrderPayment" area="frontend"/>
+    <template id="email_section_capture_admin_email_template" label="Capture Amount Email - Admin" file="admin_amount_capture_email.html" type="html" module="DS_OrderPayment" area="frontend"/>
+    <template id="email_section_capturefail_admin_email_template" label="Capture Failed Email - Admin" file="admin_fail_capture_email.html" type="html" module="DS_OrderPayment" area="frontend"/>
+    <template id="email_section_overage_admin_email_template" label="Overage Amount Email - Admin" file="admin_overage_amount_email.html" type="html" module="DS_OrderPayment" area="frontend"/>
+    <template id="email_section_product_updated_email_template" label="Product Updated Email" file="product_updated_email.html" type="html" module="DS_OrderPayment" area="frontend"/>
+    <template id="email_section_product_updated_custom_admin_template" label="Admin Product Updated Email" file="admin_product_updated_email.html" type="html" module="DS_OrderPayment" area="frontend"/> 
+</config>

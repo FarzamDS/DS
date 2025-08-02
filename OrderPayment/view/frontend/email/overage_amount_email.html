@@ -1,0 +1,24 @@
+<!--
+ * overage_amount_email.html
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+{{template config_path="design/email/header_template"}}
+<table cellpadding="0" cellspacing="0" border="0">
+    <tr class="email-intro">
+        <td>
+            <p class="greeting">{{trans "%customerName," customerName=$customerName}}</p>
+            <h2>{{trans "Order Information"}} </h2>
+                <b>{{trans "Order Number : "}}</b> {{trans "%incrementId" incrementId=$incrementId |raw}}<br/>
+                <b>{{trans "Account Number : "}}</b> {{trans "%customer_number" customer_number=$customer_number |raw}}<br/>
+                <b>{{trans "Amount : "}}</b> {{trans "%ordertotal" ordertotal=$ordertotal |raw}}<br/>
+                <b>{{trans "Tax : "}}</b> {{trans "%tax" tax=$tax |raw}}<br/>
+                <b>{{trans "Overage Amount : "}}</b> {{trans "%overageAmount" overageAmount=$overageAmount |raw}}<br/>
+                <h4>{{trans "We have captured your authorized order amount."}}</h4>
+                <p>Click  <a href="{{var paymentLink }}">here</a> to pay remaning order amount.</p>
+        </td>
+    </tr>
+{{template config_path="design/email/footer_template"}}

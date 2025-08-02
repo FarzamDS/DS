@@ -1,0 +1,17 @@
+<!--
+ * routes.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0" ?>
+<config xmlns:xsi="http:
+    <router id="standard"> <!-- Configuration section -->
+        <route frontName="pbf" id="pbf">
+            <module name="DS_Pbfcontroller"/> <!-- Module configuration -->
+        </route>
+    </router>
+</config>

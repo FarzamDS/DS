@@ -1,0 +1,88 @@
+<!--
+ * success.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+?>
+<?php // Start PHP code block
+$invoiceDetails = $block->getInvoiceResponse();
+$depositDetail = $block->getDepositResponse();
+?>
+<div class="checkout-success">
+    <?php // Start PHP code block if ($block->getIsVirtual()) : ?>
+        <?php // Start PHP code block if (!empty($invoiceDetails)) : ?>
+            <p class="invoice_success success-head"><?= // Output PHP variable $block->escapeHtml(__('Your invoice payment has successfully processed.')); ?></p>
+                <?php // Start PHP code block foreach ($invoiceDetails as $invoiceDetail){ ?>
+                    <div class="multipleinoice">
+                        <?php // Start PHP code block if (isset($invoiceDetail['status']) && $invoiceDetail['status'] =='ok') : ?>
+                            <p><?= // Output PHP variable $block->escapeHtml(__('Payment for Invoice Number : ')) . $invoiceDetail['invoice_number'] ?></p>
+                            <p><?= // Output PHP variable $block->escapeHtml(__('Account Number : ')) . $invoiceDetail['customer_number'] ?></p>
+                            <p><?= // Output PHP variable $block->escapeHtml(__('Invoice Total  : $')) . $invoiceDetail['invoicetotal'] ?></p>
+                            <p><?= // Output PHP variable $block->escapeHtml(__('Paid Amount    : $')) . $invoiceDetail['paidamount'] ?></p>
+                            <p><?= // Output PHP variable $block->escapeHtml(__('Remaining Amount : $')) . $invoiceDetail['remainingamount'] ?></p>
+                        <?php // Start PHP code block endif; ?>
+                    </div>
+            <?php // Start PHP code block } ?>
+        <?php // Start PHP code block elseif (!empty($depositDetail)) : ?>
+            <?php // Start PHP code block if (isset($depositDetail[0]['status'])) : ?>
+            <p class = "order_overage success-head"><?= // Output PHP variable $block->escapeHtml(__('Your Deposit payment has successfully processed.')); ?></p>
+            <p><?= // Output PHP variable $block->escapeHtml(__('Order Number : ')) . $depositDetail[0]['order_number'] ?></p>
+            <p><?= // Output PHP variable $block->escapeHtml(__('Account Number : ')) . $depositDetail[0]['customer_number'] ?></p>
+            <p><?= // Output PHP variable $block->escapeHtml(__('Order Total  : $')) . $depositDetail[0]['ordertotal'] ?></p>
+            <p><?= // Output PHP variable $block->escapeHtml(__('Paid Amount    : $')) . $depositDetail[0]['paidamount'] ?></p>
+            <p><?= // Output PHP variable $block->escapeHtml(__('Remaining Amount : $')) . $depositDetail[0]['remainingamount'] ?></p>
+            <?php // Start PHP code block else: ?>
+            <p><?= // Output PHP variable $block->escapeHtml(__('Your Deposit payment has done.')); ?></p>
+            <?php // Start PHP code block endif; ?>
+        <?php // Start PHP code block endif; ?>
+    <?php // Start PHP code block else: ?>
+        <?php // Start PHP code block if ($block->getOrderNumber()) : ?>
+            <?php // Start PHP code block 
+                $paymentCode = $block->getpaymentMethodsCode();
+                $text = '';
+                if($paymentCode == "ACH" || $paymentCode == "Credit Card"){
+                    $text = 'Your account will be charged once the order has been approved. You will also receive an invoice for taxes and shipping once the order is processed.';
+                }
+            ?>
+            <p class = "order_success success-head"><?= // Output PHP variable $block->escapeHtml(__('Thank you for your order.')) ?>
+            <p><?= // Output PHP variable $block->escapeHtml(__('You can check the status of your order by logging into your account. ' . $text)); ?></p>
+            <p><?= // Output PHP variable $block->escapeHtml(__('Account Number #')) . $block->getAccountNumber() ?></p>
+            <p><?= // Output PHP variable $block->escapeHtml(__('Your Order Number #')) . $block->getOrderNumber() ?></p>
+            <p><?= // Output PHP variable $block->escapeHtml(__('Click here to go to ')) ?> 
+                <a href= "<?= // Output PHP variable $block->escapeUrl($block->getOpenOrdersUrl()) ?>">
+                    <?php // Start PHP code block echo "Open Orders"; ?> 
+                </a> 
+            </p>
+        <?php // Start PHP code block elseif ($block->getMagentoOrderDetails()) : ?>
+            <?php // Start PHP code block 
+                $paymentCode = $block->getpaymentMethodsCode();
+                $text = '';
+                if($paymentCode == "ACH" || $paymentCode == "Credit Card"){
+                    $text = 'Your account will be charged once the order has been approved. You will also receive an invoice for taxes and shipping once the order is processed.';
+                }
+            ?>
+            <p><?= // Output PHP variable $block->escapeHtml(__('Thank you for your order.')) ?>
+            <p><?= // Output PHP variable $block->escapeHtml(__('You can check the status of your order by logging into your account. ' . $text)); ?></p>
+            <p><?= // Output PHP variable $block->escapeHtml(__('Account Number #')) . $block->getMagentoOrderDetails()->getAccountNumber() ?></p>
+            <p><?= // Output PHP variable $block->escapeHtml(__('Your Order Number #')) . $block->getMagentoOrderDetails()->getIncrementId() ?></p>
+            <p><?= // Output PHP variable $block->escapeHtml(__('Click here to go to ')) ?> 
+                <a href= "<?= // Output PHP variable $block->escapeUrl($block->getOpenOrdersUrl()) ?>">
+                    <?php // Start PHP code block echo "Open Orders"; ?> 
+                </a> 
+            </p>
+        <?php // Start PHP code block else: ?>
+            <p><?= // Output PHP variable $block->escapeHtml(__('Your order has failed!')); ?></p>
+        <?php // Start PHP code block endif; ?>
+    <?php // Start PHP code block endif; ?>
+    <?= // Output PHP variable $block->getAdditionalInfoHtml() ?>
+    <div class="actions-toolbar">
+        <div class="primary">
+            <a class="action primary continue"
+               href="<?= // Output PHP variable $block->escapeUrl($block->getContinueUrl()) ?>"><span><?= // Output PHP variable $block->escapeHtml(__('Continue Shopping')) ?></span></a>
+        </div>
+    </div>
+</div>

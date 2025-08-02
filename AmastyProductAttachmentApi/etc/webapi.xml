@@ -1,0 +1,21 @@
+<!--
+ * webapi.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<routes xmlns:xsi="http:
+    <route url="/V1/amasty_product_attachment_all/getByProductId" method="GET">
+        <service class="DS\AmastyProductAttachmentApi\Api\FrontendAttachmentInterface" method="getByProductId"/>
+        <resources>
+            <resource ref="anonymous" />
+        </resources>
+        <data>
+            <parameter name="amastyCustomerGroup" force="true">%amasty_customer_group%</parameter>
+        </data>
+    </route>
+</routes>

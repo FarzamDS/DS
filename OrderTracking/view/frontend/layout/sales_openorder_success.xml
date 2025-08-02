@@ -1,0 +1,27 @@
+<!--
+ * sales_openorder_success.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<page xmlns:xsi="http:
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="customer_account"/>
+    <body>
+        <referenceBlock name="page.main.title">
+            <argument name="method" xsi:type="string">setPageTitle">
+                <argument translate="true" name="title" xsi:type="string">Sales / Openorder Payment/ Success</argument>
+            </action>
+        </referenceBlock>
+        <referenceBlock name="content">
+            <block
+                    template="DS_OrderTracking::success.phtml"
+                    class="DS\OrderTracking\Block\Openorder\Payment\Success"
+                    name="paydeposit_payment_success"/>
+        </referenceBlock>
+    </body>
+</page>

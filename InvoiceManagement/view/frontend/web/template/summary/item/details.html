@@ -1,0 +1,30 @@
+<!--
+ * details.html
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<div class="product-item-details">
+    <div class="product-item-inner">
+        <div class="product-item-name-block">
+            <strong class="product-item-name" data-bind="html: getInvoiceDetails($parent)"></strong>
+            <div class="details-qty">
+                <span class="label"></span>
+                <span class="value" data-bind="text: $parent.qty"></span>
+            </div>
+        </div>
+    </div>
+    <div class="product options" data-bind="mageInit: {'collapsible':{'openedState': 'active'}}">
+        <span data-role="title" class="toggle"></span>
+        <div data-role="content" class="content">
+            <strong class="subtitle"></strong>
+            <dl class="item-options">
+                <dt class="label" data-bind="text: label"></dt>
+                    <dd class="values" data-bind="html: full_view"></dd>
+                    <dd class="values" data-bind="html: value"></dd>
+            </dl>
+        </div>
+    </div>
+</div>

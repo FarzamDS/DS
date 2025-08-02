@@ -1,0 +1,24 @@
+<!--
+ * buyer_delete_email_template.html
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+{{template config_path="design/email/header_template"}}
+<table cellpadding="0" cellspacing="0" border="0">
+    <tr>
+        <td class="action-content">
+            <h1>{{trans "Account is Deleted Email From %store_name." store_name=$store.getFrontendName()}}</h1>
+            <p class="highlighted-text">
+            <h2>{{trans "This account is no longer active"}} </h2>
+            <h3>{{trans "Account Information"}}</h3>
+            <strong>{{trans "First Name"}}</strong> : {{trans "%firstname" firstname=$firstname |raw}}<br/>
+            <strong>{{trans "Last Name"}}</strong> : {{trans "%lastname" lastname=$lastname |raw}}<br/>
+            <strong>{{trans "Email"}}</strong> : {{trans "%email" email=$email |raw}}<br/>
+            </p>
+        </td>
+    </tr>
+</table>
+{{template config_path="design/email/footer_template"}}

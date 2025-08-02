@@ -1,0 +1,17 @@
+<!--
+ * di.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <preference for="Magento\Theme\Block\Html\Pager" type="DS\OrderTracking\Block\Html\Pager" /> <!-- Configuration section -->
+    <preference for="\Magento\Checkout\Controller\Onepage\Success" type="DS\OrderTracking\Controller\Onepage\Success"/>
+  <type name="Magento\Quote\Model\Quote\Item">
+    <plugin disabled="false" name="openorder_Plugin_Item" 
+            sortOrder="10" type="DS\OrderTracking\Plugin\Item"/>
+</type>
+</config>

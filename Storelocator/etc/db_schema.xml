@@ -1,0 +1,18 @@
+<!--
+ * db_schema.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<schema xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="amasty_amlocator_location" resource="default" engine="innodb" comment="Amasty Locations Table">
+        <column xsi:type="int" name="shop_sales_rep_id" unsigned="true" nullable="false"
+                comment="Default Sales Rep Id"/>
+        <column xsi:type="varchar" name="shop_branch_id" nullable="false" length="255"
+                default=""/>
+    </table>
+</schema>

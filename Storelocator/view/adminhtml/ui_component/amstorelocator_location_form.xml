@@ -1,0 +1,40 @@
+<!--
+ * amstorelocator_location_form.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns:xsi="http:
+    <fieldset name="general">
+        <field name="shop_branch_id">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Branch Id</item>
+                    <item name="formElement" xsi:type="string">input</item>
+                    <item name="visible" xsi:type="boolean">true</item>
+                    <item name="dataType" xsi:type="string">text</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+        <field name="shop_sales_rep_id">
+            <argument name="data" xsi:type="array">
+                <item name="options" xsi:type="object">Magento\Company\Model\Company\Source\SalesRepresentatives</item>
+                <item name="config" xsi:type="array">
+                    <item name="label" xsi:type="string" translate="true">Default Sales Rep</item>
+                    <item name="formElement" xsi:type="string">select</item>
+                    <item name="visible" xsi:type="boolean">true</item>
+                    <item name="dataType" xsi:type="string">select</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+        </field>
+    </fieldset>
+</form>

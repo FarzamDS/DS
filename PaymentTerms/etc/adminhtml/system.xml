@@ -1,0 +1,27 @@
+<!--
+ * system.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <system> <!-- Configuration section -->
+        <section id="paymentterms" translate="label" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>No Payment Terms Message</label>
+            <tab>kensium</tab>
+            <resource>DS_PaymentTerms::config</resource>
+            <group id="payment" translate="label" type="text" sortOrder="13" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Message to show for Customers with no Payment Terms</label>
+                <field id="message" translate="label" type="textarea" sortOrder="1" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Message for No Terms Customer</label>
+                    <comment>Message for displaying to Customers with No Payment Terms</comment>
+                </field>            
+            </group>
+        </section>
+    </system>
+</config>

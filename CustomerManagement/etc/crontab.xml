@@ -1,0 +1,17 @@
+<!--
+ * crontab.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <group id="kensium_cron"> <!-- Configuration section --> 
+        <job name="kensium_update_customer" instance="DS\CustomerManagement\Cron\UpdateCustomer" method="execute">
+            <config_path> <!-- Configuration section -->customersync/configurable_cron/frequency</config_path>
+        </job>
+    </group>
+</config>

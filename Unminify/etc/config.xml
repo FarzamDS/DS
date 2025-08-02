@@ -1,0 +1,23 @@
+<!--
+ * config.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <default> <!-- Configuration section -->
+        <dev>
+          <js>
+            <minify_exclude>
+              <sparshsocialshare>
+                https:
+              </sparshsocialshare>
+            </minify_exclude>
+          </js>
+        </dev>
+    </default>
+</config>

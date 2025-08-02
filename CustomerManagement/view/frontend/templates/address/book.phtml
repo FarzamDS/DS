@@ -1,0 +1,34 @@
+<!--
+ * book.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+?>
+<div class="block block-addresses-default">
+    <div class="block-title"><strong><?= // Output PHP variable $block->escapeHtml(__('Default Addresses')) ?></strong></div>
+    <div class="block-content">
+        <?php // Start PHP code block if ($_pAddsses = $block->getDefaultBilling()) : ?>
+            <div class="box box-address-billing">
+                <strong class="box-title">
+                    <span><?= // Output PHP variable $block->escapeHtml(__('Default Billing Address')) ?></span> - <span><a href="<?= // Output PHP variable $this->getUrl("**/edit",["id" => $_pAddsses]) ?>"><?= // Output PHP variable __("Edit") ?></a></span>
+                </strong>
+                <div class="box-content">
+                    <address>
+                        <?= // Output PHP variable $block->getAddressHtml($block->getAddressById($_pAddsses)) ?>
+                    </address>
+                </div>
+            </div>
+        <?php // Start PHP code block else : ?>
+            <div class="box box-shipping-address">
+                <strong class="box-title"><span><?= // Output PHP variable $block->escapeHtml(__('Default Shipping Address')) ?></span></strong>
+                <div class="box-content">
+                    <p><?= // Output PHP variable $block->escapeHtml(__('You have no default shipping address in your address book.')) ?></p>
+                </div>
+            </div>
+        <?php // Start PHP code block endif ?>
+    </div>
+</div>

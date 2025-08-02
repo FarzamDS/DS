@@ -1,0 +1,150 @@
+<!--
+ * company_subaccount_create.html
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+{{template config_path="design/email/header_template"}}
+Hi {{var customername }},
+<table cellspacing="0" cellpadding="0" border="0" width="100%">
+    <br/>
+    <span>Your new sub-account request was pending for approval with Shop team. Once the sub-account is approved we will notify you</span>
+    <tr>
+        <td align="center" valign="top" style="padding:20px 0 20px 0">
+            <table bgcolor="#FFFFFF" cellspacing="0" cellpadding="10" border="0" width="650" style="border:1px solid #E0E0E0;">
+                <tr>
+                    <td>
+                        <table cellspacing="0" cellpadding="0" border="0" width="650">
+                            <tbody>
+                                <tr>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{trans "Company Account ERP Id "}}
+                                    </td>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{var companyparenterpnumber}}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{trans "Sub Account Name "}}
+                                    </td>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{var name}}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{trans "User Description "}}
+                                    </td>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{var description}}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{trans "Job Location Name "}}
+                                    </td>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{var job_location_name}}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{trans "PO Number "}}
+                                    </td>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{var po_number}}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{trans "Street "}}
+                                    </td>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{var street}}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{trans "City "}}
+                                    </td>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{var city}}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{trans "Country "}}
+                                    </td>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{var country_id}}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{trans "Region "}}
+                                    </td>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{var region_id}}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{trans "Postal Code "}}
+                                    </td>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{var postcode}}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{trans "Telephone "}}
+                                    </td>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{var telephone}}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{trans "Contact Name "}}
+                                    </td>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{var contact_name}}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{trans "Contact Phone Number "}}
+                                    </td>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{var contact_phone}}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{trans "Email Id "}}
+                                    </td>
+                                    <td colspan="2" valign="top" style="font-size:12px;padding:7px 9px 9px 9px;border:1px solid #EAEAEA;">
+                                        {{var email}}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td bgcolor="#EAEAEA" align="center" style="background:#EAEAEA;text-align:center;">
+                        <center>
+                            <p style="font-size:12px;margin:0;">
+                                <strong>{{trans "Thank you"}}</strong>
+                            </p>
+                        </center>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+{{template config_path="design/email/footer_template"}}

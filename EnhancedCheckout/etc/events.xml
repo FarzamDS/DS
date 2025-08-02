@@ -1,0 +1,21 @@
+<!--
+ * events.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd"> <!-- Configuration section -->
+    <event name="sales_model_service_quote_submit_before">
+        <observer name="extra_shipping_cost" instance="DS\EnhancedCheckout\Observer\SaveOrderObserver"/>
+    </event>
+    <event name="email_order_set_template_vars_before">
+        <observer name="order-add-custom-field-data" instance="DS\EnhancedCheckout\Observer\EmailTemplateVars"/>
+    </event>
+    <event name="checkout_submit_all_after">
+        <observer name="kensium_checkout_submit_set_ordertype" instance="DS\EnhancedCheckout\Observer\CheckoutSubmitAfter" />
+    </event>
+</config>
